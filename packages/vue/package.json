@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/vue-reach"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -51,6 +52,7 @@
     "connectivity",
     "network",
     "typescript",
-    "reach"
+    "reach",
+    "tanstack-intent"
   ]
 }
