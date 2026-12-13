@@ -1,0 +1,72 @@
+# Diagnostics
+
+`network.diagnostics` is an observable snapshot of who holds what in the runtime, with an event stream beside it. Reading or subscribing to either acquires no lease, starts no monitor and checks nothing.
+
+## The snapshot
+
+```ts
+import { network } from "src/network";
+
+const render = () => {
+  const { runtime, leases, checks, endpoints } = network.diagnostics.get();
+
+  console.info(runtime, leases, checks.outstanding, checks.detached);
+
+  for (const { name, monitors, waiters, status, checking } of endpoints) {
+    console.info(name, monitors, waiters, status, checking);
+  }
+};
+
+render();
+
+const stop = network.diagnostics.subscribe(render);
+```
+
+| Field               | Holds                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| `runtime`           | `idle`, `starting`, `running`, `error` or `disposed`                                              |
+| `adapter`           | the adapter's name                                                                                |
+| `session`           | the current source session's number, or `null`                                                    |
+| `networkGeneration` | the state's generation                                                                            |
+| `capabilities`      | what the session declared, or `null`                                                              |
+| `leases`            | how many runtime leases are held                                                                  |
+| `checks`            | `outstanding` checks still running, and how many of them are `detached`                           |
+| `endpoints`         | per endpoint: `name`, `monitors`, `waiters`, `status` and `checking`                              |
+| `counters`          | duplicate and discarded observations, late callbacks, skipped checks, listener and cleanup errors |
+
+A detached check is one Reach stopped waiting for, at its deadline or on a network change, whose own promise has not settled. It still holds one of `maxOutstandingChecks`. A growing `detached` count means a client that ignores the check's `signal`.
+
+## Events
+
+```ts
+import type { ReachDiagnosticEventType } from "@priemskiyyy/reach";
+import { network } from "src/network";
+
+const WORTH_REPORTING = new Set<ReachDiagnosticEventType>([
+  "session-failed",
+  "source-error",
+  "source-invalidated",
+  "check-failed",
+  "check-superseded",
+]);
+
+export const stopReporting = network.diagnostics.events.subscribe(
+  ({ type, endpoint, reason, networkGeneration }) => {
+    if (!WORTH_REPORTING.has(type)) {
+      return;
+    }
+
+    console.info("network", { type, endpoint, reason, networkGeneration });
+  },
+);
+```
+
+Unlike the other observables, the event listener receives the event. Events are recorded only while someone subscribes, so an application that never listens pays nothing, and there is no history to read later. Each event carries `type`, `timestamp`, `session`, `networkGeneration`, and where it applies `endpoint`, `check` and `reason`. The types cover leases, sessions (`session-opening`, `session-opened`, `session-failed`, `session-stopped`, `source-unavailable`), observations (`observation-accepted`, `observation-duplicate`, `observation-discarded`, `late-callback`), the source (`source-invalidated`, `source-error`), refreshes, monitors, checks (`check-started`, `check-joined`, `check-completed`, `check-aborted`, `check-superseded`, `check-failed`, `check-skipped`), `listener-error`, `cleanup-error` and `disposed`.
+
+No event or snapshot carries a scope key, an account, a URL, a request or a response; an endpoint is named by the name you gave it. Diagnostics can go to an error reporter as they are.
+
+## Mistakes
+
+- **Treating diagnostics as demand.** A status panel that subscribes to diagnostics or endpoint state starts nothing; nothing checks until `check()` or `monitor()` asks.
+- **Polling `diagnostics.get()` on a timer.** Subscribe; the snapshot keeps its identity while nothing changed.
+- **Expecting earlier events.** Subscribe before the moment you need to see; events from before the subscription were never recorded.
