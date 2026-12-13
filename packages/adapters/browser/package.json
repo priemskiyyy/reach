@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/browser-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,6 +53,7 @@
     "connectivity",
     "typescript",
     "reach",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ]
 }
