@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "baseline": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+  "items": {
+    "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
+      "fingerprint": "a284e7782f3c98e4fdb733b66c1e99b56ae7c5814c3688192da3b91840743a28",
+      "snapshot": {
+        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "packages/adapters/browser/README.md": "7472e7882f222bfd99332f2b3e39874d42d84916ffb616bf14e60135ea666d23",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "373460f348da69979594097f714fef26d53068b709efb91aad8c6b8a111ac919",
+        "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
+        "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
+        "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
+        "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/browser/README.md, packages/adapters/browser/skills/browser-adapter/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
+      "fingerprint": "6af9b38d4118a8677e254bc0ef69c79e8b17a9e4973550eebfa1e77de6bb4b4b",
+      "snapshot": {
+        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "docs/react-native.md": "5b3ad553dad6765157c4b9f1e2bbcb8e33d1a92ea0dd7832f461b11cfb839ec6",
+        "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "1d4255e638b092d225fab946537efa4aad03f01a50b54d8eda2fffbb028f47ce",
+        "packages/adapters/expo-network/src/expoNetwork.ts": "cf5d9ec663339e40e72bd3ac000f8a1e8ab21b8420027e4a9b2dd0eaa3f81fcf",
+        "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "297501948ccbdfd0f3df48cdfd693bc2837a71b5c11baf7668f869568de438bf",
+        "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "b2c4528f10999db754a6231e7bf010fb76fb694d8b409514041bd9b662457998",
+        "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5d02aebd9290b63de1ee8d695f517ebc38f0286a6dfcce2119546fb5032d6d95",
+        "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
+      "fingerprint": "21ffc9e2c370d20c78ed719e8bea6ffaa99a98fbc945a106fb183bc03115de85",
+      "snapshot": {
+        "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
+        "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
+        "packages/adapters/http/skills/http-endpoint/SKILL.md": "134cb2b2f56a41ecfe2331fa8ed0e152edc4932163e06efab6966345e4a7b45a",
+        "packages/adapters/http/src/http.ts": "922273af39c975d48d1d0afccf8272cfca0cf53fb2762966f149eb42a4ad2e6c",
+        "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
+        "packages/adapters/http/src/utils/sendRequest.ts": "da385cac0b80205ff63278ad28e17ad657bc9d8d1f6b6f86551edccbf710bc34"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/http/skills/http-endpoint/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
+      "fingerprint": "52777228076e9c8434a6171ddf9e19b2c63035f220048fe4d2d380926527959b",
+      "snapshot": {
+        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "docs/react-native.md": "5b3ad553dad6765157c4b9f1e2bbcb8e33d1a92ea0dd7832f461b11cfb839ec6",
+        "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "a5f709bf9625f5e70a5b4b1f2049c86474878d580826e1567871200a92159caf",
+        "packages/adapters/netinfo/src/netInfo.ts": "f4b4761a7ee7f3bb480ae9e13e613a388748ce6d119fa20b7fc4ab872bd04d19",
+        "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "77432b0d8c92e46fbf3a8a5eeefda9aa83dec4ad47258abe583d38441a4457db",
+        "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "0bbae8b0ed66f5dc8eb5ed9bfa8b05353ac308271f5c00bd342d29cda0f157fd",
+        "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
+        "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/core/skills/endpoint-checks/SKILL.md": {
+      "fingerprint": "e804045d7dac002f8dde162b3e099d7fe5c451e16422796ff2345ee750eb716e",
+      "snapshot": {
+        "docs/endpoints.md": "c4610dda547287dc6d21578bed048b072b596cdcdec0097d64f9bcf1f321f1a1",
+        "docs/monitoring.md": "aa805bc2adeabae05f80ee78dffb6784c326f535adeaae9e1346d4f502237b40",
+        "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
+        "packages/core/skills/endpoint-checks/SKILL.md": "a27dc0b203f13b27edd3df28f23356a8e593f6cd0ede3db302f027b36c93081e",
+        "packages/core/src/types/EndpointDefinition.ts": "5a3e9befb0995fa7c27d88e351cc98b4ed52462c178477f524cda03360315b13",
+        "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
+        "packages/core/src/types/EndpointState.ts": "0cf15d9e53cd4783c4c147cd6669103c9eaa1c4f48d21d0d94a56b31f4f1cf61",
+        "packages/core/src/types/MonitoringPolicy.ts": "9eb3c728d06df3614690cacd6baf27eac40086889ca3b3076f07298e75226478",
+        "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/endpoints.md, docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/core/skills/network-conditions/SKILL.md": {
+      "fingerprint": "035b9bc44ee2f5e1a7ce6acf1b0171b01cab402606fbf72ca6533edcaf9ec042",
+      "snapshot": {
+        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
+        "docs/unknown.md": "34e6593b35bdd574a4ff87436b7d658af8376d47b7fbe7bf7618b5aac2a60461",
+        "packages/core/skills/network-conditions/SKILL.md": "6b9f8bbeb67acf20402c9d39a682d06b35d6a97e1b5b47661690c65d4107f9a9",
+        "packages/core/src/types/ConditionState.ts": "3ddc85bd923d666776427f1441eb2ff161a24cfb0ad4e60e61fad9bbd0b4b2ad",
+        "packages/core/src/types/NetworkRequirements.ts": "d73fd40cba5364b4583f0917e1e7b50b41772d07106dfa2f9e2d4263f6fbe454",
+        "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
+        "packages/core/src/utils/any.ts": "1672ddc6b1cb3deedea7f2b179f2aa2973f717c944d68b29d85695a44fe8242b",
+        "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
+        "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/conditions.md, packages/core/skills/network-conditions/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/core/skills/reach-runtime/SKILL.md": {
+      "fingerprint": "c720732a5e7ceb051e97f3c875bb46e3a30ff98db59435ad1800ebbdc87ccca9",
+      "snapshot": {
+        "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
+        "docs/lifecycle.md": "be73992f1e1a0f975d0c125947df19ef515a9064918439492e88614a54ade80f",
+        "docs/mental-model.md": "b17e6b2b40900eaef03f683c8aae6ce15c45bd743961c0bcea2d7af53c3fbc2f",
+        "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
+        "docs/react-native.md": "5b3ad553dad6765157c4b9f1e2bbcb8e33d1a92ea0dd7832f461b11cfb839ec6",
+        "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
+        "packages/core/skills/reach-runtime/SKILL.md": "1673b1701bd2f61eafe2fdd8a36d104b977b7015c2a394d31ee58bb77ce28a27",
+        "packages/core/skills/reach-runtime/references/activity.md": "09f197e6c68aa55d5c77e318ba15d2210495247588c1b0df190218aa0b1a5db2",
+        "packages/core/skills/reach-runtime/references/diagnostics.md": "ab698f6b2349aa70006a75c3a3d9f88376f68c4dada876f9ca3404fe33457afd",
+        "packages/core/src/types/Evidence.ts": "7149cecfc7012b623b82d9da8c637f0a809af46997a07c165e5b55da1950cff6",
+        "packages/core/src/types/NetworkState.ts": "b288abd5d00a27a471563e45327b59db76d36e1f9eacaee8698426050d20e78a",
+        "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
+        "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
+        "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
+        "packages/core/src/utils/Reach.ts": "bcbef448e85f5ca698645ada34ad357e07fb690215626d349374d8c6e8398278"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/lifecycle.md, docs/server-rendering.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/skills/reach-runtime/references/diagnostics.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/core/skills/test-network/SKILL.md": {
+      "fingerprint": "387cb61bef2c4bd286a4a14d3bcee443112f912a27b3ff56e5b6d9b1d4c2a510",
+      "snapshot": {
+        "docs/testing.md": "8ab0ea02994efd14a7c4da9b4fd6baeee3f21858f2b126d389cd6fef62f9cc0f",
+        "packages/core/skills/test-network/SKILL.md": "d942f73b9a2af3d37580e5344a209fac90a7eb6fa325435f781f6e066264b62c",
+        "packages/core/src/mock.ts": "3039b76ff6d6de345bf6cdbe9458ebb32267f8bb848c5fd043dbed4029bb8eb9",
+        "packages/core/src/mock/createMockEndpoint.ts": "fe44fca1bfaab78d7ff8438a667a792af74803545fcff0d8aed35aa349040617",
+        "packages/core/src/mock/createMockNetwork.ts": "3ff1e75cf8e0c83f5a9be22e06e94a433ce0ee8847c30e24883841dbefc71275",
+        "packages/core/src/mock/createTestClock.ts": "4fdca1ac7af5b0213080acf4f4de4d94a3770e3137f1efbd9db6e3df92f074ae"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/testing.md, packages/core/skills/test-network/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/core/skills/write-adapter/SKILL.md": {
+      "fingerprint": "672d4eb0a7cf5d9a4c8c23b607cf531ce5b70d3cbdada6cf07eced7e95cbdac5",
+      "snapshot": {
+        "docs/writing-an-adapter.md": "64e418f71fb6c0fccdb60ab225d62b689a673e42203e5e12fa42332ad8acd44d",
+        "packages/core/skills/write-adapter/SKILL.md": "abfaa931e144d2961353d0c4903268ecf335a795276e9f35c872f640fdd95c86",
+        "packages/core/src/testing/testNetworkAdapter.ts": "27af7daf5d5f7b7ee39bb41b00ecc447bc87c37682d768fb42950ff1c66dac84",
+        "packages/core/src/types/FieldCapability.ts": "2578211921291affe0aec5e8af478c324a07b941651389514f43c9c573eecf8c",
+        "packages/core/src/types/FieldObservation.ts": "36334ed339a838825c577bdbe146202c44e447748e2335fdafccff1447ddb20c",
+        "packages/core/src/types/NetworkAdapter.ts": "b0b74d3bc82fd8c430ffe7b3121996c3d4496b930587068bcae415b303e86343",
+        "packages/core/src/types/NetworkAdapterContext.ts": "9f4ead339745fc0368c1a038ffefb94d6d9077c54c9bd3385eb202fddd6cd662",
+        "packages/core/src/types/NetworkObservation.ts": "6c1a4990284cef083367c3b29cd3480c2f90b3fd3034c608c0b0f4dd0fa8d35f",
+        "packages/core/src/types/NetworkSession.ts": "89a3c37f6e1e8af50203dab62aa20592616377a4dec9959f11d585770f36d280"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/react/skills/react-reach/SKILL.md": {
+      "fingerprint": "11dd6300d95595d3be71c5ce1885313200514f46430eb8b86a26047ea9a3d821",
+      "snapshot": {
+        "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
+        "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
+        "packages/react/skills/react-reach/SKILL.md": "1876bbf20a44df301064eb2e355791181db8f66d9a66246f098e9471d74aa460",
+        "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
+        "packages/react/src/context/ReachProvider.tsx": "81dabcd864edc7dbf5afac73fe5249f954c96be8e7106bcc62af8d83a4cd7b99",
+        "packages/react/src/hooks/internal/useSelectedValue.ts": "0f7ee7e651e43e4417e793b2f8160dd3d203bf722da4a1d35aaf082c140b16dc",
+        "packages/react/src/hooks/useCondition.ts": "fc9788dba91c005df4ccb56c932be4eaeb64f1a51472299cbdee2b5503c56dce",
+        "packages/react/src/hooks/useEndpoint.ts": "2926cee23c59508d64679fd975f3e11ea9f4a4b7ad99bcc8b034e00660da61d4",
+        "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
+        "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/server-rendering.md, packages/react/skills/react-reach/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/solid/skills/solid-reach/SKILL.md": {
+      "fingerprint": "92e742b4938dbc9558703cabbaf174575a35fd649be3cb85069d0cc406f1ebba",
+      "snapshot": {
+        "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
+        "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
+        "packages/solid/skills/solid-reach/SKILL.md": "2392f407f91bac6cedd167e4caf1862d9e61fecb62fffc6007ca7491c825cba7",
+        "packages/solid/src/context/ReachProvider.ts": "8e3b5515d222f224bc3e96382cf4257d5ee68a50ad249dff861feacb5e48b759",
+        "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
+        "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
+        "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/server-rendering.md, packages/solid/skills/solid-reach/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/svelte/skills/svelte-reach/SKILL.md": {
+      "fingerprint": "6272b8b383cca06f16168fc04bd19da2d3e9284969a7c0925522739bfda4a655",
+      "snapshot": {
+        "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
+        "docs/svelte.md": "e4893cf1940b7d6a3d00b24b80e0f7a4ba2d9bba1cd45154a84e4b2a8f7f5927",
+        "packages/svelte/skills/svelte-reach/SKILL.md": "983d95dbb11ef1b3cc0b329d27772edfd8dfb33ca83420151924f565b5a91219",
+        "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
+        "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
+        "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
+        "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/server-rendering.md, packages/svelte/skills/svelte-reach/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/tanstack-query/skills/tanstack-query-online/SKILL.md": {
+      "fingerprint": "e635e4a78efdd66fcd517ad85271547db99c6d71f48298c1606ff725ddbd12dd",
+      "snapshot": {
+        "docs/tanstack-query.md": "85282407c938bae8748dc74356ee7adea1fd7ccec4ba4743fde490c8bf5eb24b",
+        "docs/unknown.md": "34e6593b35bdd574a4ff87436b7d658af8376d47b7fbe7bf7618b5aac2a60461",
+        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "febc2c3b2efbf8e87b9b07c30721b41eae18188662e9c9f3dbe4c3a6de1b224e",
+        "packages/tanstack-query/src/toOnlineEventListener.ts": "7b0a0b083bfcf20b52ab2b2221e1cd9043f7f0a9ba8c25d351175ae3a6fa0ac0",
+        "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
+        "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: packages/tanstack-query/skills/tanstack-query-online/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "skill:packages/vue/skills/vue-reach/SKILL.md": {
+      "fingerprint": "723756eac2eb0e91890df3367508496595fbe1be3fcff5f64427fc8cc7c568f8",
+      "snapshot": {
+        "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
+        "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
+        "packages/vue/skills/vue-reach/SKILL.md": "57e4c90a4128dc9f27ab767b43b07020c6aac8243a9f9c5ff65c5e0e4271a45c",
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "181577dc1bb620a73e718efaa32c3605e8b4de23d9e37c8a488effc703ed679e",
+        "packages/vue/src/composables/useNetwork.ts": "f11f0b8b3d7910478483bce5c7f73da838d648b10669c9afea78f754c6455cb1",
+        "packages/vue/src/composables/useReach.ts": "a7ce675e5c5fe88a43fbdcb7db4ff0634131061db3563c8351daaf8526bf20c9",
+        "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
+        "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: docs/server-rendering.md, packages/vue/skills/vue-reach/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    },
+    "planning:_artifacts": {
+      "fingerprint": "8470201567eef5f143fe5e53c0ce54a37fa3a1cd8eda2dbadb2342176fcc0918",
+      "snapshot": {
+        "_artifacts/domain_map.yaml": "fc747a70b01e854fdecb8615b599e760c0e0914432fce988be076ca66124af2d",
+        "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
+        "_artifacts/skill_tree.yaml": "9c0b88b6d7986a1418431aca320ead3839d456fa5c904d04d9430fd71f8c382b",
+        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
+        "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
+        "docs/endpoints.md": "c4610dda547287dc6d21578bed048b072b596cdcdec0097d64f9bcf1f321f1a1",
+        "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
+        "docs/lifecycle.md": "be73992f1e1a0f975d0c125947df19ef515a9064918439492e88614a54ade80f",
+        "docs/mental-model.md": "b17e6b2b40900eaef03f683c8aae6ce15c45bd743961c0bcea2d7af53c3fbc2f",
+        "docs/monitoring.md": "aa805bc2adeabae05f80ee78dffb6784c326f535adeaae9e1346d4f502237b40",
+        "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
+        "docs/react-native.md": "5b3ad553dad6765157c4b9f1e2bbcb8e33d1a92ea0dd7832f461b11cfb839ec6",
+        "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
+        "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
+        "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
+        "docs/svelte.md": "e4893cf1940b7d6a3d00b24b80e0f7a4ba2d9bba1cd45154a84e4b2a8f7f5927",
+        "docs/tanstack-query.md": "85282407c938bae8748dc74356ee7adea1fd7ccec4ba4743fde490c8bf5eb24b",
+        "docs/testing.md": "8ab0ea02994efd14a7c4da9b4fd6baeee3f21858f2b126d389cd6fef62f9cc0f",
+        "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
+        "docs/unknown.md": "34e6593b35bdd574a4ff87436b7d658af8376d47b7fbe7bf7618b5aac2a60461",
+        "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
+        "docs/writing-an-adapter.md": "64e418f71fb6c0fccdb60ab225d62b689a673e42203e5e12fa42332ad8acd44d",
+        "packages/adapters/browser/README.md": "7472e7882f222bfd99332f2b3e39874d42d84916ffb616bf14e60135ea666d23",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "373460f348da69979594097f714fef26d53068b709efb91aad8c6b8a111ac919",
+        "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
+        "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
+        "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
+        "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15",
+        "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "1d4255e638b092d225fab946537efa4aad03f01a50b54d8eda2fffbb028f47ce",
+        "packages/adapters/expo-network/src/expoNetwork.ts": "cf5d9ec663339e40e72bd3ac000f8a1e8ab21b8420027e4a9b2dd0eaa3f81fcf",
+        "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "297501948ccbdfd0f3df48cdfd693bc2837a71b5c11baf7668f869568de438bf",
+        "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "b2c4528f10999db754a6231e7bf010fb76fb694d8b409514041bd9b662457998",
+        "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5d02aebd9290b63de1ee8d695f517ebc38f0286a6dfcce2119546fb5032d6d95",
+        "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f",
+        "packages/adapters/http/skills/http-endpoint/SKILL.md": "134cb2b2f56a41ecfe2331fa8ed0e152edc4932163e06efab6966345e4a7b45a",
+        "packages/adapters/http/src/http.ts": "922273af39c975d48d1d0afccf8272cfca0cf53fb2762966f149eb42a4ad2e6c",
+        "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
+        "packages/adapters/http/src/utils/sendRequest.ts": "da385cac0b80205ff63278ad28e17ad657bc9d8d1f6b6f86551edccbf710bc34",
+        "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "a5f709bf9625f5e70a5b4b1f2049c86474878d580826e1567871200a92159caf",
+        "packages/adapters/netinfo/src/netInfo.ts": "f4b4761a7ee7f3bb480ae9e13e613a388748ce6d119fa20b7fc4ab872bd04d19",
+        "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "77432b0d8c92e46fbf3a8a5eeefda9aa83dec4ad47258abe583d38441a4457db",
+        "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "0bbae8b0ed66f5dc8eb5ed9bfa8b05353ac308271f5c00bd342d29cda0f157fd",
+        "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
+        "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9",
+        "packages/core/skills/endpoint-checks/SKILL.md": "a27dc0b203f13b27edd3df28f23356a8e593f6cd0ede3db302f027b36c93081e",
+        "packages/core/skills/network-conditions/SKILL.md": "6b9f8bbeb67acf20402c9d39a682d06b35d6a97e1b5b47661690c65d4107f9a9",
+        "packages/core/skills/reach-runtime/SKILL.md": "1673b1701bd2f61eafe2fdd8a36d104b977b7015c2a394d31ee58bb77ce28a27",
+        "packages/core/skills/reach-runtime/references/activity.md": "09f197e6c68aa55d5c77e318ba15d2210495247588c1b0df190218aa0b1a5db2",
+        "packages/core/skills/reach-runtime/references/diagnostics.md": "ab698f6b2349aa70006a75c3a3d9f88376f68c4dada876f9ca3404fe33457afd",
+        "packages/core/skills/test-network/SKILL.md": "d942f73b9a2af3d37580e5344a209fac90a7eb6fa325435f781f6e066264b62c",
+        "packages/core/skills/write-adapter/SKILL.md": "abfaa931e144d2961353d0c4903268ecf335a795276e9f35c872f640fdd95c86",
+        "packages/core/src/mock.ts": "3039b76ff6d6de345bf6cdbe9458ebb32267f8bb848c5fd043dbed4029bb8eb9",
+        "packages/core/src/mock/createMockEndpoint.ts": "fe44fca1bfaab78d7ff8438a667a792af74803545fcff0d8aed35aa349040617",
+        "packages/core/src/mock/createMockNetwork.ts": "3ff1e75cf8e0c83f5a9be22e06e94a433ce0ee8847c30e24883841dbefc71275",
+        "packages/core/src/mock/createTestClock.ts": "4fdca1ac7af5b0213080acf4f4de4d94a3770e3137f1efbd9db6e3df92f074ae",
+        "packages/core/src/testing/testNetworkAdapter.ts": "27af7daf5d5f7b7ee39bb41b00ecc447bc87c37682d768fb42950ff1c66dac84",
+        "packages/core/src/types/ConditionState.ts": "3ddc85bd923d666776427f1441eb2ff161a24cfb0ad4e60e61fad9bbd0b4b2ad",
+        "packages/core/src/types/EndpointDefinition.ts": "5a3e9befb0995fa7c27d88e351cc98b4ed52462c178477f524cda03360315b13",
+        "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
+        "packages/core/src/types/EndpointState.ts": "0cf15d9e53cd4783c4c147cd6669103c9eaa1c4f48d21d0d94a56b31f4f1cf61",
+        "packages/core/src/types/Evidence.ts": "7149cecfc7012b623b82d9da8c637f0a809af46997a07c165e5b55da1950cff6",
+        "packages/core/src/types/FieldCapability.ts": "2578211921291affe0aec5e8af478c324a07b941651389514f43c9c573eecf8c",
+        "packages/core/src/types/FieldObservation.ts": "36334ed339a838825c577bdbe146202c44e447748e2335fdafccff1447ddb20c",
+        "packages/core/src/types/MonitoringPolicy.ts": "9eb3c728d06df3614690cacd6baf27eac40086889ca3b3076f07298e75226478",
+        "packages/core/src/types/NetworkAdapter.ts": "b0b74d3bc82fd8c430ffe7b3121996c3d4496b930587068bcae415b303e86343",
+        "packages/core/src/types/NetworkAdapterContext.ts": "9f4ead339745fc0368c1a038ffefb94d6d9077c54c9bd3385eb202fddd6cd662",
+        "packages/core/src/types/NetworkObservation.ts": "6c1a4990284cef083367c3b29cd3480c2f90b3fd3034c608c0b0f4dd0fa8d35f",
+        "packages/core/src/types/NetworkRequirements.ts": "d73fd40cba5364b4583f0917e1e7b50b41772d07106dfa2f9e2d4263f6fbe454",
+        "packages/core/src/types/NetworkSession.ts": "89a3c37f6e1e8af50203dab62aa20592616377a4dec9959f11d585770f36d280",
+        "packages/core/src/types/NetworkState.ts": "b288abd5d00a27a471563e45327b59db76d36e1f9eacaee8698426050d20e78a",
+        "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
+        "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
+        "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
+        "packages/core/src/utils/Reach.ts": "bcbef448e85f5ca698645ada34ad357e07fb690215626d349374d8c6e8398278",
+        "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
+        "packages/core/src/utils/any.ts": "1672ddc6b1cb3deedea7f2b179f2aa2973f717c944d68b29d85695a44fe8242b",
+        "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
+        "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632",
+        "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d",
+        "packages/react/skills/react-reach/SKILL.md": "1876bbf20a44df301064eb2e355791181db8f66d9a66246f098e9471d74aa460",
+        "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
+        "packages/react/src/context/ReachProvider.tsx": "81dabcd864edc7dbf5afac73fe5249f954c96be8e7106bcc62af8d83a4cd7b99",
+        "packages/react/src/hooks/internal/useSelectedValue.ts": "0f7ee7e651e43e4417e793b2f8160dd3d203bf722da4a1d35aaf082c140b16dc",
+        "packages/react/src/hooks/useCondition.ts": "fc9788dba91c005df4ccb56c932be4eaeb64f1a51472299cbdee2b5503c56dce",
+        "packages/react/src/hooks/useEndpoint.ts": "2926cee23c59508d64679fd975f3e11ea9f4a4b7ad99bcc8b034e00660da61d4",
+        "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
+        "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b",
+        "packages/solid/skills/solid-reach/SKILL.md": "2392f407f91bac6cedd167e4caf1862d9e61fecb62fffc6007ca7491c825cba7",
+        "packages/solid/src/context/ReachProvider.ts": "8e3b5515d222f224bc3e96382cf4257d5ee68a50ad249dff861feacb5e48b759",
+        "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
+        "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
+        "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7",
+        "packages/svelte/skills/svelte-reach/SKILL.md": "983d95dbb11ef1b3cc0b329d27772edfd8dfb33ca83420151924f565b5a91219",
+        "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
+        "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
+        "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
+        "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9",
+        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "febc2c3b2efbf8e87b9b07c30721b41eae18188662e9c9f3dbe4c3a6de1b224e",
+        "packages/tanstack-query/src/toOnlineEventListener.ts": "7b0a0b083bfcf20b52ab2b2221e1cd9043f7f0a9ba8c25d351175ae3a6fa0ac0",
+        "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
+        "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82",
+        "packages/vue/skills/vue-reach/SKILL.md": "57e4c90a4128dc9f27ab767b43b07020c6aac8243a9f9c5ff65c5e0e4271a45c",
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "181577dc1bb620a73e718efaa32c3605e8b4de23d9e37c8a488effc703ed679e",
+        "packages/vue/src/composables/useNetwork.ts": "f11f0b8b3d7910478483bce5c7f73da838d648b10669c9afea78f754c6455cb1",
+        "packages/vue/src/composables/useReach.ts": "a7ce675e5c5fe88a43fbdcb7db4ff0634131061db3563c8351daaf8526bf20c9",
+        "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
+        "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
+      },
+      "head": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+      "outcome": "updated",
+      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "evidence": [
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/conditions.md, docs/endpoints.md, docs/lifecycle.md, docs/monitoring.md, docs/server-rendering.md, docs/testing.md, docs/writing-an-adapter.md, packages/adapters/browser/README.md, packages/adapters/browser/skills/browser-adapter/SKILL.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md, packages/adapters/http/skills/http-endpoint/SKILL.md, packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/network-conditions/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/skills/reach-runtime/references/diagnostics.md, packages/core/skills/test-network/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-reach/SKILL.md, packages/solid/skills/solid-reach/SKILL.md, packages/svelte/skills/svelte-reach/SKILL.md, packages/tanstack-query/skills/tanstack-query-online/SKILL.md, packages/vue/skills/vue-reach/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
+      ]
+    }
+  }
+}

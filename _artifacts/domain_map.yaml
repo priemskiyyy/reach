@@ -1,0 +1,712 @@
+library:
+  name: reach-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/reach
+  description: An application-owned model of network evidence, with framework bindings, adapters for the browser, NetInfo and Expo Network, HTTP endpoint checks and a TanStack Query bridge.
+  primary_framework: framework-agnostic
+domains:
+  - name: Running Reach
+    slug: runtime
+    description: One Reach per application, its leases, state, evidence, activity, diagnostics and errors.
+  - name: Deciding with conditions
+    slug: conditions
+    description: Three-valued conditions on facts and endpoints, and each feature's choice for unknown.
+  - name: Checking your endpoints
+    slug: endpoints
+    description: Checks of your own services on demand or while monitored, their freshness and scopes, and the HTTP definition.
+  - name: Network sources
+    slug: sources
+    description: The browser, NetInfo and Expo Network adapters, and writing a new one.
+  - name: Reading Reach in components
+    slug: framework-bindings
+    description: The React, Vue, Solid and Svelte bindings over one Reach.
+  - name: Integrations
+    slug: integrations
+    description: Feeding Reach conditions to other libraries.
+  - name: Testing
+    slug: testing
+    description: Tests for code that uses Reach, over the mock network, endpoint and clock.
+skills:
+  - name: reach-runtime
+    slug: reach-runtime
+    domain: runtime
+    description: "Use when creating, starting or disposing a Reach network runtime (@priemskiyyy/reach): new Reach({ adapter, endpoints, activity, timeouts, maxOutstandingChecks }), start() leases, lease.ready and release, refresh, dispose, network.status, reading network.state facts with their evidence and capabilities, subscribing to state outside components instead of polling or copying it, an activity source for the foreground, Reach on a server or during hydration, network.native, diagnostics, and ReachError codes. Not for deciding with conditions (network-conditions) or checking endpoints (endpoint-checks)."
+    packages:
+      - "@priemskiyyy/reach"
+    tasks:
+      - "Create, start, release and dispose one Reach"
+      - "Read network state and evidence outside components through subscriptions"
+      - "Pass an activity source and run Reach on a server"
+      - "Read diagnostics for a status panel or an error reporter"
+    covers: []
+    failure_modes:
+      - mistake: "One started Reach shared by server requests"
+        mechanism: "A module-level Reach started on a server is shared by every user of that process. Start it on the client only, and create one per request if a server render must read a source of its own: the hooks render unknown snapshots from a Reach that never started."
+        source: "docs/server-rendering.md"
+        priority: CRITICAL
+        status: active
+      - mistake: "Copying the state once, or polling it"
+        mechanism: "A value copied at startup is the unknown snapshot every Reach begins with, and stays wrong. Polling misses changes between ticks and runs forever; the subscription runs once per change and ends with `stop()`. A Boolean also throws away `unknown`: decide with a condition instead."
+        source: "src/types/ObservableValue.ts, docs/mental-model.md"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the listener to receive the value, or to replay"
+        mechanism: "`subscribe((state) => …)` fails to compile: the listener takes no arguments. Read `get()` inside it, and once at subscription time, because `subscribe` never calls the listener with the current value."
+        source: "src/types/ObservableValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Never starting the runtime"
+        mechanism: "Reading, subscribing, conditions and every binding hook observe only. Without a lease, `state` stays the unknown snapshot, `refresh()` and endpoint `check()` reject with `NOT_STARTED`, and no monitor checks. Start in the entry file, or render the binding's provider with `start`."
+        source: "docs/lifecycle.md"
+        priority: HIGH
+        status: active
+      - mistake: "Treating `lease.ready` or `status` as connectivity"
+        mechanism: '`ready` and `{ state: "running" }` say the source is adopted, never that anything is reachable. A device with no network still opens its source and runs. Read facts or conditions for connectivity.'
+        source: "src/types/RuntimeLease.ts, src/types/RuntimeStatus.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing to stop for a while"
+        mechanism: "`dispose()` cannot be undone, and a component cleanup that disposes breaks the Reach for the whole app (React Strict Mode runs that cleanup on mount). Release the lease instead; the source closes when the last lease goes."
+        source: "docs/lifecycle.md#disposal"
+        priority: HIGH
+        status: active
+      - mistake: "Creating a Reach per component or per call"
+        mechanism: "A Reach created in a component body, a hook or a request helper opens its own session, owns its own endpoint results and is never shared or disposed. Create it once at module scope and import it."
+        source: "docs/getting-started.md#create-the-reach"
+        priority: HIGH
+        status: active
+      - mistake: "Reading `null` cost facts as false"
+        mechanism: '`!state.cost.metered` is `true` for `null`, so code that means "unmetered" runs on every platform that cannot tell. Compare with `=== false`, or use `network.condition({ metered: false })` and decide on `unknown`.'
+        source: "src/types/NetworkState.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Configuring the SDK through `network.native`"
+        mechanism: "The native object is borrowed from the application. Configuring it or removing listeners through it breaks the adapter's assumptions; keep your own reference to the SDK for its own features."
+        source: "docs/native-access.md"
+        priority: MEDIUM
+        status: active
+  - name: network-conditions
+    slug: network-conditions
+    domain: conditions
+    description: "Use when deciding what a feature does from network evidence with Reach (@priemskiyyy/reach): network.condition({ connection, internet, type, metered, expensive, constrained, saveData }), the met, unmet and unknown statuses and their reasons, all, any and not, createCondition over network state and application settings, an endpoint's available condition, replacing an isOnline flag or navigator.onLine check, offline banners, automatic versus user-requested work, and facts a platform never reports. Not for the runtime lifecycle (reach-runtime) or running endpoint checks (endpoint-checks)."
+    packages:
+      - "@priemskiyyy/reach"
+    tasks:
+      - "Write conditions on network facts and endpoints"
+      - "Decide what a feature does on unknown"
+      - "Combine conditions and derive one from application settings"
+    covers: []
+    failure_modes:
+      - mistake: "Coercing a condition into one Boolean"
+        mechanism: '`=== "met"` silently makes every platform that cannot tell behave as metered (prefetch never runs on the web), and `!== "unmet"` makes it behave as unmetered (data is spent on iOS). Both also copy the value once. Write the choice per feature, with the status in hand, at the moment of the decision.'
+        source: "docs/unknown.md#do-not-coerce"
+        priority: HIGH
+        status: active
+      - mistake: "Requiring a fact the platform never reports"
+        mechanism: '`network.condition({ internet: "online" })` with the browser adapter is always `unknown` with `unsupported`, because a browser cannot tell whether the internet works; `{ metered: false }` is `unknown` everywhere except Android through NetInfo, and `constrained` is never reported by the shipped adapters. A feature gated on `met` there never runs. For "can we reach our service", use the endpoint''s `available`; for cost, decide `unknown` explicitly and give the user an exit.'
+        source: "docs/adapters.md#what-each-one-can-tell"
+        priority: HIGH
+        status: active
+      - mistake: "Reading a link as internet"
+        mechanism: '`{ connection: "connected" }` says the device has a link, from a browser hint or a native path. A phone on hotel Wi-Fi is connected while a sign-in page blocks the internet. Use it as a nudge, such as offering a reconnect; check an endpoint for whether your service answers.'
+        source: "docs/mental-model.md#facts"
+        priority: HIGH
+        status: active
+      - mistake: "An offline banner on unknown"
+        mechanism: '`state.internet.status !== "online"` shows "offline" on every platform that cannot tell. Show the banner only when a condition is met, such as `network.condition({ connection: "disconnected" })`, and show nothing on `unknown`.'
+        source: "docs/unknown.md#common-choices"
+        priority: HIGH
+        status: active
+      - mistake: "Treating an endpoint failure as offline"
+        mechanism: "`apiAvailable` unmet means that one endpoint failed its check. The network can work while the API is down, behind a captive portal, or blocked by CORS or a service worker. Show the endpoint's own state; never flip a network flag from it."
+        source: "docs/troubleshooting.md#why-did-a-failed-api-check-not-mark-the-device-offline"
+        priority: HIGH
+        status: active
+      - mistake: "An evaluator that reads observables it did not declare"
+        mechanism: "`createCondition` re-evaluates only when a declared source changes. An evaluator that calls `otherStore.get()` directly reads it once and goes stale. Put every observable it reads in `sources`."
+        source: "src/utils/createCondition.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `not` to answer unknown"
+        mechanism: '`not(unknown)` is `unknown`. "Not on cellular" stays unknown wherever the type is unknown; decide on it like any other condition.'
+        source: "src/utils/not.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Creating and subscribing to conditions in a hot path"
+        mechanism: "Each `network.condition(…)` call creates a new condition. Subscribing to a fresh one on every call without unsubscribing keeps each one attached to the state. Create conditions once and reuse them."
+        source: "src/utils/Reach.ts"
+        priority: MEDIUM
+        status: active
+  - name: endpoint-checks
+    slug: endpoint-checks
+    domain: endpoints
+    description: "Use when checking whether your own service answers with Reach (@priemskiyyy/reach): endpoints in new Reach options, network.endpoint(name), check() with joined callers, timeouts, SUPERSEDED, PROBE_ERROR and CAPACITY_EXHAUSTED, endpoint state and freshness, staleAfter and invalidate(), the available condition, monitor() with a monitoring policy (on, interval, minInterval, jitter, whenOffline, allowWithoutActivity), checking again after a network change or a return to the foreground, scoping results to the signed-in account, and a custom check function. Not for writing the HTTP request itself (@priemskiyyy/reach-http's http-endpoint) or deciding with conditions (network-conditions)."
+    packages:
+      - "@priemskiyyy/reach"
+    tasks:
+      - "Check an endpoint on demand"
+      - "Monitor an endpoint with a policy"
+      - "Scope endpoint results to an account"
+    covers: []
+    failure_modes:
+      - mistake: "Expecting observers to check"
+        mechanism: "Reading `state` or `available`, subscribing, every binding hook and diagnostics send nothing. A hundred components watching an endpoint never check it. Call `check()`, or hold `monitor()` from the code that owns the feature."
+        source: "docs/monitoring.md#demand-not-a-scheduler"
+        priority: HIGH
+        status: active
+      - mistake: "Polling or retrying with a timer"
+        mechanism: "The timer checks in the background, ignores `minInterval`, survives every owner and runs before the runtime starts (each call rejects with `NOT_STARTED`). The monitor coalesces triggers, pauses in the background and stops with its last release."
+        source: "docs/monitoring.md"
+        priority: HIGH
+        status: active
+      - mistake: "Treating a rejection as unavailability, or leaving it unhandled"
+        mechanism: 'A failed endpoint resolves with verdict `fail`. A rejection says the check could not answer: `SUPERSEDED` after a network change, `CAPACITY_EXHAUSTED`, `SCOPE_UNAVAILABLE`. Mapping every rejection to "API down" shows outages that never happened. A fire-and-forget `check()` without a `catch` loses why it could not answer, and a refused one (`NOT_STARTED`, `SCOPE_UNAVAILABLE`, `CAPACITY_EXHAUSTED`) becomes an unhandled rejection.'
+        source: "docs/endpoints.md#check"
+        priority: HIGH
+        status: active
+      - mistake: "Monitoring without an activity source"
+        mechanism: '`monitoring: { interval: 15_000 }` or `on: ["foreground"]` without `activity` throws `INVALID_CONFIGURATION` when the Reach is constructed. Pass an activity source, or set `allowWithoutActivity: true` for an interval that may run in the background.'
+        source: "src/utils/internal/endpoints/resolveEndpoint.ts"
+        priority: HIGH
+        status: active
+      - mistake: "A monitor nobody releases"
+        mechanism: "`monitor()` in a component or service without calling its release keeps demand alive after the owner is gone. Return the release from the effect or store it with the owner."
+        source: "src/types/EndpointHandle.ts"
+        priority: HIGH
+        status: active
+      - mistake: "One account's result answering for another"
+        mechanism: "A health check that depends on the signed-in user, without `scope`, keeps the previous user's result after a switch. Give the endpoint the account as `scope`; a `null` key while signed out refuses checks instead of failing them."
+        source: "docs/endpoints.md#scopes"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting a passed check to guarantee the next request"
+        mechanism: "`available` met means a check passed recently. The request itself still handles its own failure, and one endpoint covers one service: a healthy API says nothing about upload storage or a third party's CDN. Define another endpoint or handle each request's failure."
+        source: "docs/endpoints.md#what-an-endpoint-cannot-tell-you"
+        priority: MEDIUM
+        status: active
+      - mistake: "Checks that ignore their signal"
+        mechanism: "A check whose client ignores `signal` keeps running after Reach stops waiting and holds one of `maxOutstandingChecks` (4) until it settles; enough of them and the next check rejects with `CAPACITY_EXHAUSTED`. `diagnostics.get().checks.detached` counts them. Pass the signal to your client."
+        source: "docs/troubleshooting.md#why-did-capacity-become-exhausted-after-ignored-aborts"
+        priority: MEDIUM
+        status: active
+  - name: test-network
+    slug: test-network
+    domain: testing
+    description: "Use when testing application code that uses Reach (@priemskiyyy/reach): createMockNetwork with emit, observed, reserve, invalidate, reportError, held opens and refreshes and stats, createMockEndpoint with pass, fail, inconclusive, throwNext and calls, createTestClock with advance, skip and setNow, testing conditions and decisions on met, unmet and unknown, endpoint freshness and scopes, component tests over a mock Reach, and disposing between tests. Not for testing a network adapter against the contract (write-adapter)."
+    packages:
+      - "@priemskiyyy/reach"
+    tasks:
+      - "Drive a mock network, endpoint and clock in tests"
+      - "Test components over a mock Reach"
+    covers: []
+    failure_modes:
+      - mistake: "Mocking Reach or the hooks"
+        mechanism: 'A hand-written `{ get: () => ({ status: "met" }) }` or a mocked `useCondition` tests nothing Reach does: no reasons, no `unknown`, no expiry, no supersession. Drive a real Reach through the mock network and endpoint.'
+        source: "docs/testing.md"
+        priority: HIGH
+        status: active
+      - mistake: "Testing only the happy path"
+        mechanism: "A feature that works on `met` can still coerce `unknown` wrongly. Cover `mock.emit({})` and an `unsupported` report for every decision, and a `fail` and a timeout for every endpoint."
+        source: "docs/testing.md#testing-your-conditions"
+        priority: HIGH
+        status: active
+      - mistake: "Real time instead of the test clock"
+        mechanism: "Sleeping until `staleAfter` passes makes slow, flaky tests, and timers keep running after the test. Pass `createTestClock()` as `clock` and `advance` it."
+        source: "docs/testing.md#the-test-clock"
+        priority: HIGH
+        status: active
+      - mistake: "Leaking runtimes between tests"
+        mechanism: "A Reach that is never disposed keeps its session, listeners and timers into the next test. Dispose every Reach in `afterEach`, and assert `mock.stats().activeSessions` is `0` after releasing in tests about lifetime."
+        source: "src/mock/types/MockNetworkStats.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Answering before the check started"
+        mechanism: "`probe.pass()` throws when no check is waiting. While the runtime is idle, `check()` rejects with `NOT_STARTED`; while it is starting, the check waits. Await `network.start().ready` first."
+        source: "src/mock/createMockEndpoint.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting `emit` to keep earlier facts"
+        mechanism: "`mock.emit({ cost: { metered: observed(true) } })` after a report with a connection makes the connection unknown again. Repeat every fact the test relies on in each `emit`."
+        source: "docs/testing.md#the-mock-network"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: sources
+    description: "Use when writing a Reach network adapter for a source the shipped adapters do not cover (@priemskiyyy/reach): the NetworkAdapter shape with name, available and open(context), emit, reserve for slower reads, invalidate for gaps, reportError, onDispose cleanups, the session's native object, capabilities and refresh, complete NetworkObservation reports, FieldObservation statuses and bases, typing a provider structurally instead of importing it, and proving the adapter with testNetworkAdapter from @priemskiyyy/reach/testing. Not for using the browser, NetInfo or Expo Network adapters, or the mock network in application tests (test-network)."
+    packages:
+      - "@priemskiyyy/reach"
+    tasks:
+      - "Write a network adapter for a source"
+      - "Prove it with the conformance suite"
+    covers: []
+    failure_modes:
+      - mistake: "Reporting an ambiguous answer as offline"
+        mechanism: "`null` means the provider has not decided. Turning it into `offline` makes every condition that requires the internet unmet and every banner say offline on a working network. An adapter is never stronger than its source."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: CRITICAL
+        status: active
+      - mistake: "Reading before subscribing"
+        mechanism: "`const state = await source.read(); source.subscribe(...)`. A change between the read and the subscription is lost until the next one. Subscribe first, then read through a slot from `context.reserve()`, so the event wins over the read it raced."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "Touching the source before `open`"
+        mechanism: "An adapter factory that subscribes, reads or registers listeners when it is called runs even when no Reach starts, and its listeners are never removed. Do everything in `open`, and register each listener's removal with `context.onDispose`. The conformance suite's first check fails on a subscription made before `open`."
+        source: "src/testing/testNetworkAdapter.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Building a report from a partial event"
+        mechanism: "A change event that carries only the field that changed must not produce a report with the rest `unknown`, and must not patch an old report either: read the whole state and report it, or report from a full state object the event carries."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "Declaring a fact unsupported and reporting it, or the reverse"
+        mechanism: 'A fact declared `{ support: "unsupported" }` must be reported `unsupported` on every emit, and only such a fact may be. A `current` fact''s basis must be in its declared `bases`. Contradictions fail the conformance suite''s third and seventh checks.'
+        source: "src/testing/testNetworkAdapter.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Importing or configuring the SDK"
+        mechanism: "An adapter that imports the provider pins its version, breaks on web builds and can reconfigure a module the application owns. Take it as an option typed structurally, call only what the adapter needs, and remove only its own listeners."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: HIGH
+        status: active
+      - mistake: "Throwing when the host lacks the source"
+        mechanism: "Answer `false` from `available()` instead: Reach then runs with every fact `unsupported` for `source-unavailable`, which is what servers and web builds of native code need."
+        source: "src/types/NetworkAdapter.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Swallowing a failed read"
+        mechanism: "A `read()` that rejects with no handler leaves the facts as they were. Pass the slot's `reportError` as the rejection handler so the supported facts become `error` until the next report."
+        source: "docs/writing-an-adapter.md#the-rules"
+        priority: MEDIUM
+        status: active
+  - name: http-endpoint
+    slug: http-endpoint
+    domain: endpoints
+    description: "Use when defining a Reach endpoint checked over HTTP with @priemskiyyy/reach-http: http({ request, test, staleAfter, timeout, scope, monitoring }), calling your own API client or fetch with the check's signal, a typed test over the parsed answer, what counts as pass, fail and a probe error, response.ok with fetch, tokens and the signed-in account through scope, the health route (no-store, service workers, captive portals, redirect: error, CORS), and clients that ignore abort. Not for when checks run or what their results mean (@priemskiyyy/reach's endpoint-checks)."
+    packages:
+      - "@priemskiyyy/reach-http"
+    tasks:
+      - "Define an endpoint check through your own HTTP client"
+      - "Design the health route the check calls"
+    covers: []
+    failure_modes:
+      - mistake: "A request that resolves on an error status"
+        mechanism: "Without a test any answer passes, and `fetch` answers a 503, a captive portal's page and a cached response alike. The endpoint shows `available` while the service is down."
+        source: "src/http.ts, docs/http.md#with-fetch"
+        priority: CRITICAL
+        status: active
+      - mistake: "Dropping the signal"
+        mechanism: "`request: () => client.health.get()` keeps every abandoned check running. Enough of them exhaust `maxOutstandingChecks` and the next `check()` rejects with `CAPACITY_EXHAUSTED`; `diagnostics.get().checks.detached` counts them. Pass `signal` to the client."
+        source: "docs/troubleshooting.md#why-did-capacity-become-exhausted-after-ignored-aborts"
+        priority: HIGH
+        status: active
+      - mistake: "A test that throws"
+        mechanism: "A throwing test is the check's own bug: `check()` rejects with `PROBE_ERROR` and the previous result stays, so the endpoint never becomes unavailable. Validate the shape in `request`, where a failure is `request-failed`, and keep the test a pure Boolean reading."
+        source: "src/http.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Fetching a token or account inside the request"
+        mechanism: "A token refresh or a missing session that throws inside `request` marks your API unavailable, and a token that resolves after a long refresh eats the check's deadline. Resolve sign-in outside the endpoint and pass the account as `scope`; read the token in your client's own request pipeline."
+        source: "docs/http.md#the-request"
+        priority: HIGH
+        status: active
+      - mistake: "Catching the failure inside the request"
+        mechanism: '`request: (context) => client.health.get(context).catch(() => ({ status: "degraded" as const }))` turns a refused connection into a received answer: the check fails as `test-failed` with response `received`, which claims the server answered. Let the request reject.'
+        source: "src/utils/sendRequest.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "A health route a cache or service worker answers"
+        mechanism: "A cached or service-worker response passes while the server is down. Use `no-store` on the route and on the request, and exclude the route from the service worker."
+        source: "docs/http.md#the-health-endpoint"
+        priority: MEDIUM
+        status: active
+  - name: browser-adapter
+    slug: browser-adapter
+    domain: sources
+    description: "Use when observing the network in a web application with @priemskiyyy/reach-browser: browser() and its target option, what it reports (navigator.onLine as a connection hint, the Network Information type and data saver where present), why internet and cost stay unsupported on the web, offline banners, replacing navigator.onLine and online/offline listeners, page hide, freeze and back/forward cache gaps, server rendering, and network.native's connection object. Not for React Native or Expo (netinfo-adapter, expo-network-adapter)."
+    packages:
+      - "@priemskiyyy/reach-browser"
+    tasks:
+      - "Observe the network in a web application"
+      - "Show an offline banner on the web"
+    covers: []
+    failure_modes:
+      - mistake: "Requiring the internet on the web"
+        mechanism: "`internet.status` is unsupported in every browser, so the first condition is `unknown` forever and a feature gated on `met` never runs. Your endpoint is the evidence."
+        source: "src/utils/readBrowserObservation.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Reading `navigator.onLine` beside Reach"
+        mechanism: "A component that reads `navigator.onLine` or listens to `online` and `offline` itself duplicates the adapter, copies a value that goes stale, and skips the page lifecycle gaps. Read `network.condition({ connection: … })` through the binding instead."
+        source: "src/browser.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Treating a connected browser as online"
+        mechanism: "`connection.status` `connected` comes from `navigator.onLine`, which is `true` behind a captive portal and on a local network without an uplink. Use it for nudges such as offering a retry, never as proof that a request will succeed."
+        source: "packages/adapters/browser/README.md#what-it-reports"
+        priority: HIGH
+        status: active
+      - mistake: "Inferring the transport from the effective type"
+        mechanism: '`navigator.connection.effectiveType` (`4g`, `3g`) is a speed estimate, not a radio or a transport. The adapter never reads it. Use `network.condition({ type: "cellular" })`, which is `unknown` (with the reason `unsupported`) where the browser does not expose the type.'
+        source: "packages/adapters/browser/README.md#what-it-reports"
+        priority: MEDIUM
+        status: active
+      - mistake: "Reading data saver as metered"
+        mechanism: "`saveData` is the user's wish to save data, reported as `preferences.saveData`; it never sets `cost.metered`. A feature that should respect it requires `{ saveData: false }` itself."
+        source: "src/utils/readSaveData.ts"
+        priority: MEDIUM
+        status: active
+  - name: netinfo-adapter
+    slug: netinfo-adapter
+    domain: sources
+    description: 'Use when observing the network in React Native or Expo through NetInfo with @priemskiyyy/reach-netinfo: netInfo({ sdk, platform, internet }), passing Platform.OS and the NetInfo module, how isConnected, type and isInternetReachable map to facts, why a false reachability is unknown and not offline, Android-only metering, internet: "ignore", NetInfo.configure and refresh, the web build, and replacing useNetInfo or addEventListener with Reach conditions. Not for Expo Network (expo-network-adapter) or the activity source (reach-runtime).'
+    packages:
+      - "@priemskiyyy/reach-netinfo"
+    tasks:
+      - "Observe the network in React Native through NetInfo"
+      - "Choose the adapter for a web build of the app"
+    covers: []
+    failure_modes:
+      - mistake: "Treating a false reachability as offline"
+        mechanism: "NetInfo reports `isInternetReachable: false` after its own reachability request failed or was skipped, while the device has a working path. Reach reads that as `unknown` with `source-ambiguous`; only a native report of no path is offline."
+        source: "src/utils/readNetInfoInternet.ts"
+        priority: CRITICAL
+        status: active
+      - mistake: "Reading NetInfo beside Reach"
+        mechanism: "`useNetInfo()`, `NetInfo.fetch()` or `NetInfo.addEventListener` next to a Reach gives the app two models of the network that disagree on every ambiguous answer. Read facts and conditions from the Reach, and endpoints for whether your service answers."
+        source: "docs/adapters.md#what-the-table-means-for-you"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting metering on iOS"
+        mechanism: '`{ metered: false }` is `unknown` with `unsupported` on iOS through NetInfo, always. A feature gated on `met` never runs on iPhones. Decide `unknown` per feature and give the user an exit such as "allow any network".'
+        source: "src/utils/getNetInfoCapabilities.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Omitting the activity source"
+        mechanism: "Without `activity`, Reach treats the app as always in the foreground: a network change in the background still triggers monitored checks, a return to the foreground is not a gap, and an `interval` or the `foreground` trigger throws `INVALID_CONFIGURATION` at construction. Pass the `AppState` activity source from reach-runtime's activity reference."
+        source: "docs/react-native.md#appstate-as-the-activity-source"
+        priority: HIGH
+        status: active
+      - mistake: 'Expecting `internet: "ignore"` to stop NetInfo''s requests'
+        mechanism: "It changes what Reach reads, not what NetInfo does. Turn NetInfo's reachability requests off with `NetInfo.configure`."
+        source: "packages/adapters/netinfo/README.md#options"
+        priority: MEDIUM
+        status: active
+      - mistake: "Requiring low data mode"
+        mechanism: "`{ constrained: false }` can never be met through NetInfo: the fact is unsupported. Leave it out or decide `unknown`."
+        source: "src/utils/readNetInfoObservation.ts"
+        priority: MEDIUM
+        status: active
+  - name: expo-network-adapter
+    slug: expo-network-adapter
+    domain: sources
+    description: "Use when observing the network in an Expo app through expo-network with @priemskiyyy/reach-expo-network: expoNetwork({ sdk, platform }) with import * as Network and Platform.OS, the per-platform mapping of isConnected, type and isInternetReachable, why an iOS NONE read and Android UNKNOWN are unknown, Android's validated internet, no cost facts, Expo SDK 58 and expo-network 58.0.1 as the floor, refresh, the web build, and replacing useNetworkState with Reach conditions. Not for NetInfo (netinfo-adapter) or the activity source (reach-runtime)."
+    packages:
+      - "@priemskiyyy/reach-expo-network"
+    tasks:
+      - "Observe the network in Expo through expo-network"
+    covers: []
+    failure_modes:
+      - mistake: "Reading `useNetworkState` beside Reach"
+        mechanism: "`isInternetReachable` is false on Android when validation fails or the network is suspended, and on iOS a timed-out read looks like no path. Reading the SDK directly gives the app a second model that calls those offline."
+        source: "src/utils/readExpoInternet.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Gating a feature on metering"
+        mechanism: "`{ metered: false }` is `unknown` with `unsupported` on every Expo Network device. Decide `unknown` explicitly with a user exit, or use `netInfo()` on Android, which reports metering."
+        source: "src/utils/getExpoCapabilities.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Requiring the internet on iOS"
+        mechanism: '`{ internet: "online" }` is never met on iOS through Expo Network. Check your endpoint instead.'
+        source: "src/utils/readExpoInternet.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Installing it on Expo SDK 57"
+        mechanism: "The peer is `expo-network` 58.0.1 or later, and the mapping was read from 58's sources. On SDK 57 use `@priemskiyyy/reach-netinfo`."
+        source: "packages/adapters/expo-network/package.json"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting a refresh to confirm a disconnection on iOS"
+        mechanism: "A refresh is a read, and an iOS `NONE` read is ambiguous. Wait for the live event, or show `unknown` until it arrives."
+        source: "src/utils/trustsNoPath.ts"
+        priority: MEDIUM
+        status: active
+  - name: react-reach
+    slug: react-reach
+    domain: framework-bindings
+    description: "Use when reading Reach network state in React or React Native with @priemskiyyy/reach-react: ReachProvider with network and start, useNetwork with and without a selector, useCondition, useEndpoint, useReach, selector isEqual options, checking or monitoring endpoints from effects and event handlers, Strict Mode, server rendering and hydration, and testing components over a mock Reach. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    packages:
+      - "@priemskiyyy/reach-react"
+    tasks:
+      - "Read network state, conditions and endpoints in React components"
+      - "Check and monitor endpoints from components"
+    covers: []
+    failure_modes:
+      - mistake: "Mirroring Reach into state"
+        mechanism: "The copy misses changes between render and the effect, tears in concurrent rendering, and its first client render can differ from the server markup, a hydration mismatch."
+        source: "src/hooks/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Checking or monitoring during render"
+        mechanism: "`api.check()` or `api.monitor()` in a component body runs on every render, twice in Strict Mode, and on the server; a monitor taken in render is never released. Check in an event handler, monitor in an effect that returns the release."
+        source: "docs/react.md#side-effects-stay-yours"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing the Reach in an effect cleanup"
+        mechanism: "`useEffect(() => () => network.dispose(), [])` breaks the Reach for good: Strict Mode runs the cleanup right after mount, and `start()` after disposal throws `DISPOSED`. Let the provider hold the lease; dispose only where the Reach is owned (tests, hot module replacement)."
+        source: "src/context/ReachProvider.tsx"
+        priority: HIGH
+        status: active
+      - mistake: "Creating the Reach in a component"
+        mechanism: "`useMemo(() => new Reach(…), [])` or `useState(() => new Reach(…))` creates a session per mount that nothing disposes, and each copy keeps its own endpoint results. Create it at module scope and pass it to the provider."
+        source: "docs/getting-started.md#create-the-reach"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the hooks to check"
+        mechanism: '`useEndpoint(api)` shows `freshness: "never"` until something calls `check()` or holds `monitor()`. Mounting a hundred readers sends nothing.'
+        source: "docs/react.md"
+        priority: HIGH
+        status: active
+      - mistake: "Looking up endpoints through context"
+        mechanism: '`useReach()` returns only `{ state, start }`, so `useReach().endpoint("api")` fails to compile. Import the typed handle, `network.endpoint("api")`, from the module that owns the Reach.'
+        source: "src/types/ReachNetwork.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "A selector that builds a new object"
+        mechanism: "`useNetwork(network, (state) => ({ type: state.connection.type, saveData: state.preferences.saveData }))` re-renders on every change of the network state, because each selection is a new object. Select a primitive per hook, or pass `{ isEqual }` that compares the fields."
+        source: "src/utils/createSelection.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Creating a condition in render"
+        mechanism: "`useCondition(network.condition({ metered: false }))` creates a new condition on every render, so the hook subscribes again each time. Create conditions at module scope, or memoize them on what they depend on."
+        source: "packages/core/src/utils/Reach.ts"
+        priority: MEDIUM
+        status: active
+  - name: vue-reach
+    slug: vue-reach
+    domain: framework-bindings
+    description: "Use when reading Reach network state in Vue 3 with @priemskiyyy/reach-vue: ReachProvider with :network and start, useNetwork, useCondition, useEndpoint and useReach as read-only computed refs, selectors and isEqual, composables that must run in setup, checking or monitoring endpoints from handlers and lifecycle hooks, server rendering and hydration, and testing components over a mock Reach. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    packages:
+      - "@priemskiyyy/reach-vue"
+    tasks:
+      - "Read network state, conditions and endpoints in Vue components"
+      - "Check and monitor endpoints from components"
+    covers: []
+    failure_modes:
+      - mistake: "Copying `.value` out of the ref"
+        mechanism: "In setup the ref still holds the unknown snapshot, because it subscribes only once mounted, so the copied string says `unknown` forever."
+        source: "src/composables/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Calling composables outside setup"
+        mechanism: "A composable called in a store, a plain module, a timer or an event handler has no component: `onMounted` never runs, so the ref never subscribes and stays the unknown snapshot, and `useNetwork()` without a Reach throws `INVALID_CONFIGURATION`. Outside components, read `network.state.get()` and `subscribe` (see reach-runtime)."
+        source: "src/composables/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Checking or monitoring in setup"
+        mechanism: "`api.monitor()` called directly in setup also runs on the server and is never released; `api.check()` there runs during server rendering. Monitor in `onMounted` with a release in `onUnmounted`, and check from handlers."
+        source: "docs/vue.md"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing the Reach on unmount"
+        mechanism: "`onUnmounted(() => network.dispose())` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned."
+        source: "src/context/ReachProvider.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Writing to the ref"
+        mechanism: "The refs are read-only computed refs: assigning `.value` fails to compile and Vue warns at runtime. Change the network through the source, or derive your own state with `computed`."
+        source: "src/composables/useNetwork.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Looking up endpoints through `useReach`"
+        mechanism: '`useReach()` returns a computed ref of `{ state, start }` only, so `useReach().value.endpoint("api")` fails to compile. Import the typed handle, `network.endpoint("api")`.'
+        source: "src/types/ReachNetwork.ts"
+        priority: MEDIUM
+        status: active
+  - name: solid-reach
+    slug: solid-reach
+    domain: framework-bindings
+    description: "Use when reading Reach network state in Solid with @priemskiyyy/reach-solid: ReachProvider with network and start, useNetwork, useCondition, useEndpoint and useReach as accessors, selectors and isEqual, primitives that need a reactive owner, reading accessors where values are used, checking or monitoring endpoints from handlers and onMount, server rendering and hydration. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    packages:
+      - "@priemskiyyy/reach-solid"
+    tasks:
+      - "Read network state, conditions and endpoints in Solid components"
+      - "Check and monitor endpoints from components"
+    covers: []
+    failure_modes:
+      - mistake: "Calling the accessor once in the component body"
+        mechanism: "A Solid component body runs once, before the primitive has subscribed, so the value read there is the unknown snapshot and never changes."
+        source: "src/primitives/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Creating primitives without an owner"
+        mechanism: "A primitive called at module scope, in a store, a timer or an event handler has no owner: its subscription is never removed, and Solid warns that computations created outside a root are never disposed. Call primitives in components; outside them, read `network.state.get()` and `subscribe` (see reach-runtime)."
+        source: "src/primitives/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Monitoring or checking in the component body"
+        mechanism: "`api.monitor()` called directly in the body also runs during server rendering and is never released; `api.check()` there runs on the server too. Monitor in `onMount` with `onCleanup`, and check from handlers."
+        source: "docs/solid.md"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing the Reach in `onCleanup`"
+        mechanism: "`onCleanup(() => network.dispose())` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned."
+        source: "src/context/ReachProvider.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Looking up endpoints through `useReach`"
+        mechanism: '`useReach()()` is `{ state, start }` only, so `.endpoint("api")` fails to compile. Import the typed handle, `network.endpoint("api")`.'
+        source: "src/types/ReachNetwork.ts"
+        priority: MEDIUM
+        status: active
+  - name: svelte-reach
+    slug: svelte-reach
+    domain: framework-bindings
+    description: "Use when reading Reach network state in Svelte 5 with @priemskiyyy/reach-svelte: ReachProvider with {network} and start, useNetwork, useCondition, useEndpoint and useReach read through current, selectors and isEqual, utilities that must run during component initialization (effect_orphan, lifecycle_outside_component), checking or monitoring endpoints from handlers and $effect, server rendering and hydration, and the package shipping sources for the app's compiler. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    packages:
+      - "@priemskiyyy/reach-svelte"
+    tasks:
+      - "Read network state, conditions and endpoints in Svelte components"
+      - "Check and monitor endpoints from components"
+    covers: []
+    failure_modes:
+      - mistake: "Destructuring `current`"
+        mechanism: "Destructuring reads `current` once, during initialization, before the utility's effect has subscribed: the copy is the unknown snapshot and never changes. The same goes for `let status = $state(condition.current)`."
+        source: "src/utilities/internal/useSelectedValue.svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Calling utilities outside component initialization"
+        mechanism: "A utility called from a module, a store, a timer or an event handler throws: `useCondition` and `useEndpoint` with Svelte's `effect_orphan`, `useNetwork` and `useReach` with `lifecycle_outside_component`. Call them in the component's `<script>`; outside components, read `network.state.get()` and `subscribe` (see reach-runtime)."
+        source: "src/utilities/internal/useSelectedValue.svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Monitoring or checking at the top of the script"
+        mechanism: "`api.monitor()` called directly in `<script>` also runs during server rendering and is never released; `api.check()` there runs on the server too. Monitor in `$effect(() => api.monitor())` and check from handlers."
+        source: "docs/svelte.md"
+        priority: HIGH
+        status: active
+      - mistake: "Disposing the Reach in `onDestroy`"
+        mechanism: "`onDestroy(() => network.dispose())` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned."
+        source: "src/context/ReachProvider.svelte"
+        priority: HIGH
+        status: active
+      - mistake: "Looking up endpoints through `useReach`"
+        mechanism: '`useReach().current` is `{ state, start }` only, so `.endpoint("api")` fails to compile. Import the typed handle, `network.endpoint("api")`.'
+        source: "src/types/ReachNetwork.ts"
+        priority: MEDIUM
+        status: active
+  - name: tanstack-query-online
+    slug: tanstack-query-online
+    domain: integrations
+    description: "Use when driving TanStack Query's onlineManager from Reach with @priemskiyyy/reach-tanstack-query: toOnlineEventListener(condition, { unknown }) installed once with onlineManager.setEventListener, choosing the condition per platform (internet on native, connection in a browser), the online, offline and preserve choices for unknown, why an endpoint condition must not pause Query, and paused queries that never resume. Not for writing conditions (network-conditions) or checking endpoints (endpoint-checks)."
+    packages:
+      - "@priemskiyyy/reach-tanstack-query"
+    tasks:
+      - "Drive TanStack Query's online manager from a condition"
+    covers: []
+    failure_modes:
+      - mistake: "Passing an endpoint's availability"
+        mechanism: "One API's failed check pauses every query, including the requests to other services and the one that would find the API recovered. A monitor never retries a failure, so Query stays paused until a later check passes or the result goes stale. Show the endpoint's state where it matters instead."
+        source: "docs/tanstack-query.md#do-not-pass-an-endpoint"
+        priority: HIGH
+        status: active
+      - mistake: '`unknown: "offline"` on a fact that is never known'
+        mechanism: '`toOnlineEventListener(network.condition({ internet: "online" }), { unknown: "offline" })` in a browser pauses Query forever: the fact is unsupported. The same choice also pauses every query until the Reach starts and its source reports, because every condition is `unknown` with `unobserved` before then. Use `offline` only for a condition the platform reports, with the Reach started at bootstrap.'
+        source: "src/utils/readOnline.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Installing it in a component"
+        mechanism: "An effect that calls `onlineManager.setEventListener` installs again on every mount, and its unmount does not restore Query's own listener. Install once at bootstrap."
+        source: "docs/tanstack-query.md"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the listener to start the Reach"
+        mechanism: "The listener only subscribes. Without a started Reach, every condition stays `unknown`, so Query hears the `unknown` choice indefinitely. Start the Reach in the entry file or through the binding's provider."
+        source: "src/toOnlineEventListener.ts"
+        priority: MEDIUM
+        status: active
+tensions:
+  - name: Unknown waits, but Query stays online
+    skills:
+      - network-conditions
+      - tanstack-query-online
+    description: Features that cost the user data usually wait on unknown, while the TanStack Query bridge treats unknown as online by default.
+    implication: 'An agent that carries the wait-on-unknown rule into the online manager passes `unknown: "offline"` and pauses every query on platforms that cannot report the fact, or before the Reach starts.'
+  - name: Observing is not checking
+    skills:
+      - endpoint-checks
+      - react-reach
+      - vue-reach
+      - solid-reach
+      - svelte-reach
+    description: The bindings make endpoint state look live, but no hook, composable, primitive or utility ever checks an endpoint.
+    implication: An agent renders an endpoint's status and expects it to change; it stays never checked until something calls check() or holds monitor().
+  - name: A browser link is not the internet
+    skills:
+      - browser-adapter
+      - network-conditions
+      - tanstack-query-online
+    description: The only connectivity fact on the web is navigator.onLine as a connection hint; internet.status is unsupported.
+    implication: 'An agent requires `{ internet: "online" }` on the web and gets unknown forever, or treats `{ connection: "connected" }` as proof that requests will succeed.'
+  - name: The first read differs across bindings
+    skills:
+      - react-reach
+      - vue-reach
+      - solid-reach
+      - svelte-reach
+    description: React's hooks read the live value during a client render, while the Vue, Solid and Svelte bindings subscribe once mounted and hold the unknown snapshot until then.
+    implication: Carrying the React habit of reading a value once in the component body to the other bindings copies the unknown snapshot forever.
+  - name: Metering depends on the adapter
+    skills:
+      - netinfo-adapter
+      - expo-network-adapter
+    description: NetInfo reports metering on Android only, and Expo Network never reports it.
+    implication: Switching an app from NetInfo to Expo Network silently turns every metering condition into unknown on Android.
+cross_references:
+  - from: http-endpoint
+    to: endpoint-checks
+    reason: The HTTP definition says what a check sends; endpoint-checks says when it runs and how long its result counts.
+  - from: endpoint-checks
+    to: http-endpoint
+    reason: Most endpoints are defined with http(), whose request must reject on unhealthy answers.
+  - from: network-conditions
+    to: endpoint-checks
+    reason: An endpoint's available condition is unknown until something checks it.
+  - from: browser-adapter
+    to: endpoint-checks
+    reason: On the web, an endpoint is the only evidence that a service is reachable.
+  - from: netinfo-adapter
+    to: reach-runtime
+    reason: The AppState activity source lives in reach-runtime's activity reference.
+  - from: expo-network-adapter
+    to: netinfo-adapter
+    reason: NetInfo covers Expo SDK 57 and metering on Android.
+  - from: write-adapter
+    to: test-network
+    reason: The conformance suite proves the adapter; the mock network tests the application.
+  - from: test-network
+    to: react-reach
+    reason: Component tests render the binding's provider over a Reach built on the mock network.
+  - from: tanstack-query-online
+    to: browser-adapter
+    reason: The condition to pass depends on what the platform's adapter reports.
+gaps:
+  - skill: netinfo-adapter
+    question: Confirm the NetInfo mapping on physical devices.
+    context: The adapter ran by hand on an Android emulator and an iOS simulator only; no physical device has been used.
+    status: open
+  - skill: expo-network-adapter
+    question: Run the Expo Network adapter on a device, emulator or simulator.
+    context: The mapping was read from expo-network 58.0.1 sources and tested against a fake; the adapter has never run.
+    status: open
+  - skill: vue-reach
+    question: Check Vue and Svelte single-file component fences in CI.
+    context: This batch checked them with vue-tsc and svelte-check in a scratch project; intent maintainer validate checks ts and tsx fences only.
+    status: open
+  - skill: reach-runtime
+    question: A devtools panel.
+    context: The workspace has no devtools package; diagnostics snapshots and events are covered in reach-runtime's diagnostics reference.
+    status: open

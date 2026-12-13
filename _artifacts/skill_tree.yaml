@@ -1,0 +1,418 @@
+library:
+  name: reach-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: reach-runtime
+    slug: reach-runtime
+    domain: runtime
+    package: packages/core
+    path: skills/reach-runtime/SKILL.md
+    description:
+      "Use when creating, starting or disposing a Reach network runtime
+      (@priemskiyyy/reach): new Reach({ adapter, endpoints, activity, timeouts,
+      maxOutstandingChecks }), start() leases, lease.ready and release, refresh,
+      dispose, network.status, reading network.state facts with their evidence
+      and capabilities, subscribing to state outside components instead of
+      polling or copying it, an activity source for the foreground, Reach on a
+      server or during hydration, network.native, diagnostics, and ReachError
+      codes. Not for deciding with conditions (network-conditions) or checking
+      endpoints (endpoint-checks)."
+    sources:
+      - src/utils/Reach.ts
+      - src/types/ReachOptions.ts
+      - src/types/NetworkState.ts
+      - src/types/Evidence.ts
+      - src/types/RuntimeStatus.ts
+      - src/types/ReachErrorCode.ts
+      - priemskiyyy/reach:docs/lifecycle.md
+      - priemskiyyy/reach:docs/mental-model.md
+      - priemskiyyy/reach:docs/server-rendering.md
+      - priemskiyyy/reach:docs/native-access.md
+      - priemskiyyy/reach:docs/diagnostics.md
+      - priemskiyyy/reach:docs/react-native.md
+    requires: []
+    purpose:
+      "Teach the ownership of one Reach: who creates, starts, releases and
+      disposes it, what its state and evidence mean, and how code outside
+      components observes it through subscriptions instead of polling or copying
+      values."
+    references:
+      - references/activity.md
+      - references/diagnostics.md
+  - name: network-conditions
+    slug: network-conditions
+    domain: conditions
+    package: packages/core
+    path: skills/network-conditions/SKILL.md
+    description:
+      "Use when deciding what a feature does from network evidence with
+      Reach (@priemskiyyy/reach): network.condition({ connection, internet,
+      type, metered, expensive, constrained, saveData }), the met, unmet and
+      unknown statuses and their reasons, all, any and not, createCondition over
+      network state and application settings, an endpoint's available condition,
+      replacing an isOnline flag or navigator.onLine check, offline banners,
+      automatic versus user-requested work, and facts a platform never reports.
+      Not for the runtime lifecycle (reach-runtime) or running endpoint checks
+      (endpoint-checks)."
+    sources:
+      - src/utils/all.ts
+      - src/utils/any.ts
+      - src/utils/not.ts
+      - src/utils/createCondition.ts
+      - src/types/NetworkRequirements.ts
+      - src/types/ConditionState.ts
+      - priemskiyyy/reach:docs/conditions.md
+      - priemskiyyy/reach:docs/unknown.md
+      - priemskiyyy/reach:docs/adapters.md
+    requires:
+      - reach-runtime
+    purpose:
+      Teach agents to decide with three-valued conditions and one written choice
+      for unknown per feature, instead of coercing network facts into a single
+      isOnline Boolean.
+  - name: endpoint-checks
+    slug: endpoint-checks
+    domain: endpoints
+    package: packages/core
+    path: skills/endpoint-checks/SKILL.md
+    description: "Use when checking whether your own service answers with Reach
+      (@priemskiyyy/reach): endpoints in new Reach options,
+      network.endpoint(name), check() with joined callers, timeouts, SUPERSEDED,
+      PROBE_ERROR and CAPACITY_EXHAUSTED, endpoint state and freshness,
+      staleAfter and invalidate(), the available condition, monitor() with a
+      monitoring policy (on, interval, minInterval, jitter, whenOffline,
+      allowWithoutActivity), checking again after a network change or a return
+      to the foreground, scoping results to the signed-in account, and a custom
+      check function. Not for writing the HTTP request itself
+      (@priemskiyyy/reach-http's http-endpoint) or deciding with conditions
+      (network-conditions)."
+    sources:
+      - src/types/EndpointDefinition.ts
+      - src/types/EndpointHandle.ts
+      - src/types/EndpointState.ts
+      - src/types/MonitoringPolicy.ts
+      - src/utils/internal/endpoints/resolveEndpoint.ts
+      - priemskiyyy/reach:docs/endpoints.md
+      - priemskiyyy/reach:docs/monitoring.md
+      - priemskiyyy/reach:docs/troubleshooting.md
+    requires:
+      - reach-runtime
+    purpose:
+      Teach that endpoint checks happen only on demand, through check() or a
+      held monitor(), with results that expire, end on network and account
+      changes and never become network facts, so agents stop polling, retrying
+      in loops or expecting observers to check.
+  - name: test-network
+    slug: test-network
+    domain: testing
+    package: packages/core
+    path: skills/test-network/SKILL.md
+    description: "Use when testing application code that uses Reach
+      (@priemskiyyy/reach): createMockNetwork with emit, observed, reserve,
+      invalidate, reportError, held opens and refreshes and stats,
+      createMockEndpoint with pass, fail, inconclusive, throwNext and calls,
+      createTestClock with advance, skip and setNow, testing conditions and
+      decisions on met, unmet and unknown, endpoint freshness and scopes,
+      component tests over a mock Reach, and disposing between tests. Not for
+      testing a network adapter against the contract (write-adapter)."
+    sources:
+      - src/mock.ts
+      - src/mock/createMockNetwork.ts
+      - src/mock/createMockEndpoint.ts
+      - src/mock/createTestClock.ts
+      - priemskiyyy/reach:docs/testing.md
+    requires:
+      - reach-runtime
+    purpose: Teach deterministic tests that drive a real Reach through the mock
+      network, mock endpoint and test clock from @priemskiyyy/reach/mock, cover
+      the unknown case of every decision, and leave no session, timer or lease
+      behind.
+  - name: write-adapter
+    slug: write-adapter
+    domain: sources
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description:
+      "Use when writing a Reach network adapter for a source the shipped
+      adapters do not cover (@priemskiyyy/reach): the NetworkAdapter shape with
+      name, available and open(context), emit, reserve for slower reads,
+      invalidate for gaps, reportError, onDispose cleanups, the session's native
+      object, capabilities and refresh, complete NetworkObservation reports,
+      FieldObservation statuses and bases, typing a provider structurally
+      instead of importing it, and proving the adapter with testNetworkAdapter
+      from @priemskiyyy/reach/testing. Not for using the browser, NetInfo or
+      Expo Network adapters, or the mock network in application tests
+      (test-network)."
+    sources:
+      - src/types/NetworkAdapter.ts
+      - src/types/NetworkAdapterContext.ts
+      - src/types/NetworkSession.ts
+      - src/types/NetworkObservation.ts
+      - src/types/FieldObservation.ts
+      - src/types/FieldCapability.ts
+      - src/testing/testNetworkAdapter.ts
+      - priemskiyyy/reach:docs/writing-an-adapter.md
+    requires:
+      - reach-runtime
+    purpose:
+      Teach adapters that are cold until opened, subscribe before they read,
+      report every fact on every emit, never claim more than the source said,
+      keep slow reads ordered, and prove all of it with the conformance suite.
+  - name: http-endpoint
+    slug: http-endpoint
+    domain: endpoints
+    package: packages/adapters/http
+    path: skills/http-endpoint/SKILL.md
+    description: "Use when defining a Reach endpoint checked over HTTP with
+      @priemskiyyy/reach-http: http({ request, test, staleAfter, timeout, scope,
+      monitoring }), calling your own API client or fetch with the check's
+      signal, a typed test over the parsed answer, what counts as pass, fail and
+      a probe error, response.ok with fetch, tokens and the signed-in account
+      through scope, the health route (no-store, service workers, captive
+      portals, redirect: error, CORS), and clients that ignore abort. Not for
+      when checks run or what their results mean (@priemskiyyy/reach's
+      endpoint-checks)."
+    sources:
+      - src/http.ts
+      - src/types/HttpEndpointOptions.ts
+      - src/utils/sendRequest.ts
+      - priemskiyyy/reach:docs/http.md
+      - priemskiyyy/reach:docs/troubleshooting.md
+    requires:
+      - "@priemskiyyy/reach#endpoint-checks"
+    purpose:
+      Teach agents to build an http() endpoint whose request rejects on every
+      answer that is not healthy, passes the signal on, keeps preparation out of
+      the request, and whose test is a pure, typed reading of parsed data.
+  - name: browser-adapter
+    slug: browser-adapter
+    domain: sources
+    package: packages/adapters/browser
+    path: skills/browser-adapter/SKILL.md
+    description: "Use when observing the network in a web application with
+      @priemskiyyy/reach-browser: browser() and its target option, what it
+      reports (navigator.onLine as a connection hint, the Network Information
+      type and data saver where present), why internet and cost stay unsupported
+      on the web, offline banners, replacing navigator.onLine and online/offline
+      listeners, page hide, freeze and back/forward cache gaps, server
+      rendering, and network.native's connection object. Not for React Native or
+      Expo (netinfo-adapter, expo-network-adapter)."
+    sources:
+      - src/browser.ts
+      - src/utils/readBrowserObservation.ts
+      - src/utils/readConnectionType.ts
+      - src/utils/getBrowserCapabilities.ts
+      - priemskiyyy/reach:docs/adapters.md
+      - priemskiyyy/reach:packages/adapters/browser/README.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose:
+      Teach what a browser can and cannot tell, so web code stops treating
+      navigator.onLine as internet, stops requiring facts the web never reports,
+      and checks its own endpoint for whether the service answers.
+  - name: netinfo-adapter
+    slug: netinfo-adapter
+    domain: sources
+    package: packages/adapters/netinfo
+    path: skills/netinfo-adapter/SKILL.md
+    description: 'Use when observing the network in React Native or Expo through
+      NetInfo with @priemskiyyy/reach-netinfo: netInfo({ sdk, platform, internet
+      }), passing Platform.OS and the NetInfo module, how isConnected, type and
+      isInternetReachable map to facts, why a false reachability is unknown and
+      not offline, Android-only metering, internet: "ignore", NetInfo.configure
+      and refresh, the web build, and replacing useNetInfo or addEventListener
+      with Reach conditions. Not for Expo Network (expo-network-adapter) or the
+      activity source (reach-runtime).'
+    sources:
+      - src/netInfo.ts
+      - src/utils/readNetInfoStatus.ts
+      - src/utils/readNetInfoInternet.ts
+      - src/utils/readNetInfoMetered.ts
+      - src/utils/getNetInfoCapabilities.ts
+      - priemskiyyy/reach:docs/adapters.md
+      - priemskiyyy/reach:docs/react-native.md
+      - priemskiyyy/reach:packages/adapters/netinfo/README.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose: Teach the conservative NetInfo mapping, so React Native code stops
+      treating isInternetReachable false as offline, stops reading NetInfo
+      beside Reach, and decides on unknown for the facts NetInfo cannot report.
+  - name: expo-network-adapter
+    slug: expo-network-adapter
+    domain: sources
+    package: packages/adapters/expo-network
+    path: skills/expo-network-adapter/SKILL.md
+    description:
+      "Use when observing the network in an Expo app through expo-network
+      with @priemskiyyy/reach-expo-network: expoNetwork({ sdk, platform }) with
+      import * as Network and Platform.OS, the per-platform mapping of
+      isConnected, type and isInternetReachable, why an iOS NONE read and
+      Android UNKNOWN are unknown, Android's validated internet, no cost facts,
+      Expo SDK 58 and expo-network 58.0.1 as the floor, refresh, the web build,
+      and replacing useNetworkState with Reach conditions. Not for NetInfo
+      (netinfo-adapter) or the activity source (reach-runtime)."
+    sources:
+      - src/expoNetwork.ts
+      - src/utils/readExpoInternet.ts
+      - src/utils/readExpoStatus.ts
+      - src/utils/trustsNoPath.ts
+      - src/utils/getExpoCapabilities.ts
+      - priemskiyyy/reach:docs/adapters.md
+      - priemskiyyy/reach:docs/react-native.md
+      - priemskiyyy/reach:packages/adapters/expo-network/README.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose:
+      Teach the per-platform Expo Network mapping, so Expo code stops treating
+      its false answers as offline, stops requiring cost facts it never reports,
+      and picks NetInfo where a feature needs metering or the SDK is older than
+      58.
+  - name: react-reach
+    slug: react-reach
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-reach/SKILL.md
+    description:
+      "Use when reading Reach network state in React or React Native with
+      @priemskiyyy/reach-react: ReachProvider with network and start, useNetwork
+      with and without a selector, useCondition, useEndpoint, useReach, selector
+      isEqual options, checking or monitoring endpoints from effects and event
+      handlers, Strict Mode, server rendering and hydration, and testing
+      components over a mock Reach. Not for creating or disposing the Reach
+      (reach-runtime) or writing conditions (network-conditions)."
+    sources:
+      - src/index.ts
+      - src/context/ReachProvider.tsx
+      - src/hooks/useNetwork.ts
+      - src/hooks/useCondition.ts
+      - src/hooks/useEndpoint.ts
+      - src/hooks/internal/useSelectedValue.ts
+      - src/constants/serverSnapshots.ts
+      - priemskiyyy/reach:docs/react.md
+      - priemskiyyy/reach:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose:
+      Teach React components to observe Reach through the hooks, which subscribe
+      tear-free and re-render only for what they select, while starting,
+      checking, monitoring and disposing stay in effects, handlers and the
+      module that owns the Reach.
+  - name: vue-reach
+    slug: vue-reach
+    domain: framework-bindings
+    package: packages/vue
+    path: skills/vue-reach/SKILL.md
+    description: "Use when reading Reach network state in Vue 3 with
+      @priemskiyyy/reach-vue: ReachProvider with :network and start, useNetwork,
+      useCondition, useEndpoint and useReach as read-only computed refs,
+      selectors and isEqual, composables that must run in setup, checking or
+      monitoring endpoints from handlers and lifecycle hooks, server rendering
+      and hydration, and testing components over a mock Reach. Not for creating
+      or disposing the Reach (reach-runtime) or writing conditions
+      (network-conditions)."
+    sources:
+      - src/index.ts
+      - src/context/ReachProvider.ts
+      - src/composables/useNetwork.ts
+      - src/composables/useReach.ts
+      - src/composables/internal/useSelectedValue.ts
+      - priemskiyyy/reach:docs/vue.md
+      - priemskiyyy/reach:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose:
+      Teach Vue components to observe Reach through composables called in setup,
+      which subscribe once mounted and return read-only computed refs, instead
+      of copying values out of refs or calling composables where nothing ever
+      subscribes.
+  - name: solid-reach
+    slug: solid-reach
+    domain: framework-bindings
+    package: packages/solid
+    path: skills/solid-reach/SKILL.md
+    description: "Use when reading Reach network state in Solid with
+      @priemskiyyy/reach-solid: ReachProvider with network and start,
+      useNetwork, useCondition, useEndpoint and useReach as accessors, selectors
+      and isEqual, primitives that need a reactive owner, reading accessors
+      where values are used, checking or monitoring endpoints from handlers and
+      onMount, server rendering and hydration. Not for creating or disposing the
+      Reach (reach-runtime) or writing conditions (network-conditions)."
+    sources:
+      - src/index.ts
+      - src/context/ReachProvider.ts
+      - src/primitives/useNetwork.ts
+      - src/primitives/internal/useSelectedValue.ts
+      - priemskiyyy/reach:docs/solid.md
+      - priemskiyyy/reach:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose:
+      Teach Solid components to observe Reach through primitives created under a
+      component's owner and read as accessors where values are used, instead of
+      calling an accessor once in a component body or creating primitives where
+      nothing disposes them.
+  - name: svelte-reach
+    slug: svelte-reach
+    domain: framework-bindings
+    package: packages/svelte
+    path: skills/svelte-reach/SKILL.md
+    description: "Use when reading Reach network state in Svelte 5 with
+      @priemskiyyy/reach-svelte: ReachProvider with {network} and start,
+      useNetwork, useCondition, useEndpoint and useReach read through current,
+      selectors and isEqual, utilities that must run during component
+      initialization (effect_orphan, lifecycle_outside_component), checking or
+      monitoring endpoints from handlers and $effect, server rendering and
+      hydration, and the package shipping sources for the app's compiler. Not
+      for creating or disposing the Reach (reach-runtime) or writing conditions
+      (network-conditions)."
+    sources:
+      - src/index.ts
+      - src/context/ReachProvider.svelte
+      - src/utilities/useNetwork.ts
+      - src/utilities/internal/useSelectedValue.svelte.ts
+      - priemskiyyy/reach:docs/svelte.md
+      - priemskiyyy/reach:docs/server-rendering.md
+    requires:
+      - "@priemskiyyy/reach#reach-runtime"
+      - "@priemskiyyy/reach#network-conditions"
+    purpose:
+      Teach Svelte components to observe Reach through utilities called during
+      component initialization and read through current, instead of
+      destructuring current, copying it into $state or calling utilities where
+      Svelte cannot own their effect.
+  - name: tanstack-query-online
+    slug: tanstack-query-online
+    domain: integrations
+    package: packages/tanstack-query
+    path: skills/tanstack-query-online/SKILL.md
+    description:
+      "Use when driving TanStack Query's onlineManager from Reach with
+      @priemskiyyy/reach-tanstack-query: toOnlineEventListener(condition, {
+      unknown }) installed once with onlineManager.setEventListener, choosing
+      the condition per platform (internet on native, connection in a browser),
+      the online, offline and preserve choices for unknown, why an endpoint
+      condition must not pause Query, and paused queries that never resume. Not
+      for writing conditions (network-conditions) or checking endpoints
+      (endpoint-checks)."
+    sources:
+      - src/toOnlineEventListener.ts
+      - src/types/OnlineEventListenerOptions.ts
+      - src/utils/readOnline.ts
+      - priemskiyyy/reach:docs/tanstack-query.md
+      - priemskiyyy/reach:docs/unknown.md
+    requires:
+      - "@priemskiyyy/reach#network-conditions"
+    purpose: Teach a one-time bootstrap that feeds a network condition, never an
+      endpoint, to TanStack Query's online manager with a deliberate choice for
+      unknown, so Query neither pauses forever nor ignores a known
+      disconnection.
+distribution:
+  mode: none
