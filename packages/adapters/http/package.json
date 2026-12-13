@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/http-endpoint"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -50,6 +51,7 @@
     "availability",
     "typescript",
     "reach",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ]
 }
