@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/netinfo-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,7 +53,8 @@
     "metered",
     "typescript",
     "reach",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "peerDependenciesMeta": {
     "@react-native-community/netinfo": {
