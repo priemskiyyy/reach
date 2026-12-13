@@ -23,7 +23,8 @@
     "!dist/**/*.fixture.*",
     "!dist/**/*.contracts.*",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-reach"
   ],
   "types": "./dist/index.d.ts",
   "svelte": "./dist/index.js",
@@ -53,6 +54,7 @@
     "connectivity",
     "network",
     "typescript",
-    "reach"
+    "reach",
+    "tanstack-intent"
   ]
 }
