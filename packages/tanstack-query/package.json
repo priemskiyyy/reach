@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/tanstack-query-online"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,6 +50,7 @@
     "online-manager",
     "connectivity",
     "typescript",
-    "reach"
+    "reach",
+    "tanstack-intent"
   ]
 }
