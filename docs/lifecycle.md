@@ -66,7 +66,7 @@ A `refresh()` that fails or times out marks every fact the source supports as `e
 
 ## Errors from the source
 
-A source that reports an error turns its facts into `error`, never offline, and its next good report recovers them. A throwing listener, cleanup, scope or evaluator is isolated: it is counted in diagnostics and never interrupts delivery to the others. Reach never throws into your application from a callback.
+A source that reports an error turns its facts into `error`, never offline, and its next good report recovers them. A throwing listener, cleanup, scope or evaluator is isolated and never interrupts delivery to the others. Listener and cleanup errors are rethrown asynchronously, and those of the Reach's own observables and cleanups are also counted in diagnostics. Reach never throws into your application from a callback.
 
 ## Disposal
 
@@ -74,4 +74,4 @@ A source that reports an error turns its facts into `error`, never offline, and 
 network.dispose();
 ```
 
-Disposal is terminal. It releases every lease, supersedes every check, rejects every pending wait with `DISPOSED`, runs every cleanup even when one throws, and ignores every late callback. `start()` after `dispose()` throws; create a new Reach instead. Reading state after disposal still works and returns the last snapshot, with every fact stale.
+Disposal is terminal. It releases every lease, supersedes every check, rejects every pending wait with `DISPOSED`, runs every cleanup even when one throws, and ignores every late callback. `start()` after `dispose()` throws; create a new Reach instead. Reading state after disposal still works and returns the last snapshot, with every current fact stale.

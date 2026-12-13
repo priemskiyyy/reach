@@ -10,7 +10,7 @@ A server cannot know the client's network, and Reach does not pretend to.
 
 The browser adapter is unavailable without a `window`. A Reach started on a server runs with every fact `unsupported` for the reason `source-unavailable`, so every condition on a fact is `unknown`. Nothing throws.
 
-Do not share a started Reach between users on a server. Create one per request if a server render needs one, or none at all: the hooks below do not need it.
+Do not share a started Reach between users on a server. The hooks below need no started Reach: given the module's Reach, which starts only on the client, they render the snapshots below. Create one per request only if a server render must read a source of its own.
 
 ## Hydration
 

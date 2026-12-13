@@ -78,7 +78,7 @@ export const link = (source: LinkSource): NetworkAdapter<LinkSource> => ({
 - **Complete reports.** Every `emit` reports every fact. A fact left `unknown` is unknown; nothing keeps an earlier value.
 - **Never stronger than the source.** An ambiguous answer is `unknown` with `source-ambiguous`, never offline. A fact the source cannot observe is declared and reported `unsupported`, and only such a fact is. A report's basis must be one its capability declares.
 - **Ordered reads.** A read that finishes later calls `context.reserve()` when it starts, and reports through the slot it got, so an event that arrived meanwhile wins.
-- **Gaps.** When the source knows it may have missed changes, such as a switch to another network of the same type that the facts cannot show, call `context.invalidate()`. Every fact goes stale and a new generation starts.
+- **Gaps.** When the source knows it may have missed changes, such as a switch to another network of the same type that the facts cannot show, call `context.invalidate()`. Every current fact goes stale and a new generation starts.
 - **Errors.** `context.reportError(error)` turns every fact into an error, never offline. A throwing `open` fails the opening.
 - **Borrowed SDKs.** Take the SDK as an option; never import or configure it. Remove only your own listeners, through `context.onDispose`.
 - **Refresh.** An optional `refresh({ signal, emit })` reads again and reports. Without it, `network.refresh()` answers `unsupported`.

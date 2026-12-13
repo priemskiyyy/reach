@@ -38,7 +38,7 @@ Every other fact is `unsupported`, so a condition on it stays `unknown`:
 
 ## Page lifecycle
 
-Hiding the page (`pagehide`) and freezing it (`freeze`) are observation gaps: every fact becomes stale and the generation advances, so endpoint results from before are not trusted after. Showing (`pageshow`) and resuming (`resume`) the page read everything afresh.
+Hiding the page (`pagehide`) and freezing it (`freeze`) are observation gaps: every current fact becomes stale and the generation advances, so endpoint results from before are not trusted after. Showing (`pageshow`) and resuming (`resume`) the page read everything afresh.
 
 ## Options
 

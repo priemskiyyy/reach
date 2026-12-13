@@ -46,7 +46,7 @@ console.info(state.status, state.freshness);
 - A caller who asks while a check runs joins it. Two callers, one request.
 - Each caller can cancel only its own wait, with `check({ signal })`. The check goes on for the others.
 - A check that outlives its `timeout`, 5,000 ms by default, fails with the reason `timeout`, even when its answer arrives a moment later.
-- A change of connection, of scope, a stop or a disposal supersedes a running check: it rejects with `SUPERSEDED`, and its result is never committed.
+- A change of connection, of scope or a stop supersedes a running check: it rejects with `SUPERSEDED`, and its result is never committed. A disposal rejects it with `DISPOSED`.
 - A check whose own code throws is a probe error: `check()` rejects with `PROBE_ERROR`, and the previous result stays.
 - `maxOutstandingChecks`, 4 by default, bounds how many checks run at once across all endpoints, including those that ignore abort and outlive their deadline. A check beyond it rejects with `CAPACITY_EXHAUSTED`.
 

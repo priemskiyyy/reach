@@ -51,7 +51,7 @@ await network.start().ready;
 
 ## The mock endpoint
 
-`createMockEndpoint(options)` returns a `definition` for the Reach, and answers the oldest pending check with `pass()`, `fail(reason?)` or `inconclusive(reason?)`. `throwNext(error)` makes the next check throw, `pending()` counts unanswered checks, and `calls` holds each check's context, so a test can read its `signal` and `scope`.
+`createMockEndpoint(options)` returns a `definition` for the Reach, and answers the oldest pending check with `pass()`, `fail(reason?)` or `inconclusive(reason?)`. `throwNext(error)` makes the next check throw, `pending()` counts unanswered checks, and `calls` holds the context of each check that did not throw, so a test can read its `signal` and `scope`.
 
 ```ts
 import { Reach } from "@priemskiyyy/reach";
@@ -119,7 +119,7 @@ mock.emit({ cost: { metered: observed(true, "native-metering") } });
 console.info(automatic.get());
 ```
 
-Cover the unknown case for every feature: `mock.emit({})` makes every fact unknown, and a network with `capabilities` marking a fact unsupported reproduces a platform that never reports it.
+Cover the unknown case for every feature: `mock.emit({})` makes every fact unknown, and reporting a fact as `{ status: "unsupported" }` reproduces a platform that never reports it. `capabilities` changes only what `network.capabilities` declares, not what the network reports.
 
 ## Components
 

@@ -77,16 +77,18 @@ const uploadAllowed = createCondition({
       return "met";
     }
 
-    if (state.cost.metered === null) {
+    const evidence = state.evidence["cost.metered"];
+
+    if (evidence.status !== "current") {
       return {
         status: "unknown",
         reasons: [
-          { code: "unsupported", field: "cost.metered", endpoint: null },
+          { code: evidence.reason, field: "cost.metered", endpoint: null },
         ],
       };
     }
 
-    return state.cost.metered ? "unmet" : "met";
+    return state.cost.metered === false ? "met" : "unmet";
   },
 });
 
