@@ -45,6 +45,10 @@ Every check in CI runs against fakes. The one real browser run is the example to
 
 Write examples that compile as they stand: `pnpm verify:snippets` typechecks them. A name that stands for the reader's application, such as `client` or `network`, goes in `scripts/snippets.ambient.d.ts`. Mark a fence with `<!-- snippet: fragment -->` only when it cannot be a module, such as bare JSX. A compiling example proves its types, not its claims: check each statement about behavior against the source or a test.
 
+## Skills
+
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.
+
 ## Commits
 
 Commit in small, atomic steps with short conventional messages, such as `feat(netinfo): map netinfo states conservatively`. No em dashes anywhere in the repository, including commit messages and changelog entries.

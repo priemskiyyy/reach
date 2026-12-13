@@ -394,6 +394,18 @@
       "evidence": [
         "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/conditions.md, docs/endpoints.md, docs/lifecycle.md, docs/monitoring.md, docs/server-rendering.md, docs/testing.md, docs/writing-an-adapter.md, packages/adapters/browser/README.md, packages/adapters/browser/skills/browser-adapter/SKILL.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md, packages/adapters/http/skills/http-endpoint/SKILL.md, packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/network-conditions/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/skills/reach-runtime/references/diagnostics.md, packages/core/skills/test-network/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-reach/SKILL.md, packages/solid/skills/solid-reach/SKILL.md, packages/svelte/skills/svelte-reach/SKILL.md, packages/tanstack-query/skills/tanstack-query-online/SKILL.md, packages/vue/skills/vue-reach/SKILL.md at 5a0e7cb5aaff429a317c1a8179102685e4660103"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "08bf81380fbada37c2510e44fcaceba7e3ca536ac2509d01acd587d2daae6c4a",
+      "snapshot": {
+        "CONTRIBUTING.md": "437e240ca980e079cfe0fcefc75b7199a01e082a2b8354f10f2bcef279d7033a"
+      },
+      "head": "3796dbefb8b15fea058e0eb9a79a101ffe9686d0",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 3796dbefb8b15fea058e0eb9a79a101ffe9686d0"
+      ]
     }
   }
 }
