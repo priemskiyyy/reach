@@ -385,14 +385,12 @@ skills:
     package: packages/tanstack-query
     path: skills/tanstack-query-online/SKILL.md
     description:
-      "Use when driving TanStack Query's onlineManager from Reach with
-      @priemskiyyy/reach-tanstack-query: toOnlineEventListener(condition, {
-      unknown }) installed once with onlineManager.setEventListener, choosing
-      the condition per platform (internet on native, connection in a browser),
-      the online, offline and preserve choices for unknown, why an endpoint
-      condition must not pause Query, and paused queries that never resume. Not
-      for writing conditions (network-conditions) or checking endpoints
-      (endpoint-checks)."
+      "Use when TanStack Query should pause and resume with the network through
+      @priemskiyyy/reach-tanstack-query: connecting Reach to Query's
+      onlineManager, choosing the condition for a web or native build, deciding
+      what Query hears while the network is unknown, and queries that stay
+      paused or never pause. Not for writing conditions (network-conditions) or
+      checking endpoints (endpoint-checks)."
     sources:
       - src/toOnlineEventListener.ts
       - src/types/OnlineEventListenerOptions.ts

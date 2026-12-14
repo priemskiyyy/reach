@@ -1,13 +1,11 @@
 ---
 name: tanstack-query-online
-description: "Use when driving TanStack Query's onlineManager from Reach with
-  @priemskiyyy/reach-tanstack-query: toOnlineEventListener(condition, {
-  unknown }) installed once with onlineManager.setEventListener, choosing the
-  condition per platform (internet on native, connection in a browser), the
-  online, offline and preserve choices for unknown, why an endpoint condition
-  must not pause Query, and paused queries that never resume. Not for
-  writing conditions (network-conditions) or checking endpoints
-  (endpoint-checks)."
+description: "Use when TanStack Query should pause and resume with the
+  network through @priemskiyyy/reach-tanstack-query: connecting Reach to
+  Query's onlineManager, choosing the condition for a web or native build,
+  deciding what Query hears while the network is unknown, and queries that
+  stay paused or never pause. Not for writing conditions
+  (network-conditions) or checking endpoints (endpoint-checks)."
 metadata:
   purpose: "Teach a one-time bootstrap that feeds a network condition, never an endpoint, to TanStack Query's online manager with a deliberate choice for unknown, so Query neither pauses forever nor ignores a known disconnection."
   type: composition
@@ -25,7 +23,14 @@ requires:
 
 # TanStack Query's online manager
 
-Read `@priemskiyyy/reach#network-conditions` first. `toOnlineEventListener()` turns a condition into the setup function TanStack Query's `onlineManager.setEventListener` installs, so Query pauses and resumes on the evidence you choose. It imports nothing from Query, and Query's retries, caching, focus handling and network modes stay Query's.
+Read `@priemskiyyy/reach#network-conditions` first. `toOnlineEventListener()` turns a condition into the setup function that TanStack Query's `onlineManager.setEventListener` installs, so Query pauses and resumes on the evidence you choose. It imports nothing from Query. Query's retries, caching, focus handling and network modes stay Query's.
+
+## Rules
+
+- Install the listener once, at bootstrap, beside the code that starts the Reach (see Setup).
+- Pass a network condition, never an endpoint's `available` (see Choose the condition by platform).
+- Use `{ connection: "connected" }` in a browser and `{ internet: "online" }` on native sources (see Choose the condition by platform).
+- Choose `unknown: "offline"` only for a condition the platform reports, with the Reach started at bootstrap (see Choose what Query hears while the network is unknown).
 
 ## Setup
 
@@ -40,11 +45,11 @@ onlineManager.setEventListener(
 );
 ```
 
-Install it once, at bootstrap, beside the code that starts the Reach. `setEventListener` replaces the previous setup and runs its cleanup; the bridge cannot restore whatever was installed before it. The listener subscribes to the condition and starts nothing: the Reach must be started by its owner.
+- Install it once, at bootstrap, beside the code that starts the Reach.
+- `setEventListener` replaces the previous setup and runs its cleanup. The bridge cannot restore whatever was installed before it.
+- The listener subscribes to the condition and starts nothing: the Reach must be started by its owner.
 
-## Core Patterns
-
-### What Query hears
+## What Query hears
 
 | The condition | Query hears                   |
 | ------------- | ----------------------------- |
@@ -52,15 +57,14 @@ Install it once, at bootstrap, beside the code that starts the Reach. `setEventL
 | `unmet`       | offline                       |
 | `unknown`     | the `unknown` option's choice |
 
-| `unknown`          | Means                                                                |
-| ------------------ | -------------------------------------------------------------------- |
-| `online` (default) | Query may attempt requests                                           |
-| `offline`          | Query pauses                                                         |
-| `preserve`         | nothing is published, at setup either: the manager keeps what it has |
+- Online means Query may treat networking as available, not that Reach verified the internet.
+- The listener subscribes before it reads, never publishes the same Boolean twice, and publishes nothing after its cleanup.
 
-Online means Query may treat networking as available, not that Reach verified the internet. The listener subscribes before it reads, never publishes the same Boolean twice, and publishes nothing after its cleanup.
+## Core Patterns
 
 ### Choose the condition by platform
+
+Use this when the app has a web build and a native build, such as an Expo app.
 
 ```ts
 // src/query.ts
@@ -77,7 +81,30 @@ const online =
 onlineManager.setEventListener(toOnlineEventListener(online));
 ```
 
-An app with a web and a native build, such as an Expo app, chooses once at bootstrap by `Platform.OS`; a web-only app installs the browser condition from Setup. In a browser, `internet` is unsupported, so `{ internet: "online" }` is always `unknown` and the default keeps Query online even while the browser reports no link. `{ connection: "connected" }` lets the browser's offline hint pause Query. On native sources, `{ internet: "online" }` is unmet on a native report of no path and `unknown` for an ambiguous reachability, which the default treats as online.
+- Choose once at bootstrap by `Platform.OS`. A web-only app installs the browser condition from Setup.
+- In a browser, `internet` is unsupported, so `{ internet: "online" }` is always `unknown`. The default then keeps Query online even while the browser reports no link, while `{ connection: "connected" }` lets the browser's offline hint pause Query.
+- On native sources, `{ internet: "online" }` is unmet on a native report of no path. It is `unknown` for an ambiguous reachability, which the default treats as online.
+
+### Choose what Query hears while the network is unknown
+
+Use this when the default, online on unknown, is wrong for the app.
+
+```ts
+import { toOnlineEventListener } from "@priemskiyyy/reach-tanstack-query";
+import { onlineManager } from "@tanstack/query-core";
+import { network } from "src/network";
+
+onlineManager.setEventListener(
+  toOnlineEventListener(network.condition({ connection: "connected" }), {
+    unknown: "preserve",
+  }),
+);
+```
+
+| `unknown` | the `unknown` option's choice |
+
+- `preserve` keeps the manager's last answer while the condition is unknown, so a moment of unknown during a change does not flip Query.
+- `offline` pauses every query until the condition is known, including before the Reach's source first reports.
 
 ## Common Mistakes
 
@@ -111,9 +138,67 @@ One API's failed check pauses every query, including the requests to other servi
 
 ### HIGH: `unknown: "offline"` on a fact that is never known
 
-`toOnlineEventListener(network.condition({ internet: "online" }), { unknown: "offline" })` in a browser pauses Query forever: the fact is unsupported. The same choice also pauses every query until the Reach starts and its source reports, because every condition is `unknown` with `unobserved` before then. Use `offline` only for a condition the platform reports, with the Reach started at bootstrap. Source: src/utils/readOnline.ts.
+Wrong:
+
+```ts
+import { toOnlineEventListener } from "@priemskiyyy/reach-tanstack-query";
+import { onlineManager } from "@tanstack/query-core";
+import { network } from "src/network";
+
+onlineManager.setEventListener(
+  toOnlineEventListener(network.condition({ internet: "online" }), {
+    unknown: "offline",
+  }),
+);
+```
+
+Correct:
+
+```ts
+import { toOnlineEventListener } from "@priemskiyyy/reach-tanstack-query";
+import { onlineManager } from "@tanstack/query-core";
+import { network } from "src/network";
+
+onlineManager.setEventListener(
+  toOnlineEventListener(network.condition({ connection: "connected" })),
+);
+```
+
+In a browser the first version pauses Query forever, because the internet fact is unsupported there. The same choice also pauses every query until the Reach starts and its source reports, because every condition is `unknown` with `unobserved` before then. Use `offline` only for a condition the platform reports, with the Reach started at bootstrap. Source: src/utils/readOnline.ts.
 
 ### HIGH: Installing it in a component
+
+Wrong:
+
+```tsx
+import { toOnlineEventListener } from "@priemskiyyy/reach-tanstack-query";
+import { onlineManager } from "@tanstack/query-core";
+import { useEffect } from "react";
+import { network } from "src/network";
+
+export const OnlineBridge = () => {
+  useEffect(() => {
+    onlineManager.setEventListener(
+      toOnlineEventListener(network.condition({ connection: "connected" })),
+    );
+  }, []);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+// src/query.ts
+import { toOnlineEventListener } from "@priemskiyyy/reach-tanstack-query";
+import { onlineManager } from "@tanstack/query-core";
+import { network } from "src/network";
+
+onlineManager.setEventListener(
+  toOnlineEventListener(network.condition({ connection: "connected" })),
+);
+```
 
 An effect that calls `onlineManager.setEventListener` installs again on every mount, and its unmount does not restore Query's own listener. Install once at bootstrap. Source: docs/tanstack-query.md.
 
@@ -123,6 +208,7 @@ The listener only subscribes. Without a started Reach, every condition stays `un
 
 ## Completion
 
-- `onlineManager.setEventListener(toOnlineEventListener(…))` runs once at bootstrap, after the Reach is created and with something starting it.
-- The condition is a network condition, never an endpoint's `available`: `{ connection: "connected" }` in a browser, `{ internet: "online" }` on native sources.
-- An `unknown: "offline"` choice is used only for a condition the platform can report.
+- Search for `setEventListener(`. It runs once, at bootstrap, after the Reach is created and with something starting it. If it runs in a component, move it to the bootstrap module.
+- Read the condition it receives. It is a network condition, never an endpoint's `available`: `{ connection: "connected" }` in a browser, `{ internet: "online" }` on native sources. If not, replace it as in Choose the condition by platform.
+- Search for `unknown: "offline"`. Each use is for a condition the platform can report. If not, drop the option or switch the condition.
+- Turn the network off in the browser's developer tools or on the device. Queries pause, and they resume when it comes back. If they never pause or never resume, check the condition and the `unknown` choice.
