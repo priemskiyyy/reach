@@ -284,7 +284,7 @@ skills:
   - name: http-endpoint
     slug: http-endpoint
     domain: endpoints
-    description: "Use when defining a Reach endpoint checked over HTTP with @priemskiyyy/reach-http: http({ request, test, staleAfter, timeout, scope, monitoring }), calling your own API client or fetch with the check's signal, a typed test over the parsed answer, what counts as pass, fail and a probe error, response.ok with fetch, tokens and the signed-in account through scope, the health route (no-store, service workers, captive portals, redirect: error, CORS), and clients that ignore abort. Not for when checks run or what their results mean (@priemskiyyy/reach's endpoint-checks)."
+    description: "Use when checking your own API over HTTP with @priemskiyyy/reach-http: calling your API client or fetch for a health check, deciding what counts as healthy, treating error statuses and captive portals as failures, passing the abort signal on, checking an API that needs the signed-in account, and serving a health route that caches and service workers cannot answer. Not for when checks run or what their results mean (endpoint-checks)."
     packages:
       - "@priemskiyyy/reach-http"
     tasks:
