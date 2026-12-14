@@ -46,9 +46,12 @@ import { network } from "src/network";
 const disconnected = network.condition({ connection: "disconnected" });
 
 const OfflineBanner = () => {
-  const { status } = useCondition(disconnected);
+  const isOffline = useCondition(
+    disconnected,
+    ({ status }) => status === "met",
+  );
 
-  return status === "met" ? <p role="status">You are offline.</p> : null;
+  return isOffline ? <p role="status">You are offline.</p> : null;
 };
 
 const ConnectionType = () => {
@@ -90,11 +93,11 @@ import { network } from "src/network";
 
 const unmetered = network.condition({ metered: false });
 
-const QUALITY: Record<ConditionStatus, "high" | "standard"> = {
+const QUALITY = {
   met: "high",
   unknown: "standard",
   unmet: "standard",
-};
+} satisfies Record<ConditionStatus, "high" | "standard">;
 
 export const VideoQuality = () => {
   const quality = useCondition(unmetered, ({ status }) => QUALITY[status]);
@@ -145,6 +148,39 @@ export const ApiStatus = () => {
 ```
 
 `monitor()` returns its own release, so returning it from the effect releases it on unmount. Several mounted monitors share the endpoint's one policy. A failed endpoint resolves `check()` with verdict `fail` and shows in `status`; a rejection means the check could not answer; catch it to show why.
+
+### React to a change by subscribing
+
+Use this when a change must trigger work, such as flushing an outbox or telling the user the connection dropped, rather than only render a value.
+
+```tsx
+import { useCondition } from "@priemskiyyy/reach-react";
+import { useEffect, useEffectEvent } from "react";
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+type ConnectionNoticeProps = { onDisconnect: () => void };
+
+export const ConnectionNotice = ({ onDisconnect }: ConnectionNoticeProps) => {
+  const isOffline = useCondition(
+    disconnected,
+    ({ status }) => status === "met",
+  );
+
+  const handleChange = useEffectEvent(() => {
+    if (disconnected.get().status === "met") {
+      onDisconnect();
+    }
+  });
+
+  useEffect(() => disconnected.subscribe(handleChange), []);
+
+  return isOffline ? <p role="status">You are offline.</p> : null;
+};
+```
+
+The hook renders the value; the subscription acts on each later change, once per change, and the effect returns the unsubscribe function. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount calls `handleChange()` once in the effect. `useEffectEvent` lets the listener read the latest props without subscribing again. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below), and Reach and its integrations already cover two reactions: the monitor's `network-change` trigger checks an endpoint again after a network change (endpoint-checks), and TanStack Query refetches on reconnect once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
 
 ### Server rendering and hydration
 
@@ -225,6 +261,54 @@ export const ConnectionLabel = () => {
 ```
 
 The copy misses changes between render and the effect, tears in concurrent rendering, and its first client render can differ from the server markup, a hydration mismatch. Source: src/hooks/internal/useSelectedValue.ts.
+
+### HIGH: Reacting to a hook's value with `useEffect`
+
+Wrong:
+
+```tsx
+import { useCondition } from "@priemskiyyy/reach-react";
+import { useEffect } from "react";
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+export const OutboxFlusher = () => {
+  const { status } = useCondition(connected);
+
+  useEffect(() => {
+    if (status === "met") {
+      outbox.flush();
+    }
+  }, [status]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+// src/main.ts
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+const flushIfConnected = () => {
+  if (connected.get().status !== "met") {
+    return;
+  }
+
+  outbox.flush();
+};
+
+flushIfConnected();
+connected.subscribe(flushIfConnected);
+```
+
+The effect acts a render and a commit late, fires on mount, misses a drop and a recovery that both happen between two renders, runs once per mounted copy, and stops when the component unmounts. The subscription at the entry runs once per change for the life of the app; the first call covers a condition already met when it subscribes. Source: packages/core/src/types/ObservableValue.ts.
 
 ### HIGH: Checking or monitoring during render
 
