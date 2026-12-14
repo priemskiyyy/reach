@@ -1,14 +1,13 @@
 ---
 name: svelte-reach
-description: "Use when reading Reach network state in Svelte 5 with
-  @priemskiyyy/reach-svelte: ReachProvider with {network} and start,
-  useNetwork, useCondition, useEndpoint and useReach read through current,
-  selectors and isEqual, utilities that must run during component
-  initialization (effect_orphan, lifecycle_outside_component), checking or
-  monitoring endpoints from handlers and $effect, server rendering and
-  hydration, and the package shipping sources for the app's compiler. Not for
-  creating or disposing the Reach (reach-runtime) or writing conditions
-  (network-conditions)."
+description: "Use when showing network state in Svelte 5 components with
+  @priemskiyyy/reach-svelte: providing the Reach to the app, reading the
+  network, a condition or an endpoint through current, writing your own
+  utilities on top, checking or monitoring your API from a component,
+  acting on a network change from a component, server rendering and
+  hydration, and fixing effect_orphan or lifecycle_outside_component errors.
+  Not for creating or disposing the Reach (reach-runtime) or writing
+  conditions (network-conditions)."
 metadata:
   purpose: "Teach Svelte components to observe Reach through utilities called during component initialization and read through current, instead of destructuring current, copying it into $state or calling utilities where Svelte cannot own their effect."
   type: framework
@@ -29,7 +28,15 @@ requires:
 
 # Reach in Svelte
 
-Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first: this skill covers only the component side. `@priemskiyyy/reach-svelte` needs Svelte 5.57 or later and ships its sources, compiled by the application's Svelte compiler (the Svelte Vite plugin or SvelteKit). Its utilities observe only: they never start the runtime, check an endpoint or monitor one.
+Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first: this skill covers only the component side. `@priemskiyyy/reach-svelte` needs Svelte 5.57 or later. It ships its sources, which the application's Svelte compiler compiles through the Svelte Vite plugin or SvelteKit. Its utilities observe only: they never start the runtime, check an endpoint or monitor one.
+
+## Rules
+
+- Render one `ReachProvider`, with `start` unless the entry file starts the Reach (see Setup).
+- Call utilities in the component's `<script>`, and read `.current` where the value is used, never destructured or copied into `$state` (see Choose the utility).
+- Map every condition status in the utility's selector (see Compose your own utility).
+- Check from handlers, and monitor in an `$effect` that returns the release (see Check on a user action, monitor while mounted).
+- Act on a change by subscribing: at the entry for app-wide work, in one `$effect` for a component's own work, and never in an `$effect` that reads `current` (see React to a change by subscribing).
 
 ## Setup
 
@@ -65,11 +72,14 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 <small>{type.current}</small>
 ```
 
-`ReachProvider` publishes a Reach to the components below and follows a new `network` prop. With `start`, it holds one runtime lease while mounted and releases only that lease on unmount; it never disposes the Reach and starts no monitor.
+- `ReachProvider` publishes a Reach to the components below and follows a new `network` prop.
+- With `start`, it holds one runtime lease while mounted and releases only that lease on unmount. It never disposes the Reach and starts no monitor.
 
 ## Core Patterns
 
 ### Choose the utility
+
+Use this when a component reads the network, a condition or an endpoint.
 
 | Utility                                        | Returns, read through `current`                              |
 | ---------------------------------------------- | ------------------------------------------------------------ |
@@ -79,9 +89,14 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 | `useEndpoint(endpoint, selector?, options?)`   | an endpoint handle's state, or a selection of it             |
 | `useReach()`                                   | the provider's Reach as `{ state, start }`                   |
 
-Call utilities during component initialization, in the component's `<script>`. Each one subscribes in an `$effect`, so it subscribes after mount and unsubscribes when the component is destroyed. Read `.current` where the value is used (in the template, a `$derived` or an effect), and Svelte tracks it. With a selector, `current` changes only when the selection changes; `options.isEqual`, `Object.is` by default, decides. `useNetwork()` without arguments and `useReach()` throw a `ReachError` with `INVALID_CONFIGURATION` outside a provider.
+- Call utilities during component initialization, in the component's `<script>`. Each one subscribes in an `$effect`, so it subscribes after mount and unsubscribes when the component is destroyed.
+- Read `.current` where the value is used, in the template, a `$derived` or an effect, and Svelte tracks it.
+- With a selector, `current` changes only when the selection changes. `options.isEqual` decides, and it is `Object.is` by default.
+- Outside a provider, `useNetwork()` without arguments and `useReach()` throw. The error is a `ReachError` with `INVALID_CONFIGURATION`.
 
 ### Compose your own utility
+
+Use this when several components share a decision, such as a video quality.
 
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -100,9 +115,13 @@ export const useVideoQuality = () =>
   useCondition(unmetered, ({ status }) => QUALITY[status]);
 ```
 
-Map in the selector, so `current` changes only when the decision changes. Return the utility's result, or, when you combine several, an object with a `current` getter, the way Svelte's own reactive classes do, so the caller reads it where it is used. A utility built on Reach's utilities is called during component initialization too.
+- Map in the selector, so `current` changes only when the decision changes.
+- Return the utility's result. When you combine several, return an object with a `current` getter, the way Svelte's own reactive classes do, so the caller reads it where it is used.
+- A utility built on Reach's utilities is called during component initialization too.
 
 ### Check on a user action, monitor while mounted
+
+Use this when a component shows your API's status or lets the user check it.
 
 ```svelte
 <!-- src/ApiStatus.svelte -->
@@ -136,7 +155,9 @@ Map in the selector, so `current` changes only when the decision changes. Return
 <button type="button" onclick={checkNow}>Check now</button>
 ```
 
-`monitor()` returns its release, and `$effect` runs a returned function on teardown, so the monitor ends with the component. Effects never run on the server. A failed endpoint resolves `check()` with verdict `fail`; a rejection means the check could not answer; catch it to show why.
+- `monitor()` returns its release, and `$effect` runs a returned function on teardown, so the monitor ends with the component.
+- Effects never run on the server.
+- A failed endpoint resolves `check()` with the verdict `fail`. A rejection means the check could not answer, and it never reaches the endpoint's state; catch it, and keep it only to show why.
 
 ### React to a change by subscribing
 
@@ -172,11 +193,20 @@ Use this when a change must trigger work, such as telling the parent the connect
 {/if}
 ```
 
-The utility renders the value; the subscription acts on each later change, once per change, and `$effect` removes it on teardown. The effect reads nothing reactive itself, so it runs once. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount runs once in the effect. Reading `props.ondisconnect` inside the listener always finds the latest prop. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below); refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
+- The utility renders the value. The subscription acts once on each later change, and `$effect` removes it on teardown.
+- The effect reads nothing reactive itself, so it runs once. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount runs once in the effect.
+- Reading `props.ondisconnect` inside the listener always finds the latest prop.
+- Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see Reacting to `current` with `$effect`). Refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
 
-### Server rendering and hydration
+## Server rendering and hydration
 
-Effects never run on the server and run after mount on the client, so the provider holds no lease on the server and the utilities read the same snapshots as the React binding until mounted: every fact unknown, every condition `unknown` with the reason `unobserved`, every endpoint never checked and unscoped. Server and hydrating client render the same markup.
+Effects never run on the server and run after mount on the client, so the provider holds no lease on the server. Until mounted, the utilities read the same snapshots as the React binding:
+
+- every fact is unknown;
+- every condition is `unknown` with the reason `unobserved`;
+- every endpoint is never checked and unscoped.
+
+Server and hydrating client render the same markup.
 
 ## Common Mistakes
 
@@ -258,15 +288,112 @@ connected.subscribe(flushIfConnected);
 
 ### HIGH: Calling utilities outside component initialization
 
-A utility called from a module, a store, a timer or an event handler throws: `useCondition` and `useEndpoint` with Svelte's `effect_orphan`, `useNetwork` and `useReach` with `lifecycle_outside_component`. Call them in the component's `<script>`; outside components, read `network.state.get()` and `subscribe` (see reach-runtime). Source: src/utilities/internal/useSelectedValue.svelte.ts.
+Wrong:
+
+```ts
+// src/stores/connection.ts
+import { useCondition } from "@priemskiyyy/reach-svelte";
+import { network } from "src/network";
+
+export const isOffline = useCondition(
+  network.condition({ connection: "disconnected" }),
+  ({ status }) => status === "met",
+);
+```
+
+Correct:
+
+```ts
+// src/stores/connection.ts
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+export const readDisconnected = () => disconnected.get().status;
+export const followDisconnected = (listener: () => void) =>
+  disconnected.subscribe(listener);
+```
+
+A utility called from a module, a store, a timer or an event handler throws. `useCondition` and `useEndpoint` throw Svelte's `effect_orphan`. `useNetwork` and `useReach` throw `lifecycle_outside_component`. Call them in the component's `<script>`; outside components, read `network.state.get()` or a condition's `get()`, and `subscribe` (see reach-runtime). Source: src/utilities/internal/useSelectedValue.svelte.ts.
 
 ### HIGH: Monitoring or checking at the top of the script
 
-`api.monitor()` called directly in `<script>` also runs during server rendering and is never released; `api.check()` there runs on the server too. Monitor in `$effect(() => api.monitor())` and check from handlers. Source: docs/svelte.md.
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { useEndpoint } from "@priemskiyyy/reach-svelte";
+  import { network } from "src/network";
+
+  const api = network.endpoint("api");
+  const apiState = useEndpoint(api);
+
+  api.monitor();
+</script>
+
+<p>API: {apiState.current.status}</p>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { useEndpoint } from "@priemskiyyy/reach-svelte";
+  import { network } from "src/network";
+
+  const api = network.endpoint("api");
+  const apiState = useEndpoint(api);
+
+  $effect(() => api.monitor());
+</script>
+
+<p>API: {apiState.current.status}</p>
+```
+
+`api.monitor()` called directly in `<script>` also runs during server rendering and is never released, and `api.check()` there runs on the server too. Monitor in `$effect(() => api.monitor())` and check from handlers. Source: docs/svelte.md.
 
 ### HIGH: Disposing the Reach in `onDestroy`
 
-`onDestroy(() => network.dispose())` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned. Source: src/context/ReachProvider.svelte.
+Wrong:
+
+```svelte
+<script lang="ts">
+  import { ReachProvider } from "@priemskiyyy/reach-svelte";
+  import type { Snippet } from "svelte";
+  import { onDestroy } from "svelte";
+  import { network } from "src/network";
+
+  type AppProps = { children: Snippet };
+
+  const { children }: AppProps = $props();
+
+  onDestroy(() => network.dispose());
+</script>
+
+<ReachProvider {network} start>
+  {@render children()}
+</ReachProvider>
+```
+
+Correct:
+
+```svelte
+<script lang="ts">
+  import { ReachProvider } from "@priemskiyyy/reach-svelte";
+  import type { Snippet } from "svelte";
+  import { network } from "src/network";
+
+  type AppProps = { children: Snippet };
+
+  const { children }: AppProps = $props();
+</script>
+
+<ReachProvider {network} start>
+  {@render children()}
+</ReachProvider>
+```
+
+Disposing in `onDestroy` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned. Source: src/context/ReachProvider.svelte.
 
 ### MEDIUM: Looking up endpoints through `useReach`
 
@@ -274,7 +401,7 @@ A utility called from a module, a store, a timer or an event handler throws: `us
 
 ## Completion
 
-- One `ReachProvider` (with `start`, unless the entry file starts the Reach) wraps the app; no component creates or disposes the Reach.
-- Every utility is called in a component's `<script>`, and `.current` is read where it is used, never destructured or copied into `$state`.
-- Monitors run in `$effect`; checks run from handlers.
-- `svelte-check` passes on the components that use the utilities.
+- Search for `ReachProvider`, `new Reach(` and `dispose(`. One provider wraps the app, with `start` unless the entry file starts the Reach, and no component creates or disposes the Reach. If not, move the Reach to its module and let the provider hold the lease.
+- Search for Reach utilities outside `.svelte` files and utilities, and for destructured `current`. Each utility runs in a component's `<script>`, and `.current` is read where it is used. If not, move the call, or read `get()` outside components.
+- Search for `$effect` blocks that read a Reach `current`. Also search for `.monitor(` and `.check(`. No effect reacts to `current`, monitors run in `$effect`, and checks run from handlers. If not, move them as shown above.
+- Run `svelte-check --fail-on-warnings`. It passes on every component that uses the utilities. If it fails, fix the component before relying on it.

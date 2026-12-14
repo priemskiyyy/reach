@@ -356,14 +356,13 @@ skills:
     domain: framework-bindings
     package: packages/svelte
     path: skills/svelte-reach/SKILL.md
-    description: "Use when reading Reach network state in Svelte 5 with
-      @priemskiyyy/reach-svelte: ReachProvider with {network} and start,
-      useNetwork, useCondition, useEndpoint and useReach read through current,
-      selectors and isEqual, utilities that must run during component
-      initialization (effect_orphan, lifecycle_outside_component), checking or
-      monitoring endpoints from handlers and $effect, server rendering and
-      hydration, and the package shipping sources for the app's compiler. Not
-      for creating or disposing the Reach (reach-runtime) or writing conditions
+    description: "Use when showing network state in Svelte 5 components with
+      @priemskiyyy/reach-svelte: providing the Reach to the app, reading the
+      network, a condition or an endpoint through current, writing your own
+      utilities on top, checking or monitoring your API from a component, acting
+      on a network change from a component, server rendering and hydration, and
+      fixing effect_orphan or lifecycle_outside_component errors. Not for
+      creating or disposing the Reach (reach-runtime) or writing conditions
       (network-conditions)."
     sources:
       - src/index.ts

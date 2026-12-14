@@ -580,7 +580,7 @@ skills:
   - name: svelte-reach
     slug: svelte-reach
     domain: framework-bindings
-    description: "Use when reading Reach network state in Svelte 5 with @priemskiyyy/reach-svelte: ReachProvider with {network} and start, useNetwork, useCondition, useEndpoint and useReach read through current, selectors and isEqual, utilities that must run during component initialization (effect_orphan, lifecycle_outside_component), checking or monitoring endpoints from handlers and $effect, server rendering and hydration, and the package shipping sources for the app's compiler. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    description: "Use when showing network state in Svelte 5 components with @priemskiyyy/reach-svelte: providing the Reach to the app, reading the network, a condition or an endpoint through current, writing your own utilities on top, checking or monitoring your API from a component, acting on a network change from a component, server rendering and hydration, and fixing effect_orphan or lifecycle_outside_component errors. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
     packages:
       - "@priemskiyyy/reach-svelte"
     tasks:
@@ -590,6 +590,11 @@ skills:
     failure_modes:
       - mistake: "Destructuring `current`"
         mechanism: "Destructuring reads `current` once, during initialization, before the utility's effect has subscribed: the copy is the unknown snapshot and never changes. The same goes for `let status = $state(condition.current)`."
+        source: "src/utilities/internal/useSelectedValue.svelte.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Reacting to `current` with `$effect`"
+        mechanism: "`current` holds the unknown snapshot until the utility's own effect runs, so the effect runs again on mount when the real value arrives. It also runs once per mounted copy and stops when the component is destroyed. Subscribe at the entry for app-wide work, or in one `$effect` that returns the unsubscribe for a component's own work; the subscription runs once per change."
         source: "src/utilities/internal/useSelectedValue.svelte.ts"
         priority: HIGH
         status: active
