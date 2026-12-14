@@ -1,14 +1,12 @@
 ---
 name: network-conditions
-description: "Use when deciding what a feature does from network evidence with
-  Reach (@priemskiyyy/reach): network.condition({ connection, internet, type,
-  metered, expensive, constrained, saveData }), the met, unmet and unknown
-  statuses and their reasons, all, any and not, createCondition over network
-  state and application settings, an endpoint's available condition,
-  replacing an isOnline flag or navigator.onLine check, offline banners,
-  automatic versus user-requested work, and facts a platform never reports.
-  Not for the runtime lifecycle (reach-runtime) or running endpoint checks
-  (endpoint-checks)."
+description: "Use when deciding what a feature does on the current network with
+  @priemskiyyy/reach: requiring Wi-Fi or an unmetered link, writing down what
+  happens when the answer is unknown, explaining why a feature waits,
+  combining requirements, gating a feature on your API being reachable,
+  mixing app settings into the decision, replacing an isOnline flag or
+  navigator.onLine, and showing an offline banner. Not for starting the
+  runtime (reach-runtime) or running endpoint checks (endpoint-checks)."
 metadata:
   purpose: "Teach agents to decide with three-valued conditions and one written choice for unknown per feature, instead of coercing network facts into a single isOnline Boolean."
   type: core
@@ -32,7 +30,16 @@ requires:
 
 Read reach-runtime first: conditions read the state of a Reach that the application owns and starts.
 
-A condition is an observable `{ status, reasons }`, where `status` is `met`, `unmet` or `unknown`. It is derived on read, so it costs nothing until something reads it, and it never glitches: every listener sees conditions consistent with the same state. There is no `isOnline` and a condition never becomes a Boolean on its own, because every source has a way to say `false` that does not mean offline. Where `unknown` goes depends on the feature, so each feature writes that choice down.
+## Rules
+
+- Decide each feature from a condition, and map all three statuses in a table that `satisfies Record<ConditionStatus, …>` (see Write the choice for unknown once per feature).
+- Never turn a condition into one Boolean with `=== "met"` or `!== "unmet"`, unless the code says why for that feature (see Write the choice for unknown once per feature).
+- Create conditions once, beside the Reach, and import them (see Setup).
+- Give every wait on a fact the platform never reports an exit the user controls, and say why with `reasons` (see Say why a feature waits).
+- Gate "can we reach our service" on an endpoint's `available`, never on a network fact (see Use an endpoint's availability as a condition).
+- To act on a change outside components, read once and then subscribe (see React to a condition outside components).
+
+A condition is an observable `{ status, reasons }`. Its status is met, unmet or unknown. It is derived on read, so it costs nothing until something reads it. It never glitches: every listener sees conditions consistent with the same state. There is no `isOnline`, and a condition never becomes a Boolean on its own, because every source has a way to say `false` that does not mean offline. Where `unknown` goes depends on the feature, so each feature writes that choice down.
 
 ## Setup
 
@@ -52,6 +59,8 @@ Create conditions once, beside the Reach, and import them where features decide.
 
 ### Require facts
 
+Use this when a feature needs particular network facts, such as Wi-Fi or an unmetered link.
+
 ```ts
 import { network } from "src/network";
 
@@ -62,19 +71,28 @@ const internet = network.condition({ internet: "online" });
 console.info(onWifi.get(), cheap.get(), internet.get());
 ```
 
-| Key           | Required value                                                                          | Fact                      |
-| ------------- | --------------------------------------------------------------------------------------- | ------------------------- |
-| `connection`  | `connected` or `disconnected`                                                           | `connection.status`       |
-| `internet`    | `online` or `offline`                                                                   | `internet.status`         |
-| `type`        | `wifi`, `cellular`, `ethernet`, `bluetooth`, `vpn`, `wimax`, `other`, `none` or `mixed` | `connection.type`         |
-| `metered`     | a Boolean                                                                               | `cost.metered`            |
-| `expensive`   | a Boolean                                                                               | `cost.expensive`          |
-| `constrained` | a Boolean, the user's low data mode                                                     | `preferences.constrained` |
-| `saveData`    | a Boolean, the user's data saver                                                        | `preferences.saveData`    |
+| Key           | Required value                      | Fact                      |
+| ------------- | ----------------------------------- | ------------------------- |
+| `connection`  | `connected` or `disconnected`       | `connection.status`       |
+| `internet`    | `online` or `offline`               | `internet.status`         |
+| `type`        | a connection type, listed below     | `connection.type`         |
+| `metered`     | a Boolean                           | `cost.metered`            |
+| `expensive`   | a Boolean                           | `cost.expensive`          |
+| `constrained` | a Boolean, the user's low data mode | `preferences.constrained` |
+| `saveData`    | a Boolean, the user's data saver    | `preferences.saveData`    |
 
-A requirement names at least one key; an empty one, an unknown key or a non-Boolean cost requirement fails to compile. Every named fact must hold. A fact that differs makes the condition `unmet` with a `mismatch` reason on that field. A fact that is not current makes it `unknown` with the fact's own reason: `unobserved`, `unsupported`, `source-ambiguous`, `source-unavailable` and so on. `unmet` wins over `unknown`: one fact known to differ is enough.
+A `type` requirement takes one connection type: wifi, cellular, ethernet, bluetooth, vpn, wimax, other, none or mixed.
+
+- A requirement names at least one key. An empty one, an unknown key or a cost requirement that is not a Boolean fails to compile.
+- Every named fact must hold. A fact that differs makes the condition `unmet`, with a `mismatch` reason on that field.
+- A fact that is not current makes it `unknown` with the fact's own reason, for example:
+  - `unobserved` or `unsupported`;
+  - `source-ambiguous` or `source-unavailable`.
+- `unmet` wins over `unknown`: one fact known to differ is enough.
 
 ### Write the choice for unknown once per feature
+
+Use this when a feature acts on a condition: decide every status in one table.
 
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -102,7 +120,8 @@ export const automaticDecision = () => AUTOMATIC[automaticUpload.get().status];
 export const manualDecision = () => MANUAL[apiAvailable.get().status];
 ```
 
-A table that `satisfies Record<ConditionStatus, …>` makes every feature answer all three statuses, and a new status would fail to compile. Usual choices:
+- A table that `satisfies Record<ConditionStatus, …>` makes every feature answer all three statuses, and a new status would fail to compile.
+- Read the status at the moment of the decision, not once at startup.
 
 | The feature is                          | On unknown, usually | Why                                                                 |
 | --------------------------------------- | ------------------- | ------------------------------------------------------------------- |
@@ -112,6 +131,8 @@ A table that `satisfies Record<ConditionStatus, …>` makes every feature answer
 | a banner that says "you are offline"    | show nothing        | unknown is not offline                                              |
 
 ### Say why a feature waits
+
+Use this when a feature waits on `unknown` and the user should know why.
 
 ```ts
 import { unmetered } from "src/conditions";
@@ -131,9 +152,13 @@ export const explainWait = () => {
 };
 ```
 
-Each reason is `{ code, field, endpoint }`: `field` is the fact's path, such as `cost.metered`, or `null`, and `endpoint` is the endpoint's name or `null`. A wait on a fact this platform never reports needs an exit the user controls, such as a setting that allows any network, or it waits forever. `network.capabilities.get()` tells in advance which facts the source can never observe.
+- Each reason is `{ code, field, endpoint }`. `field` is the fact's path, such as `cost.metered`, or `null`. `endpoint` is the endpoint's name, or `null`.
+- A wait on a fact this platform never reports needs an exit the user controls, such as a setting that allows any network, or it waits forever.
+- `network.capabilities.get()` tells in advance which facts the source can never observe.
 
 ### Combine conditions
+
+Use this when a feature needs several requirements, alternatives or a negation.
 
 ```ts
 import { all, any, not } from "@priemskiyyy/reach";
@@ -149,21 +174,37 @@ const bulkSync = all(network.endpoint("api").available, wired);
 console.info(wired.get(), offCellular.get(), bulkSync.get());
 ```
 
-| Combinator | `met` when       | `unmet` when       | otherwise |
+| Combinator | Met when         | Unmet when         | Otherwise |
 | ---------- | ---------------- | ------------------ | --------- |
-| `all`      | every one is met | any one is unmet   | `unknown` |
-| `any`      | any one is met   | every one is unmet | `unknown` |
-| `not`      | it is unmet      | it is met          | `unknown` |
+| `all`      | every one is met | any one is unmet   | unknown   |
+| `any`      | any one is met   | every one is unmet | unknown   |
+| `not`      | it is unmet      | it is met          | unknown   |
 
-`all` and `any` take at least one condition by signature. The reasons of the deciding inputs carry through, so `all(api, unmetered)` unmet on a metered link says `mismatch` on `cost.metered`. `not` keeps `unknown` unknown: negation never turns missing evidence into an answer, and a negated met condition is unmet with the reason `negated`.
+- `all` and `any` take at least one condition by signature.
+- The reasons of the deciding inputs carry through, so `all(api, unmetered)` unmet on a metered link says `mismatch` on `cost.metered`.
+- `not` keeps `unknown` unknown: negation never turns missing evidence into an answer. A negated met condition is unmet with the reason `negated`.
 
 ### Use an endpoint's availability as a condition
 
-`network.endpoint("api").available` is a stable condition: `met` while a current check passed, `unmet` with `endpoint-unavailable` while a current check failed, and `unknown` otherwise, with `unobserved`, `stale`, `scope-unavailable` or the check's own reason. Reading it never checks the endpoint; see endpoint-checks for what does. Its failure is that endpoint's, never the network's.
+Use this when a feature needs your own service, not just a network link.
+
+```ts
+import { network } from "src/network";
+
+export const readApi = () => network.endpoint("api").available.get();
+```
+
+- `network.endpoint("api").available` is a stable condition. It is `met` while a current check passed, and `unmet` with `endpoint-unavailable` while a current check failed.
+- Otherwise it is `unknown`. The reason is `unobserved`, `stale` or `scope-unavailable`, or the check's own reason.
+- Reading it never checks the endpoint; see endpoint-checks for what does.
+- Its failure is that endpoint's, never the network's.
 
 ### Derive a condition from settings with `createCondition`
 
+Use this when a decision mixes network facts with the application's own state, such as a setting.
+
 ```ts
+// src/uploadSettings.ts
 import { createCondition } from "@priemskiyyy/reach";
 import type { ObservableValue } from "@priemskiyyy/reach";
 import { network } from "src/network";
@@ -215,9 +256,14 @@ export const uploadAllowed = createCondition({
 });
 ```
 
-`sources` is a record of observables; `evaluate` receives their current values under the same names and returns a status, or a status with reasons. It runs again only when a source's value changes by `Object.is`, so a source whose `get()` builds a new object on each call makes it run on every read. Keep the evaluator pure and synchronous. One that throws makes the condition `unknown` with `evaluation-error`, reports a `ReachError` with `EVALUATION_ERROR` to `onError` (or rethrows it asynchronously without one), and a later valid read recovers. A stored preference is policy, not a network fact: it belongs in a custom condition like this one, never in the Reach.
+- `sources` is a record of observables, and `evaluate` receives their current values under the same names. It returns a status, or a status with reasons.
+- `evaluate` runs again only when a source's value changes by `Object.is`, so a source whose `get()` builds a new object on each call makes it run on every read.
+- Keep the evaluator pure and synchronous. One that throws makes the condition `unknown` with `evaluation-error`. It reports a `ReachError` with `EVALUATION_ERROR` to `onError`, or rethrows it asynchronously without one. A later valid read recovers.
+- A stored preference is policy, not a network fact: it belongs in a custom condition like this one, never in the Reach.
 
-### Read a condition outside components
+### React to a condition outside components
+
+Use this when a service or the entry file must act when a condition changes.
 
 ```ts
 import { automaticUpload } from "src/conditions";
@@ -235,7 +281,8 @@ export const followAutomaticUpload = (start: () => void) => {
 };
 ```
 
-`subscribe` calls back with no arguments on every change of status or reasons and does not replay, so check once when you subscribe. In components, read conditions with the binding's `useCondition`.
+- `subscribe` calls back with no arguments on every change of status or reasons, and does not replay, so check once when you subscribe.
+- In components, read conditions with the binding's `useCondition`.
 
 ## Common Mistakes
 
@@ -269,27 +316,138 @@ const PREFETCH = {
 export const shouldPrefetch = () => PREFETCH[unmetered.get().status];
 ```
 
-`=== "met"` silently makes every platform that cannot tell behave as metered (prefetch never runs on the web), and `!== "unmet"` makes it behave as unmetered (data is spent on iOS). Both also copy the value once. Write the choice per feature, with the status in hand, at the moment of the decision. Source: docs/unknown.md#do-not-coerce.
+`=== "met"` silently makes every platform that cannot tell behave as metered, so prefetch never runs on the web, and `!== "unmet"` makes it behave as unmetered, so data is spent on iOS. Both also copy the value once; write the choice per feature, with the status in hand, at the moment of the decision. Source: docs/unknown.md#do-not-coerce.
 
 ### HIGH: Requiring a fact the platform never reports
 
-`network.condition({ internet: "online" })` with the browser adapter is always `unknown` with `unsupported`, because a browser cannot tell whether the internet works; `{ metered: false }` is `unknown` everywhere except Android through NetInfo, and `constrained` is never reported by the shipped adapters. A feature gated on `met` there never runs. For "can we reach our service", use the endpoint's `available`; for cost, decide `unknown` explicitly and give the user an exit. Source: docs/adapters.md#what-each-one-can-tell.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const canSync = network.condition({ internet: "online" });
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+export const canSync = network.endpoint("api").available;
+```
+
+With the browser adapter, `{ internet: "online" }` is always `unknown` with `unsupported`, so a feature gated on `met` never runs. `{ metered: false }` is `unknown` everywhere except Android through NetInfo, and no shipped adapter reports `constrained`; for cost, decide `unknown` explicitly and give the user an exit. Source: docs/adapters.md#what-each-one-can-tell.
 
 ### HIGH: Reading a link as internet
 
-`{ connection: "connected" }` says the device has a link, from a browser hint or a native path. A phone on hotel Wi-Fi is connected while a sign-in page blocks the internet. Use it as a nudge, such as offering a reconnect; check an endpoint for whether your service answers. Source: docs/mental-model.md#facts.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const serviceAnswers = network.condition({ connection: "connected" });
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+export const serviceAnswers = network.endpoint("api").available;
+export const offerReconnect = network.condition({ connection: "disconnected" });
+```
+
+`{ connection: "connected" }` says the device has a link, from a browser hint or a native path, and a phone on hotel Wi-Fi is connected while a sign-in page blocks the internet. Use the link as a nudge, such as offering a reconnect, and check an endpoint for whether your service answers. Source: docs/mental-model.md#facts.
 
 ### HIGH: An offline banner on unknown
 
-Wrong: `state.internet.status !== "online"` shows "offline" on every platform that cannot tell. Show the banner only when a condition is met, such as `network.condition({ connection: "disconnected" })`, and show nothing on `unknown`. Source: docs/unknown.md#common-choices.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const showOfflineBanner = () =>
+  network.state.get().internet.status !== "online";
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+// Unknown is not offline, so only a known disconnection shows the banner.
+export const showOfflineBanner = () => disconnected.get().status === "met";
+```
+
+The first version says "offline" on every platform that cannot tell. Show the banner only when a condition is met, and show nothing on `unknown`. Source: docs/unknown.md#common-choices.
 
 ### HIGH: Treating an endpoint failure as offline
 
-`apiAvailable` unmet means that one endpoint failed its check. The network can work while the API is down, behind a captive portal, or blocked by CORS or a service worker. Show the endpoint's own state; never flip a network flag from it. Source: docs/troubleshooting.md#why-did-a-failed-api-check-not-mark-the-device-offline.
+Wrong:
+
+```ts
+import { apiAvailable } from "src/conditions";
+
+export const isOffline = () => apiAvailable.get().status === "unmet";
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+export const readApiStatus = () => network.endpoint("api").state.get().status;
+```
+
+`apiAvailable` unmet means that one endpoint failed its check, and the network can work while the API is down, behind a captive portal, or blocked by CORS or a service worker. Show the endpoint's own state; never flip a network flag from it. Source: docs/troubleshooting.md#why-did-a-failed-api-check-not-mark-the-device-offline.
 
 ### HIGH: An evaluator that reads observables it did not declare
 
-`createCondition` re-evaluates only when a declared source changes. An evaluator that calls `otherStore.get()` directly reads it once and goes stale. Put every observable it reads in `sources`. Source: src/utils/createCondition.ts.
+Wrong:
+
+```ts
+import { createCondition } from "@priemskiyyy/reach";
+import { network } from "src/network";
+import { uploadSettings } from "src/uploadSettings";
+
+const unmetered = network.condition({ metered: false });
+
+export const uploadAllowed = createCondition({
+  sources: { unmetered },
+  evaluate: ({ unmetered }) => {
+    if (uploadSettings.get().allowAnyNetwork) {
+      return "met";
+    }
+
+    return unmetered;
+  },
+});
+```
+
+Correct:
+
+```ts
+import { createCondition } from "@priemskiyyy/reach";
+import { network } from "src/network";
+import { uploadSettings } from "src/uploadSettings";
+
+const unmetered = network.condition({ metered: false });
+
+export const uploadAllowed = createCondition({
+  sources: { unmetered, settings: uploadSettings },
+  evaluate: ({ unmetered, settings }) => {
+    if (settings.allowAnyNetwork) {
+      return "met";
+    }
+
+    return unmetered;
+  },
+});
+```
+
+`createCondition` evaluates again only when a declared source changes, so a store read directly with `get()` is read once and goes stale. Put every observable the evaluator reads in `sources`. Source: src/utils/createCondition.ts.
 
 ### MEDIUM: Expecting `not` to answer unknown
 
@@ -297,11 +455,11 @@ Wrong: `state.internet.status !== "online"` shows "offline" on every platform th
 
 ### MEDIUM: Creating and subscribing to conditions in a hot path
 
-Each `network.condition(…)` call creates a new condition. Subscribing to a fresh one on every call without unsubscribing keeps each one attached to the state. Create conditions once and reuse them. Source: src/utils/Reach.ts.
+Each `network.condition(…)` call creates a new condition, and subscribing to a fresh one on every call without unsubscribing keeps each one attached to the state. Create conditions once and reuse them. Source: src/utils/Reach.ts.
 
 ## Completion
 
-- Every feature that depends on the network reads a condition and maps all three statuses, through a `Record<ConditionStatus, …>` or explicit branches.
-- No code compares a condition with `=== "met"` or `!== "unmet"` without a written reason for that platform.
-- Waits on facts the platform cannot report have a user exit, and `reasons` explain them.
-- Tests cover `unknown` for each feature (see test-network).
+- Search for `=== "met"` and `!== "unmet"`. Each one has a comment saying why that feature reads it that way. If not, replace it with a table that `satisfies Record<ConditionStatus, …>`.
+- Search for `network.condition(` inside functions and components. Each call runs once, at module scope. If not, move it beside the Reach.
+- Run each feature's tests over `mock.emit({})` and an `unsupported` report (see test-network). Each decision shows its choice for unknown and the reasons. If a case is missing, add tests for `met`, `unmet` and `unknown`.
+- On a platform that cannot report a required fact, the feature says why it waits and offers the user an exit. If it waits silently, show `reasons` and add the exit.

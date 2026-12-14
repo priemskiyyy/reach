@@ -1,12 +1,12 @@
 # Activity sources
 
-`activity` is an `ObservableValue<Activity>`, where `Activity` is `foreground`, `background` or `unknown`. Reach reads it while the runtime runs; the value at adoption is the baseline, and only a later change to `foreground` is a return.
+`activity` is an observable of the app's lifecycle phase: `foreground`, `background` or `unknown`. Reach reads it while the runtime runs. The value at adoption is the baseline, and only a later change to `foreground` is a return.
 
 With an activity source:
 
 - Automatic endpoint checks run only while it reads `foreground`; `background` and `unknown` both hold them. `check()` called by hand always runs.
 - A return to the foreground is a gap: the generation advances, every older endpoint result ends, the source is read again, and endpoints monitored with the `foreground` trigger check once.
-- A monitoring `interval` is allowed. Without an activity source, an `interval` throws `INVALID_CONFIGURATION` at construction unless the policy sets `allowWithoutActivity`, and the `foreground` trigger always throws.
+- A monitoring `interval` is allowed. Without an activity source, an `interval` throws `INVALID_CONFIGURATION` at construction unless the policy sets `allowWithoutActivity`. The `foreground` trigger then always throws.
 
 Until the read after a return answers, facts stay `current` with the values they had before the suspension. Await `network.refresh()` before a decision that cannot tolerate a stale yes.
 

@@ -30,7 +30,7 @@ skills:
   - name: reach-runtime
     slug: reach-runtime
     domain: runtime
-    description: "Use when creating, starting or disposing a Reach network runtime (@priemskiyyy/reach): new Reach({ adapter, endpoints, activity, timeouts, maxOutstandingChecks }), start() leases, lease.ready and release, refresh, dispose, network.status, reading network.state facts with their evidence and capabilities, subscribing to state outside components instead of polling or copying it, an activity source for the foreground, Reach on a server or during hydration, network.native, diagnostics, and ReachError codes. Not for deciding with conditions (network-conditions) or checking endpoints (endpoint-checks)."
+    description: "Use when setting up network monitoring with @priemskiyyy/reach: creating the one Reach, starting and stopping it, reading what the network looks like and how sure Reach is about it, reacting to network changes outside components, refreshing on demand, telling it when the app is in the foreground, running it during server rendering, building a diagnostics panel, and handling its errors. Not for deciding what a feature does on a given network (network-conditions) or checking your own API (endpoint-checks)."
     packages:
       - "@priemskiyyy/reach"
     tasks:
@@ -46,7 +46,7 @@ skills:
         priority: CRITICAL
         status: active
       - mistake: "Copying the state once, or polling it"
-        mechanism: "A value copied at startup is the unknown snapshot every Reach begins with, and stays wrong. Polling misses changes between ticks and runs forever; the subscription runs once per change and ends with `stop()`. A Boolean also throws away `unknown`: decide with a condition instead."
+        mechanism: "A value copied at startup is the unknown snapshot every Reach begins with, and stays wrong; polling misses changes between ticks and runs forever. `get()` is always current, so read it at the moment of the decision, and subscribe only to act on a change. The subscription runs once per change until you call the function it returned, and a condition keeps the `unknown` that a Boolean throws away."
         source: "src/types/ObservableValue.ts, docs/mental-model.md"
         priority: HIGH
         status: active
@@ -88,7 +88,7 @@ skills:
   - name: network-conditions
     slug: network-conditions
     domain: conditions
-    description: "Use when deciding what a feature does from network evidence with Reach (@priemskiyyy/reach): network.condition({ connection, internet, type, metered, expensive, constrained, saveData }), the met, unmet and unknown statuses and their reasons, all, any and not, createCondition over network state and application settings, an endpoint's available condition, replacing an isOnline flag or navigator.onLine check, offline banners, automatic versus user-requested work, and facts a platform never reports. Not for the runtime lifecycle (reach-runtime) or running endpoint checks (endpoint-checks)."
+    description: "Use when deciding what a feature does on the current network with @priemskiyyy/reach: requiring Wi-Fi or an unmetered link, writing down what happens when the answer is unknown, explaining why a feature waits, combining requirements, gating a feature on your API being reachable, mixing app settings into the decision, replacing an isOnline flag or navigator.onLine, and showing an offline banner. Not for starting the runtime (reach-runtime) or running endpoint checks (endpoint-checks)."
     packages:
       - "@priemskiyyy/reach"
     tasks:
@@ -140,7 +140,7 @@ skills:
   - name: endpoint-checks
     slug: endpoint-checks
     domain: endpoints
-    description: "Use when checking whether your own service answers with Reach (@priemskiyyy/reach): endpoints in new Reach options, network.endpoint(name), check() with joined callers, timeouts, SUPERSEDED, PROBE_ERROR and CAPACITY_EXHAUSTED, endpoint state and freshness, staleAfter and invalidate(), the available condition, monitor() with a monitoring policy (on, interval, minInterval, jitter, whenOffline, allowWithoutActivity), checking again after a network change or a return to the foreground, scoping results to the signed-in account, and a custom check function. Not for writing the HTTP request itself (@priemskiyyy/reach-http's http-endpoint) or deciding with conditions (network-conditions)."
+    description: "Use when checking whether your own API or service answers with @priemskiyyy/reach: declaring endpoints, checking once on demand, showing when the last check ran, keeping a check running while a screen needs it, checking again after a network change or a return to the app, keeping one account's result from answering for another, handling a check that could not run, and checking a socket or anything that is not HTTP. Not for writing the HTTP request (http-endpoint) or deciding what a feature does (network-conditions)."
     packages:
       - "@priemskiyyy/reach"
     tasks:
@@ -192,7 +192,7 @@ skills:
   - name: test-network
     slug: test-network
     domain: testing
-    description: "Use when testing application code that uses Reach (@priemskiyyy/reach): createMockNetwork with emit, observed, reserve, invalidate, reportError, held opens and refreshes and stats, createMockEndpoint with pass, fail, inconclusive, throwNext and calls, createTestClock with advance, skip and setNow, testing conditions and decisions on met, unmet and unknown, endpoint freshness and scopes, component tests over a mock Reach, and disposing between tests. Not for testing a network adapter against the contract (write-adapter)."
+    description: "Use when writing tests for code that uses @priemskiyyy/reach: driving a fake network, answering endpoint checks, moving time without sleeping, holding or failing the source's opening and refreshes, covering the unknown case of every decision, testing components over a fake Reach, and cleaning up between tests. Not for testing a network adapter against the contract (write-adapter)."
     packages:
       - "@priemskiyyy/reach"
     tasks:
@@ -233,7 +233,7 @@ skills:
   - name: write-adapter
     slug: write-adapter
     domain: sources
-    description: "Use when writing a Reach network adapter for a source the shipped adapters do not cover (@priemskiyyy/reach): the NetworkAdapter shape with name, available and open(context), emit, reserve for slower reads, invalidate for gaps, reportError, onDispose cleanups, the session's native object, capabilities and refresh, complete NetworkObservation reports, FieldObservation statuses and bases, typing a provider structurally instead of importing it, and proving the adapter with testNetworkAdapter from @priemskiyyy/reach/testing. Not for using the browser, NetInfo or Expo Network adapters, or the mock network in application tests (test-network)."
+    description: "Use when connecting a network source that the shipped adapters do not cover to @priemskiyyy/reach: an SDK, a native module or a platform API. Covers opening and closing the source, reporting its facts honestly, keeping slow reads in order, saying what it can observe, refresh support, and proving the adapter with the conformance suite. Not for using the browser, NetInfo or Expo Network adapters, or faking the network in application tests (test-network)."
     packages:
       - "@priemskiyyy/reach"
     tasks:

@@ -1,15 +1,13 @@
 ---
 name: endpoint-checks
-description: "Use when checking whether your own service answers with Reach
-  (@priemskiyyy/reach): endpoints in new Reach options, network.endpoint(name),
-  check() with joined callers, timeouts, SUPERSEDED, PROBE_ERROR and
-  CAPACITY_EXHAUSTED, endpoint state and freshness, staleAfter and
-  invalidate(), the available condition, monitor() with a monitoring policy
-  (on, interval, minInterval, jitter, whenOffline, allowWithoutActivity),
-  checking again after a network change or a return to the foreground,
-  scoping results to the signed-in account, and a custom check function. Not
-  for writing the HTTP request itself (@priemskiyyy/reach-http's
-  http-endpoint) or deciding with conditions (network-conditions)."
+description: "Use when checking whether your own API or service answers with
+  @priemskiyyy/reach: declaring endpoints, checking once on demand, showing
+  when the last check ran, keeping a check running while a screen needs it,
+  checking again after a network change or a return to the app, keeping one
+  account's result from answering for another, handling a check that could
+  not run, and checking a socket or anything that is not HTTP. Not for
+  writing the HTTP request (http-endpoint) or deciding what a feature does
+  (network-conditions)."
 metadata:
   purpose: "Teach that endpoint checks happen only on demand, through check() or a held monitor(), with results that expire, end on network and account changes and never become network facts, so agents stop polling, retrying in loops or expecting observers to check."
   type: core
@@ -30,7 +28,16 @@ requires:
 
 # Endpoint checks
 
-Read reach-runtime first. The network facts say what the device's source reported. An endpoint adds your own evidence: whether a service you name answered, when, and for which account. Nothing checks an endpoint unless something asks: `check()` asks once, and `monitor()` asks for as long as it is held. Its failure is that endpoint's, never the network's.
+Read reach-runtime first. The network facts say what the device's source reported. An endpoint adds your own evidence: whether a service you name answered, when, and for which account. Nothing checks an endpoint unless something asks. `check()` asks once, and `monitor()` asks for as long as it is held. A failure is that endpoint's, never the network's.
+
+## Rules
+
+- Check from the code that owns the feature, with `check()` or a held `monitor()`; observers never check (see Check once, on demand).
+- Keep checks running with a monitoring policy and `monitor()`, never with a timer or a retry loop (see Monitor while something needs the answer).
+- Handle a rejected `check()` apart from a `fail` verdict (see Check once, on demand).
+- Decide from `available`, and show history from `lastObservation` (see Read what is known now).
+- Give an endpoint that depends on the signed-in user a `scope` (see Scope results to the signed-in account).
+- Pass the check's `signal` to your client.
 
 ## Setup
 
@@ -61,11 +68,15 @@ export const network = new Reach({
 });
 ```
 
-`http()` from `@priemskiyyy/reach-http` builds a definition over your own client; read its http-endpoint skill to write the request. `network.endpoint(name)` accepts only the declared names (another name fails to compile) and returns a stable handle with `state`, `available`, `check()`, `monitor()` and `invalidate()`. Definitions are validated at construction: `staleAfter` is required, `timeout` defaults to 5,000 ms, and both must be positive whole milliseconds.
+- `http()` from `@priemskiyyy/reach-http` builds a definition over your own client. Read its http-endpoint skill to write the request.
+- `network.endpoint(name)` accepts only the declared names, and another name fails to compile. It returns a stable handle that reads `state` and `available`. The handle also has `check()`, `monitor()` and `invalidate()`.
+- Definitions are validated at construction. `staleAfter` is required, and `timeout` defaults to 5,000 ms. Both must be positive whole milliseconds.
 
 ## Core Patterns
 
 ### Check once, on demand
+
+Use this when a user action or a feature needs a fresh answer now.
 
 ```ts
 import { ReachError } from "@priemskiyyy/reach";
@@ -86,13 +97,26 @@ export const checkApi = async () => {
 };
 ```
 
-- A failing endpoint is not a rejection: it resolves with `observation.verdict` `fail`, and `inconclusive` is a third answer.
-- A caller who asks while a check runs joins it: two callers, one request. Each can cancel only its own wait with `check({ signal })`; when the last caller leaves and no monitor owns the check, the check is aborted.
+- A failing endpoint is not a rejection. It resolves with the verdict `fail`, and `inconclusive` is a third answer.
+- A caller who asks while a check runs joins it: two callers, one request. Each can cancel only its own wait with `check({ signal })`. When the last caller leaves and no monitor owns the check, the check is aborted.
 - A check that outlives its `timeout` fails with the reason `timeout`, even when its answer arrives a moment later.
-- `check()` rejects with `SUPERSEDED` when a connection change, a scope change or a stop makes its answer meaningless (its result is never committed), `PROBE_ERROR` when the check's own code throws (the previous result stays), `CAPACITY_EXHAUSTED` when `maxOutstandingChecks` checks are still running, `SCOPE_UNAVAILABLE` when a scoped endpoint has no key, `ABORTED` for the caller's own signal, `NOT_STARTED` without a lease, and `DISPOSED` when the Reach is disposed, before or during the check.
 - While the runtime is starting, `check()` waits for it to run.
 
+A rejection means the check could not answer:
+
+| Code                 | When                                                                       | What happens to the result   |
+| -------------------- | -------------------------------------------------------------------------- | ---------------------------- |
+| `SUPERSEDED`         | a connection change, a scope change or a stop makes the answer meaningless | never committed              |
+| `PROBE_ERROR`        | the check's own code throws                                                | the previous result stays    |
+| `CAPACITY_EXHAUSTED` | `maxOutstandingChecks` checks are still running                            | no check starts              |
+| `SCOPE_UNAVAILABLE`  | a scoped endpoint has no key                                               | no check starts              |
+| `ABORTED`            | the caller's own signal aborts its wait                                    | the check goes on for others |
+| `NOT_STARTED`        | no lease holds the runtime                                                 | no check starts              |
+| `DISPOSED`           | the Reach is disposed, before or during the check                          | never committed              |
+
 ### Read what is known now
+
+Use this when a screen shows the endpoint's status or when it was last checked.
 
 ```ts
 import { network } from "src/network";
@@ -111,26 +135,23 @@ if (status === "unknown" && lastObservation !== null) {
 console.info(status, freshness, checking);
 ```
 
-| Field             | Means                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| `status`          | `available` or `unavailable` only while the last result is fresh; else `unknown`                |
-| `freshness`       | `never` checked, `fresh` or `stale`                                                             |
-| `checking`        | whether a check is running                                                                      |
-| `scope`           | `unscoped`, or whether the scope has a key: `available` or `unavailable`                        |
-| `lastObservation` | the last committed result: `check`, `verdict`, `response`, `reason`, times, `networkGeneration` |
-| `lastAttempt`     | the last check started, including one aborted or superseded                                     |
-| `error`           | what broke the latest attempt itself, such as a probe error; never a failed endpoint            |
+| Field             | Means                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| `status`          | available or unavailable only while the last result is fresh, otherwise unknown            |
+| `freshness`       | never checked, fresh or stale                                                              |
+| `checking`        | whether a check is running                                                                 |
+| `scope`           | unscoped, or whether the scope has a key: available or unavailable                         |
+| `lastObservation` | the last committed result: check, verdict, response, reason, times and `networkGeneration` |
+| `lastAttempt`     | the last check started, including one aborted or superseded                                |
+| `error`           | what broke the latest attempt itself, such as a probe error; never a failed endpoint       |
 
-A stale result stays in `lastObservation`, so a screen can show history without claiming it holds now. While a recheck runs, `status` stays what the last fresh result said. For decisions, read `available`, the condition over this state (see network-conditions).
+- A stale result stays in `lastObservation`, so a screen can show history without claiming it holds now.
+- While a recheck runs, `status` stays what the last fresh result said.
+- For decisions, read `available`, the condition over this state (see network-conditions).
 
 ### Know when a result stops counting
 
-A result counts for `staleAfter` milliseconds from when it completed, a pass and a failure alike, then goes stale on its own. Expiry never starts a request. It also ends at once when:
-
-- the connection's status or type changes, or the source reports a gap (a new generation);
-- the scope key changes;
-- the app returns to the foreground, when the Reach has an `activity` source;
-- you call `invalidate()`, because something else told you it no longer holds.
+Use this when a result must not outlive what it was about.
 
 ```ts
 import { network } from "src/network";
@@ -140,9 +161,34 @@ export const uploadFailed = () => {
 };
 ```
 
-A change of `internet.status` alone does neither: it is not a new generation. Set a monitoring `interval` where that matters.
+A result counts for `staleAfter` milliseconds from when it completed, a pass and a failure alike. Then it goes stale on its own, and expiry never starts a request. It also ends at once when:
+
+- the connection's status or type changes, or the source reports a gap, which is a new generation;
+- the scope key changes;
+- the app returns to the foreground, when the Reach has an `activity` source;
+- you call `invalidate()`, because something else told you the result no longer holds.
+
+A change of `internet.status` alone is not a new generation, so it ends nothing. Set a monitoring `interval` where that matters.
+
+### Scope results to the signed-in account
+
+Use this when the endpoint's answer depends on who is signed in.
+
+```ts
+import { network } from "src/network";
+
+export const readAccountHealth = () =>
+  network.endpoint("account").available.get();
+```
+
+- `scope` is an `ObservableValue<string | null>`, such as the signed-in account's id, as in Setup. The check receives the key as `scope`.
+- While the key is `null`, the endpoint does not check. `check()` rejects with `SCOPE_UNAVAILABLE`. `available` is unknown with the reason `scope-unavailable`.
+- A new key supersedes the old key's check and clears its history at once, whether or not anything observes the endpoint. One account's answer never speaks for another.
+- No state, condition or diagnostic ever contains the key.
 
 ### Monitor while something needs the answer
+
+Use this when a screen or a service needs the endpoint checked for as long as it runs.
 
 ```ts
 // src/network.ts
@@ -188,7 +234,10 @@ import { network } from "src/network";
 export const watchApi = () => network.endpoint("api").monitor();
 ```
 
-`monitor()` returns its own idempotent release. Every holder shares the endpoint's one `monitoring` policy: the first creates demand and the last release ends it, and diagnostics count the holders. A monitor checks only while the runtime runs (one held while idle is dormant) and, with an activity source, only in the foreground.
+- `monitor()` returns its own idempotent release. Every holder shares the endpoint's one `monitoring` policy. The first holder creates demand, the last release ends it, and diagnostics count the holders.
+- A monitor checks only while the runtime runs, so one held while idle is dormant. With an activity source, it checks only in the foreground.
+- A monitor is never a retry loop, because a failure is not a trigger. A failed endpoint stays unavailable until a trigger, an interval tick, a manual `check()` or `invalidate()` replaces the result, or until it goes stale and becomes unknown. Set an `interval` if the app must notice recovery on its own.
+- A native report of no path skips automatic checks unless `whenOffline` is `attempt`. A browser hint never skips one, and a manual `check()` always runs.
 
 | Option                 | Default                       | Means                                                                                  |
 | ---------------------- | ----------------------------- | -------------------------------------------------------------------------------------- |
@@ -199,15 +248,18 @@ export const watchApi = () => network.endpoint("api").monitor();
 | `whenOffline`          | `skip`                        | whether a native report of no path skips automatic checks                              |
 | `allowWithoutActivity` | `false`                       | allow an `interval` with no activity source to pause it                                |
 
-Triggers: `start` (the first monitor, or a runtime that starts while monitored), `network-change` (a new generation), `scope-change` (a new scope key) and `foreground` (a return to the foreground). The `foreground` trigger without an activity source, and an `interval` without one unless `allowWithoutActivity` is set, throw `INVALID_CONFIGURATION` at construction. Read [activity sources](../reach-runtime/references/activity.md) in reach-runtime for the React Native version.
+| Trigger          | Checks when                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| `start`          | the first monitor is held, or the runtime starts while monitored |
+| `network-change` | a new generation begins                                          |
+| `scope-change`   | the scope key changes                                            |
+| `foreground`     | the app returns to the foreground                                |
 
-A monitor is never a retry loop: a failure is not a trigger, so a failed endpoint stays unavailable until the next trigger, interval tick or manual `check()` replaces the result, until `invalidate()`, or until the result goes stale and the endpoint becomes unknown. Set an `interval` if the application must notice recovery on its own. A native report of no path skips automatic checks unless `whenOffline` is `attempt`; a browser hint never skips one, and a manual `check()` always runs.
-
-### Scope results to the signed-in account
-
-`scope` is an `ObservableValue<string | null>`, such as the signed-in account's id. While it is `null`, the endpoint does not check: `check()` rejects with `SCOPE_UNAVAILABLE` and `available` is `unknown` with `scope-unavailable`. A new key supersedes the old key's check and clears its history at once, whether or not anything observes the endpoint, so one account's answer never speaks for another. The check receives the key as `scope`. No state, condition or diagnostic ever contains the key.
+The `foreground` trigger without an activity source throws `INVALID_CONFIGURATION` at construction. So does an `interval` without one, unless `allowWithoutActivity` is set. Read [activity sources](../reach-runtime/references/activity.md) in reach-runtime for the React Native version.
 
 ### Write a check without HTTP
+
+Use this when the service is a socket or anything else that is not an HTTP request.
 
 ```ts
 import type { EndpointDefinition } from "@priemskiyyy/reach";
@@ -226,13 +278,40 @@ export const socketEndpoint = (socket: Socket): EndpointDefinition => ({
 });
 ```
 
-A check receives `{ signal, scope }` and returns `{ verdict, response, reason? }`: `verdict` is `pass`, `fail` or `inconclusive`, and `response` is `received`, `not-observed` or `unknown`. A check that throws is a probe error, not a failed endpoint; catch what means "unavailable" yourself and return `fail`.
+- A check receives `{ signal, scope }` and returns `{ verdict, response, reason? }`.
+- The verdict is pass, fail or inconclusive. The response is received, not-observed or unknown.
+- A check that throws is a probe error, not a failed endpoint. Catch what means "unavailable" yourself and return `fail`.
 
 ## Common Mistakes
 
 ### HIGH: Expecting observers to check
 
-Reading `state` or `available`, subscribing, every binding hook and diagnostics send nothing. A hundred components watching an endpoint never check it. Call `check()`, or hold `monitor()` from the code that owns the feature. Source: docs/monitoring.md#demand-not-a-scheduler.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const stopFollowingApi = api.available.subscribe(() => {
+  console.info("api:", api.available.get().status);
+});
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const stopMonitoringApi = api.monitor();
+export const stopFollowingApi = api.available.subscribe(() => {
+  console.info("api:", api.available.get().status);
+});
+```
+
+Reading `state` or `available`, subscribing, every binding hook and diagnostics send nothing, so a hundred components watching an endpoint never check it. Call `check()`, or hold `monitor()` from the code that owns the feature. Source: docs/monitoring.md#demand-not-a-scheduler.
 
 ### HIGH: Polling or retrying with a timer
 
@@ -259,23 +338,147 @@ import { network } from "src/network";
 export const stopWatchingApi = network.endpoint("api").monitor();
 ```
 
-with `monitoring: { interval: 15_000 }` and an activity source in the definition. The timer checks in the background, ignores `minInterval`, survives every owner and runs before the runtime starts (each call rejects with `NOT_STARTED`). The monitor coalesces triggers, pauses in the background and stops with its last release. Source: docs/monitoring.md.
+The Correct version relies on `monitoring: { interval: 15_000 }` and an activity source in the definition. The timer checks in the background, ignores `minInterval`, survives every owner, and runs before the runtime starts, so each call rejects with `NOT_STARTED`. The monitor coalesces triggers, pauses in the background and stops with its last release. Source: docs/monitoring.md.
 
 ### HIGH: Treating a rejection as unavailability, or leaving it unhandled
 
-A failed endpoint resolves with verdict `fail`. A rejection says the check could not answer: `SUPERSEDED` after a network change, `CAPACITY_EXHAUSTED`, `SCOPE_UNAVAILABLE`. Mapping every rejection to "API down" shows outages that never happened. A fire-and-forget `check()` without a `catch` loses why it could not answer, and a refused one (`NOT_STARTED`, `SCOPE_UNAVAILABLE`, `CAPACITY_EXHAUSTED`) becomes an unhandled rejection. Source: docs/endpoints.md#check.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const isApiDown = async () => {
+  try {
+    await network.endpoint("api").check();
+
+    return false;
+  } catch {
+    return true;
+  }
+};
+```
+
+Correct:
+
+```ts
+import { ReachError } from "@priemskiyyy/reach";
+import { network } from "src/network";
+
+export const checkApiVerdict = async () => {
+  try {
+    const { observation } = await network.endpoint("api").check();
+
+    return { verdict: observation.verdict, refused: null };
+  } catch (error) {
+    if (error instanceof ReachError) {
+      return { verdict: null, refused: error.code };
+    }
+
+    throw error;
+  }
+};
+```
+
+A failed endpoint resolves with the verdict `fail`, and a rejection says the check could not answer, such as `SUPERSEDED` after a network change. Mapping every rejection to "API down" shows outages that never happened. A fire-and-forget `check()` without a `catch` loses why it could not answer, and a refused one becomes an unhandled rejection: `NOT_STARTED`, `SCOPE_UNAVAILABLE` or `CAPACITY_EXHAUSTED`. Source: docs/endpoints.md#check.
 
 ### HIGH: Monitoring without an activity source
 
-`monitoring: { interval: 15_000 }` or `on: ["foreground"]` without `activity` throws `INVALID_CONFIGURATION` when the Reach is constructed. Pass an activity source, or set `allowWithoutActivity: true` for an interval that may run in the background. Source: src/utils/internal/endpoints/resolveEndpoint.ts.
+Wrong:
+
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import { browser } from "@priemskiyyy/reach-browser";
+import { http } from "@priemskiyyy/reach-http";
+import { client } from "src/client";
+
+export const network = new Reach({
+  adapter: browser(),
+  endpoints: {
+    api: http({
+      request: ({ signal }) => client.health.get({ signal }),
+      staleAfter: 30_000,
+      monitoring: { interval: 15_000 },
+    }),
+  },
+});
+```
+
+Correct:
+
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import { browser } from "@priemskiyyy/reach-browser";
+import { http } from "@priemskiyyy/reach-http";
+import { client } from "src/client";
+
+export const network = new Reach({
+  adapter: browser(),
+  endpoints: {
+    api: http({
+      request: ({ signal }) => client.health.get({ signal }),
+      staleAfter: 30_000,
+      monitoring: { interval: 15_000, allowWithoutActivity: true },
+    }),
+  },
+});
+```
+
+An `interval` or `on: ["foreground"]` without `activity` throws `INVALID_CONFIGURATION` when the Reach is constructed. Pass an activity source, as in Monitor while something needs the answer, or set `allowWithoutActivity: true` for an interval that may run in the background. Source: src/utils/internal/endpoints/resolveEndpoint.ts.
 
 ### HIGH: A monitor nobody releases
 
-`monitor()` in a component or service without calling its release keeps demand alive after the owner is gone. Return the release from the effect or store it with the owner. Source: src/types/EndpointHandle.ts.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const openStatusScreen = () => {
+  network.endpoint("api").monitor();
+};
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+export const openStatusScreen = () => network.endpoint("api").monitor();
+```
+
+A `monitor()` whose release nobody calls keeps demand alive after its owner is gone. Return the release from the effect, or store it with the owner. Source: src/types/EndpointHandle.ts.
 
 ### HIGH: One account's result answering for another
 
-A health check that depends on the signed-in user, without `scope`, keeps the previous user's result after a switch. Give the endpoint the account as `scope`; a `null` key while signed out refuses checks instead of failing them. Source: docs/endpoints.md#scopes.
+Wrong:
+
+```ts
+import { http } from "@priemskiyyy/reach-http";
+import { client } from "src/client";
+import { account } from "src/session";
+
+export const accountEndpoint = http({
+  request: ({ signal }) =>
+    client.account.health({ account: account.get(), signal }),
+  staleAfter: 60_000,
+});
+```
+
+Correct:
+
+```ts
+import { http } from "@priemskiyyy/reach-http";
+import { client } from "src/client";
+import { account } from "src/session";
+
+export const accountEndpoint = http({
+  request: ({ signal, scope }) =>
+    client.account.health({ account: scope, signal }),
+  staleAfter: 60_000,
+  scope: account,
+});
+```
+
+A check that depends on the signed-in user, without `scope`, keeps the previous user's result after a switch. Give the endpoint the account as `scope`; a `null` key while signed out refuses checks instead of failing them. Source: docs/endpoints.md#scopes.
 
 ### MEDIUM: Expecting a passed check to guarantee the next request
 
@@ -283,12 +486,11 @@ A health check that depends on the signed-in user, without `scope`, keeps the pr
 
 ### MEDIUM: Checks that ignore their signal
 
-A check whose client ignores `signal` keeps running after Reach stops waiting and holds one of `maxOutstandingChecks` (4) until it settles; enough of them and the next check rejects with `CAPACITY_EXHAUSTED`. `diagnostics.get().checks.detached` counts them. Pass the signal to your client. Source: docs/troubleshooting.md#why-did-capacity-become-exhausted-after-ignored-aborts.
+A check whose client ignores `signal` keeps running after Reach stops waiting. It holds one of `maxOutstandingChecks` (4) until it settles, and enough of them make the next check reject with `CAPACITY_EXHAUSTED`. `diagnostics.get().checks.detached` counts them. Pass the signal to your client. Source: docs/troubleshooting.md#why-did-capacity-become-exhausted-after-ignored-aborts.
 
 ## Completion
 
-- Every endpoint that must be checked has an owner that calls `check()` or holds `monitor()` and releases it.
-- `check()` callers handle rejections separately from a `fail` verdict.
-- Decisions read `available` and map `unknown`; screens that show history read `lastObservation`.
-- Endpoints that depend on the user have a `scope`; intervals have an activity source.
-- `diagnostics.get().endpoints` shows the expected `monitors` count, and `checks.detached` stays at 0.
+- Search for `.monitor()` and `.check()`. Every endpoint that must be checked has an owner that calls `check()` or holds `monitor()` and calls its release. If an endpoint has none, add one; if a timer calls `check()`, replace it with a monitoring policy.
+- Every `check()` caller handles a rejection apart from a `fail` verdict. If one maps a rejection to "down" or has no `catch`, handle it as in Check once, on demand.
+- Every endpoint that depends on the user has a `scope`, and every `interval` has an activity source. If not, add them; construction throws without the activity source.
+- `diagnostics.get().endpoints` shows the expected `monitors` count, and `checks.detached` stays at 0. If either is off, find the unreleased monitor or the check that ignores its signal.

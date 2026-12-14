@@ -61,7 +61,21 @@ export const stopReporting = network.diagnostics.events.subscribe(
 );
 ```
 
-Unlike the other observables, the event listener receives the event. Events are recorded only while someone subscribes, so an application that never listens pays nothing, and there is no history to read later. Each event carries `type`, `timestamp`, `session`, `networkGeneration`, and where it applies `endpoint`, `check` and `reason`. The types cover leases, sessions (`session-opening`, `session-opened`, `session-failed`, `session-stopped`, `source-unavailable`), observations (`observation-accepted`, `observation-duplicate`, `observation-discarded`, `late-callback`), the source (`source-invalidated`, `source-error`), refreshes, monitors, checks (`check-started`, `check-joined`, `check-completed`, `check-aborted`, `check-superseded`, `check-failed`, `check-skipped`), `listener-error`, `cleanup-error` and `disposed`.
+Unlike the other observables, the event listener receives the event. Events are recorded only while someone subscribes, so an application that never listens pays nothing, and there is no history to read later.
+
+Each event carries `type` and `timestamp`. It names its `session` and `networkGeneration`. Where they apply, it also carries `endpoint`, `check` and `reason`.
+
+| About        | Event types                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| leases       | `lease-acquired`, `lease-released`                                                                                       |
+| sessions     | `session-opening`, `session-opened`, `session-failed`, `session-stopped`, `source-unavailable`                           |
+| observations | `observation-accepted`, `observation-duplicate`, `observation-discarded`, `late-callback`                                |
+| the source   | `source-invalidated`, `source-error`                                                                                     |
+| refreshes    | `refresh-started`, `refresh-settled`                                                                                     |
+| monitors     | `monitor-acquired`, `monitor-released`                                                                                   |
+| checks       | `check-started`, `check-joined`, `check-completed`, `check-aborted`, `check-superseded`, `check-failed`, `check-skipped` |
+| your code    | `listener-error`, `cleanup-error`                                                                                        |
+| the end      | `disposed`                                                                                                               |
 
 No event or snapshot carries a scope key, an account, a URL, a request or a response; an endpoint is named by the name you gave it. Diagnostics can go to an error reporter as they are.
 
