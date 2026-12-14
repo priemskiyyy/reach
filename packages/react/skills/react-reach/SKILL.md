@@ -1,12 +1,12 @@
 ---
 name: react-reach
-description: "Use when reading Reach network state in React or React Native
-  with @priemskiyyy/reach-react: ReachProvider with network and start,
-  useNetwork with and without a selector, useCondition, useEndpoint,
-  useReach, selector isEqual options, checking or monitoring endpoints from
-  effects and event handlers, Strict Mode, server rendering and hydration,
-  and testing components over a mock Reach. Not for creating or disposing
-  the Reach (reach-runtime) or writing conditions (network-conditions)."
+description: "Use when showing network state in React or React Native
+  components with @priemskiyyy/reach-react: providing the Reach to the tree,
+  reading the network, a condition or an endpoint in render, checking or
+  monitoring your API from a component, acting on a network change from a
+  component, server rendering and hydration, and testing components. Not for
+  creating or disposing the Reach (reach-runtime) or writing conditions
+  (network-conditions)."
 metadata:
   purpose: "Teach React components to observe Reach through the hooks, which subscribe tear-free and re-render only for what they select, while starting, checking, monitoring and disposing stay in effects, handlers and the module that owns the Reach."
   type: framework
@@ -30,17 +30,22 @@ requires:
 
 # Reach in React and React Native
 
-Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first: this skill covers only the component side. The Reach and its conditions are created at module scope; the hooks observe them and never start the runtime, check an endpoint or monitor one. The package needs React 19.2 or later.
+Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first: this skill covers only the component side. The Reach and its conditions are created at module scope. The hooks observe them, and never start the runtime, check an endpoint or monitor one. The package needs React 19.2 or later.
+
+## Rules
+
+- Render one `ReachProvider`, with `start` unless the entry file starts the Reach (see Setup).
+- Read Reach in render through `useNetwork`, `useCondition` and `useEndpoint`, never by copying it into state (see Choose the hook).
+- Map every condition status in the hook's selector (see Decide in render from a condition).
+- Check from event handlers, and monitor from an effect that returns the release (see Check on a user action, monitor in an effect).
+- Act on a change by subscribing: at the entry for app-wide work, in one effect for a component's own work, and never in an effect on a hook's value (see React to a change by subscribing).
+- Create the Reach, its conditions and its endpoint handles at module scope (see Setup).
 
 ## Setup
 
 ```tsx
 // src/App.tsx
-import {
-  ReachProvider,
-  useCondition,
-  useNetwork,
-} from "@priemskiyyy/reach-react";
+import { ReachProvider, useCondition } from "@priemskiyyy/reach-react";
 import { network } from "src/network";
 
 const disconnected = network.condition({ connection: "disconnected" });
@@ -54,25 +59,21 @@ const OfflineBanner = () => {
   return isOffline ? <p role="status">You are offline.</p> : null;
 };
 
-const ConnectionType = () => {
-  const type = useNetwork(network, (state) => state.connection.type);
-
-  return <small>{type}</small>;
-};
-
 export const App = () => (
   <ReachProvider network={network} start>
     <OfflineBanner />
-    <ConnectionType />
   </ReachProvider>
 );
 ```
 
-`ReachProvider` publishes a Reach to the tree. With `start`, it holds one runtime lease while mounted and releases only that lease on unmount; it never disposes the Reach and starts no monitor. Leave `start` off when the entry file already starts the Reach.
+- `ReachProvider` publishes a Reach to the tree. With `start`, it holds one runtime lease while mounted and releases only that lease on unmount. It never disposes the Reach and starts no monitor.
+- Leave `start` off when the entry file already starts the Reach.
 
 ## Core Patterns
 
 ### Choose the hook
+
+Use this when a component reads the network, a condition or an endpoint.
 
 | Hook                                           | Reads                                                                              |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -82,9 +83,13 @@ export const App = () => (
 | `useEndpoint(endpoint, selector?, options?)`   | an endpoint handle's state, or a selection of it                                   |
 | `useReach()`                                   | the provider's Reach as `{ state, start }`, for `useNetwork(useReach(), selector)` |
 
-Hooks read through `useSyncExternalStore`: they subscribe while mounted, never tear, and re-render only when what they return changes. With a selector, `options.isEqual` (`Object.is` by default) decides whether a new selection is a change. `useNetwork()` without arguments and `useReach()` throw a `ReachError` with `INVALID_CONFIGURATION` outside a provider; the other hooks take what they read as an argument.
+- Hooks read through `useSyncExternalStore`. They subscribe while mounted, never tear, and re-render only when what they return changes.
+- With a selector, `options.isEqual` decides whether a new selection is a change. It is `Object.is` by default.
+- Outside a provider, `useNetwork()` without arguments and `useReach()` throw. The error is a `ReachError` with `INVALID_CONFIGURATION`. The other hooks take what they read as an argument.
 
 ### Decide in render from a condition
+
+Use this when a component renders a decision, such as a video quality.
 
 ```tsx
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -106,9 +111,12 @@ export const VideoQuality = () => {
 };
 ```
 
-Create conditions once at module scope (or in a module of conditions) and pass them in. The selector maps all three statuses, and the component re-renders only when the decision changes.
+- Create conditions once at module scope, or in a module of conditions, and pass them in.
+- The selector maps all three statuses, and the component re-renders only when the decision changes.
 
 ### Check on a user action, monitor in an effect
+
+Use this when a component shows your API's status or lets the user check it.
 
 ```tsx
 import { useEndpoint } from "@priemskiyyy/reach-react";
@@ -147,11 +155,13 @@ export const ApiStatus = () => {
 };
 ```
 
-`monitor()` returns its own release, so returning it from the effect releases it on unmount. Several mounted monitors share the endpoint's one policy. A failed endpoint resolves `check()` with verdict `fail` and shows in `status`; a rejection means the check could not answer; catch it to show why.
+- `monitor()` returns its own release, so returning it from the effect releases it on unmount. Several mounted monitors share the endpoint's one policy.
+- A failed endpoint resolves `check()` with the verdict `fail` and shows in `status`.
+- A rejection means the check could not answer, and it never reaches the endpoint's state. Catch it, and keep it in state only to show why.
 
 ### React to a change by subscribing
 
-Use this when a change must trigger work, such as flushing an outbox or telling the user the connection dropped, rather than only render a value.
+Use this when a change must trigger work, such as telling the user the connection dropped, rather than only render a value.
 
 ```tsx
 import { useCondition } from "@priemskiyyy/reach-react";
@@ -180,47 +190,15 @@ export const ConnectionNotice = ({ onDisconnect }: ConnectionNoticeProps) => {
 };
 ```
 
-The hook renders the value; the subscription acts on each later change, once per change, and the effect returns the unsubscribe function. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount calls `handleChange()` once in the effect. `useEffectEvent` lets the listener read the latest props without subscribing again. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below), and Reach and its integrations already cover two reactions: the monitor's `network-change` trigger checks an endpoint again after a network change (endpoint-checks), and TanStack Query refetches on reconnect once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
+- The hook renders the value. The subscription acts once on each later change, and the effect returns the unsubscribe function.
+- `subscribe` never calls the listener at once. A reaction that also needs the value at mount calls `handleChange()` once in the effect.
+- `useEffectEvent` lets the listener read the latest props without subscribing again.
+- Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see Reacting to a hook's value with `useEffect`). Two reactions are already covered: the monitor's `network-change` trigger checks an endpoint again (endpoint-checks), and TanStack Query refetches on reconnect through `@priemskiyyy/reach-tanstack-query#tanstack-query-online`.
 
-### Server rendering and hydration
+## References
 
-On the server and in the hydrating render, the hooks return deterministic snapshots: `useNetwork` the unknown network state, `useCondition` `unknown` with the reason `unobserved`, and `useEndpoint` `unknown`, never checked and unscoped. Server and client markup match, and the client renders the real state after hydration. The server needs no started Reach for this: pass the module's Reach, which starts only on the client, and never start a shared one there (see reach-runtime).
-
-### Test a component
-
-```tsx
-import { Reach } from "@priemskiyyy/reach";
-import { createMockNetwork, observed } from "@priemskiyyy/reach/mock";
-import { ReachProvider, useNetwork } from "@priemskiyyy/reach-react";
-import { act, render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
-
-const Status = () => <p>{useNetwork().connection.status}</p>;
-
-test("the status follows the source", () => {
-  const mock = createMockNetwork();
-  const network = new Reach({ adapter: mock.adapter });
-
-  const { unmount } = render(
-    <ReachProvider network={network} start>
-      <Status />
-    </ReachProvider>,
-  );
-
-  act(() => {
-    mock.emit({
-      connection: { status: observed("disconnected", "native-path") },
-    });
-  });
-
-  expect(screen.getByText("disconnected")).toBeDefined();
-
-  unmount();
-  network.dispose();
-});
-```
-
-Drive a real Reach over the mock network and emit inside `act`; never mock the hooks. See `@priemskiyyy/reach#test-network` for the mock endpoint and test clock.
+- Read [server rendering](references/server-rendering.md) before rendering components on a server or hydrating them.
+- Read [testing components](references/testing.md) before writing a component test over the mock network.
 
 ## Common Mistakes
 
@@ -310,21 +288,194 @@ connected.subscribe(flushIfConnected);
 
 The effect acts a render and a commit late, fires on mount, misses a drop and a recovery that both happen between two renders, runs once per mounted copy, and stops when the component unmounts. The subscription at the entry runs once per change for the life of the app; the first call covers a condition already met when it subscribes. Source: packages/core/src/types/ObservableValue.ts.
 
+### HIGH: Reacting to a hook's value with `useEffect`
+
+Wrong:
+
+```tsx
+import { useCondition } from "@priemskiyyy/reach-react";
+import { useEffect } from "react";
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+export const OutboxFlusher = () => {
+  const { status } = useCondition(connected);
+
+  useEffect(() => {
+    if (status === "met") {
+      outbox.flush();
+    }
+  }, [status]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+// src/main.ts
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+const flushIfConnected = () => {
+  if (connected.get().status !== "met") {
+    return;
+  }
+
+  outbox.flush();
+};
+
+flushIfConnected();
+connected.subscribe(flushIfConnected);
+```
+
+The effect acts a render and a commit late and fires on mount. It misses a drop and a recovery that both happen between two renders, runs once per mounted copy, and stops when the component unmounts. The subscription at the entry runs once per change for the life of the app, and the first call covers a condition already met when it subscribes. Source: packages/core/src/types/ObservableValue.ts.
+
 ### HIGH: Checking or monitoring during render
 
-`api.check()` or `api.monitor()` in a component body runs on every render, twice in Strict Mode, and on the server; a monitor taken in render is never released. Check in an event handler, monitor in an effect that returns the release. Source: docs/react.md#side-effects-stay-yours.
+Wrong:
+
+```tsx
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const CheckNow = () => {
+  api.check().catch((error: unknown) => {
+    console.warn("The check could not run", error);
+  });
+
+  return <p>Checking</p>;
+};
+```
+
+Correct:
+
+```tsx
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const CheckNow = () => (
+  <button
+    type="button"
+    onClick={() => {
+      api.check().catch((error: unknown) => {
+        console.warn("The check could not run", error);
+      });
+    }}
+  >
+    Check now
+  </button>
+);
+```
+
+`api.check()` or `api.monitor()` in a component body runs on every render, twice in Strict Mode, and on the server, and a monitor taken in render is never released. Check in an event handler, and monitor in an effect that returns the release. Source: docs/react.md#side-effects-stay-yours.
 
 ### HIGH: Disposing the Reach in an effect cleanup
 
-`useEffect(() => () => network.dispose(), [])` breaks the Reach for good: Strict Mode runs the cleanup right after mount, and `start()` after disposal throws `DISPOSED`. Let the provider hold the lease; dispose only where the Reach is owned (tests, hot module replacement). Source: src/context/ReachProvider.tsx.
+Wrong:
+
+```tsx
+import { ReachProvider } from "@priemskiyyy/reach-react";
+import { useEffect } from "react";
+import { network } from "src/network";
+
+export const App = () => {
+  useEffect(() => () => network.dispose(), []);
+
+  return <ReachProvider network={network}>{null}</ReachProvider>;
+};
+```
+
+Correct:
+
+```tsx
+import { ReachProvider } from "@priemskiyyy/reach-react";
+import { network } from "src/network";
+
+export const App = () => (
+  <ReachProvider network={network} start>
+    {null}
+  </ReachProvider>
+);
+```
+
+Disposing in a cleanup breaks the Reach for good: Strict Mode runs the cleanup right after mount, and `start()` after disposal throws `DISPOSED`. Let the provider hold the lease, and dispose only where the Reach is owned, such as tests and hot module replacement. Source: src/context/ReachProvider.tsx.
 
 ### HIGH: Creating the Reach in a component
 
-`useMemo(() => new Reach(…), [])` or `useState(() => new Reach(…))` creates a session per mount that nothing disposes, and each copy keeps its own endpoint results. Create it at module scope and pass it to the provider. Source: docs/getting-started.md#create-the-reach.
+Wrong:
+
+```tsx
+import { Reach } from "@priemskiyyy/reach";
+import { browser } from "@priemskiyyy/reach-browser";
+import { ReachProvider } from "@priemskiyyy/reach-react";
+import { useState } from "react";
+
+export const App = () => {
+  const [network] = useState(() => new Reach({ adapter: browser() }));
+
+  return (
+    <ReachProvider network={network} start>
+      {null}
+    </ReachProvider>
+  );
+};
+```
+
+Correct:
+
+```tsx
+import { ReachProvider } from "@priemskiyyy/reach-react";
+import { network } from "src/network";
+
+export const App = () => (
+  <ReachProvider network={network} start>
+    {null}
+  </ReachProvider>
+);
+```
+
+`useMemo(() => new Reach(…), [])` or `useState(() => new Reach(…))` creates a session per mount that nothing disposes, and each copy keeps its own endpoint results. Create the Reach at module scope and pass it to the provider. Source: docs/getting-started.md#create-the-reach.
 
 ### HIGH: Expecting the hooks to check
 
-`useEndpoint(api)` shows `freshness: "never"` until something calls `check()` or holds `monitor()`. Mounting a hundred readers sends nothing. Source: docs/react.md.
+Wrong:
+
+```tsx
+import { useEndpoint } from "@priemskiyyy/reach-react";
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const ApiBadge = () => <span>{useEndpoint(api).status}</span>;
+```
+
+Correct:
+
+```tsx
+import { useEndpoint } from "@priemskiyyy/reach-react";
+import { useEffect } from "react";
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const ApiBadge = () => {
+  const { status } = useEndpoint(api);
+
+  useEffect(() => api.monitor(), []);
+
+  return <span>{status}</span>;
+};
+```
+
+`useEndpoint(api)` shows `freshness: "never"` until something calls `check()` or holds `monitor()`, so mounting a hundred readers sends nothing. Source: docs/react.md.
 
 ### MEDIUM: Looking up endpoints through context
 
@@ -340,8 +491,8 @@ The effect acts a render and a commit late, fires on mount, misses a drop and a 
 
 ## Completion
 
-- One `ReachProvider` (with `start`, unless the entry file starts the Reach) wraps the tree; nothing in React creates or disposes the Reach.
-- Components read through `useNetwork`, `useCondition` and `useEndpoint`; none copies Reach values into state.
-- Checks run from event handlers and monitors from effects that return the release.
-- Conditions and endpoint handles come from module scope.
-- Component tests render over a mock network inside `act`.
+- Search for `ReachProvider`, `new Reach(` and `dispose(`. One provider wraps the tree, with `start` unless the entry file starts the Reach, and nothing in React creates or disposes the Reach. If not, move the Reach to its module and let the provider hold the lease.
+- Search components for `useState` and `useEffect` next to Reach values. None copies a Reach value into state or reacts to a hook's value. If one does, read it with a hook, or move the reaction into a subscription.
+- Search for `.check(` and `.monitor(`. Checks run from event handlers, and monitors from effects that return the release. If one runs in render, move it.
+- Search for `network.condition(` and `network.endpoint(` inside components. None is called in render. If one is, move it to module scope.
+- Run the component tests. They render over a mock network and emit inside `act`. If a test mocks a hook, rewrite it over the mock network.

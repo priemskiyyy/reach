@@ -437,7 +437,7 @@ skills:
   - name: react-reach
     slug: react-reach
     domain: framework-bindings
-    description: "Use when reading Reach network state in React or React Native with @priemskiyyy/reach-react: ReachProvider with network and start, useNetwork with and without a selector, useCondition, useEndpoint, useReach, selector isEqual options, checking or monitoring endpoints from effects and event handlers, Strict Mode, server rendering and hydration, and testing components over a mock Reach. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    description: "Use when showing network state in React or React Native components with @priemskiyyy/reach-react: providing the Reach to the tree, reading the network, a condition or an endpoint in render, checking or monitoring your API from a component, acting on a network change from a component, server rendering and hydration, and testing components. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
     packages:
       - "@priemskiyyy/reach-react"
     tasks:
@@ -448,6 +448,11 @@ skills:
       - mistake: "Mirroring Reach into state"
         mechanism: "The copy misses changes between render and the effect, tears in concurrent rendering, and its first client render can differ from the server markup, a hydration mismatch."
         source: "src/hooks/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Reacting to a hook's value with `useEffect`"
+        mechanism: "The effect acts a render and a commit late and fires on mount. It misses a drop and a recovery that both happen between two renders, runs once per mounted copy, and stops when the component unmounts. Subscribe at the entry for app-wide work, or in one effect for a component's own work; the subscription runs once per change."
+        source: "packages/core/src/types/ObservableValue.ts"
         priority: HIGH
         status: active
       - mistake: "Checking or monitoring during render"

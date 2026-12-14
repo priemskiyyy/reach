@@ -268,13 +268,13 @@ skills:
     package: packages/react
     path: skills/react-reach/SKILL.md
     description:
-      "Use when reading Reach network state in React or React Native with
-      @priemskiyyy/reach-react: ReachProvider with network and start, useNetwork
-      with and without a selector, useCondition, useEndpoint, useReach, selector
-      isEqual options, checking or monitoring endpoints from effects and event
-      handlers, Strict Mode, server rendering and hydration, and testing
-      components over a mock Reach. Not for creating or disposing the Reach
-      (reach-runtime) or writing conditions (network-conditions)."
+      "Use when showing network state in React or React Native components with
+      @priemskiyyy/reach-react: providing the Reach to the tree, reading the
+      network, a condition or an endpoint in render, checking or monitoring your
+      API from a component, acting on a network change from a component, server
+      rendering and hydration, and testing components. Not for creating or
+      disposing the Reach (reach-runtime) or writing conditions
+      (network-conditions)."
     sources:
       - src/index.ts
       - src/context/ReachProvider.tsx
@@ -293,6 +293,9 @@ skills:
       tear-free and re-render only for what they select, while starting,
       checking, monitoring and disposing stay in effects, handlers and the
       module that owns the Reach.
+    references:
+      - references/server-rendering.md
+      - references/testing.md
   - name: vue-reach
     slug: vue-reach
     domain: framework-bindings
