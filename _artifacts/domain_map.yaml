@@ -402,7 +402,7 @@ skills:
   - name: expo-network-adapter
     slug: expo-network-adapter
     domain: sources
-    description: "Use when observing the network in an Expo app through expo-network with @priemskiyyy/reach-expo-network: expoNetwork({ sdk, platform }) with import * as Network and Platform.OS, the per-platform mapping of isConnected, type and isInternetReachable, why an iOS NONE read and Android UNKNOWN are unknown, Android's validated internet, no cost facts, Expo SDK 58 and expo-network 58.0.1 as the floor, refresh, the web build, and replacing useNetworkState with Reach conditions. Not for NetInfo (netinfo-adapter) or the activity source (reach-runtime)."
+    description: "Use when observing the network in an Expo app through expo-network with @priemskiyyy/reach-expo-network: setting it up, what iOS and Android each report, why a failed or timed-out read is not offline, the cost facts it never reports, the Expo SDK version it needs, refreshing, a web build, and replacing useNetworkState. Not for NetInfo (netinfo-adapter) or the activity source (reach-runtime)."
     packages:
       - "@priemskiyyy/reach-expo-network"
     tasks:

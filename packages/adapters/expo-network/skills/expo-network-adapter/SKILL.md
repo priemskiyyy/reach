@@ -1,12 +1,10 @@
 ---
 name: expo-network-adapter
 description: "Use when observing the network in an Expo app through
-  expo-network with @priemskiyyy/reach-expo-network: expoNetwork({ sdk,
-  platform }) with import * as Network and Platform.OS, the per-platform
-  mapping of isConnected, type and isInternetReachable, why an iOS NONE read
-  and Android UNKNOWN are unknown, Android's validated internet, no cost
-  facts, Expo SDK 58 and expo-network 58.0.1 as the floor, refresh, the web
-  build, and replacing useNetworkState with Reach conditions. Not for NetInfo
+  expo-network with @priemskiyyy/reach-expo-network: setting it up, what iOS
+  and Android each report, why a failed or timed-out read is not offline,
+  the cost facts it never reports, the Expo SDK version it needs, refreshing,
+  a web build, and replacing useNetworkState. Not for NetInfo
   (netinfo-adapter) or the activity source (reach-runtime)."
 metadata:
   purpose: "Teach the per-platform Expo Network mapping, so Expo code stops treating its false answers as offline, stops requiring cost facts it never reports, and picks NetInfo where a feature needs metering or the SDK is older than 58."
@@ -29,7 +27,15 @@ requires:
 
 # The Expo Network adapter
 
-Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first, and pass the `AppState` activity source from reach-runtime's activity reference. `expoNetwork()` maps `expo-network`'s reports per platform, because iOS and Android report different things through the same fields. It needs `expo-network` 58.0.1 or later (Expo SDK 58); on Expo SDK 57, use `@priemskiyyy/reach-netinfo`.
+Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first. `expoNetwork()` maps `expo-network`'s reports per platform, because iOS and Android report different things through the same fields. It needs `expo-network` 58.0.1 or later, which is Expo SDK 58. On Expo SDK 57, use `@priemskiyyy/reach-netinfo`.
+
+## Rules
+
+- Pass the `expo-network` namespace, `Platform.OS` and an `AppState` activity source (see Setup).
+- Decide from conditions and your endpoint, never from `useNetworkState` beside the Reach (see Decide on the platform's own evidence).
+- Never gate a feature on cost facts; on Android, use `netInfo()` when a feature needs metering (see What each platform reports).
+- Require `{ internet: "online" }` only for Android's validated answer, and check your endpoint on iOS (see Decide on the platform's own evidence).
+- Check the behavior a feature depends on, on a real device (see Setup).
 
 ## Setup
 
@@ -40,10 +46,12 @@ import { expoNetwork } from "@priemskiyyy/reach-expo-network";
 import { http } from "@priemskiyyy/reach-http";
 import * as Network from "expo-network";
 import { Platform } from "react-native";
+import { appActivity } from "src/appActivity";
 import { client } from "src/client";
 
 export const network = new Reach({
   adapter: expoNetwork({ sdk: Network, platform: Platform.OS }),
+  activity: appActivity,
   endpoints: {
     api: http({
       request: ({ signal }) => client.health.get({ signal }),
@@ -56,13 +64,12 @@ export const network = new Reach({
 network.start();
 ```
 
-`sdk` is the module namespace and `platform` is `Platform.OS`; only `ios` and `android` are mapped. Anywhere else, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`; use `browser()` from `@priemskiyyy/reach-browser` for a web build. The adapter never calls the IP address or airplane mode helpers.
+- `sdk` is the module namespace, and `platform` is `Platform.OS`. `src/appActivity.ts` is the `AppState` activity source from reach-runtime's activity reference.
+- Only `ios` and `android` are mapped. Anywhere else, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`. Use `browser()` from `@priemskiyyy/reach-browser` for a web build.
+- The adapter never calls the IP address or airplane mode helpers.
+- The mapping was read from the sources of `expo-network` 58.0.1 and is tested against a fake modeled on them. The adapter has not been run on a device, emulator or simulator, so check the behavior your feature depends on, on your own devices, before relying on it.
 
-The mapping was read from the sources of `expo-network` 58.0.1 and is tested against a fake modeled on them; the adapter has not been run on a device, emulator or simulator. Check the behavior your feature depends on, on your own devices, before relying on it.
-
-## Core Patterns
-
-### Know what each platform reports
+## What each platform reports
 
 | Expo Network reports                     | Reach reads                                                      |
 | ---------------------------------------- | ---------------------------------------------------------------- |
@@ -75,9 +82,21 @@ The mapping was read from the sources of `expo-network` 58.0.1 and is tested aga
 | `isInternetReachable: false` on Android  | internet `unknown`, `source-ambiguous`                           |
 | `isInternetReachable` on iOS             | not read: iOS copies the path status into it                     |
 
-On iOS, `internet.status` is only ever `offline` (on a live `NONE`) or `unknown`. The iOS read gives up after five seconds and answers a timeout with the same `NONE` as no path, so only live events are trusted. Android answers `UNKNOWN` after an exception it swallowed, which says nothing about the network. `cost.metered`, `cost.expensive`, `preferences.constrained`, `preferences.saveData` and `connection.transports` are always unsupported.
+- On iOS, `internet.status` is only ever offline, on a live `NONE`, or unknown.
+- The iOS read gives up after five seconds and answers a timeout with the same `NONE` as no path, so only live events are trusted.
+- Android answers `UNKNOWN` after an exception it swallowed, which says nothing about the network.
+
+These facts are always unsupported:
+
+- `cost.metered` and `cost.expensive`;
+- `preferences.constrained` and `preferences.saveData`;
+- `connection.transports`.
+
+## Core Patterns
 
 ### Decide on the platform's own evidence
+
+Use this when a feature needs a link or your service on both platforms.
 
 ```ts
 import { all } from "@priemskiyyy/reach";
@@ -100,11 +119,26 @@ const UPLOAD = {
 export const uploadDecision = () => UPLOAD[canUpload.get().status];
 ```
 
-Use `{ internet: "online" }` only where Android's validated answer is what the feature needs; on iOS it is never met. Your endpoint is the evidence that your service answers on both.
+- Use `{ internet: "online" }` only where Android's validated answer is what the feature needs. On iOS it is never met.
+- Your endpoint is the evidence that your service answers on both platforms.
 
-### Refresh
+### Refresh without expecting a disconnection
 
-`network.refresh()` reads `getNetworkStateAsync()` again. On iOS that read cannot confirm no path: a `NONE` from it stays `unknown`. A live event is what turns a disconnection into a fact.
+Use this when a decision needs a fresh read.
+
+```ts
+import { network } from "src/network";
+
+export const confirmConnection = async () => {
+  const { state } = await network.refresh();
+
+  return state.connection.status;
+};
+```
+
+- `network.refresh()` reads `getNetworkStateAsync()` again.
+- On iOS that read cannot confirm no path: a `NONE` from it stays `unknown`.
+- A live event is what turns a disconnection into a fact.
 
 ## Common Mistakes
 
@@ -138,15 +172,73 @@ export const useIsOffline = () =>
 
 ### HIGH: Gating a feature on metering
 
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+const unmetered = network.condition({ metered: false });
+
+export const shouldPrefetch = () => unmetered.get().status === "met";
+```
+
+Correct:
+
+```ts
+import type { ConditionStatus } from "@priemskiyyy/reach";
+import { network } from "src/network";
+
+type Prefetch = "prefetch" | "ask" | "skip";
+
+const unmetered = network.condition({ metered: false });
+
+// Expo Network never reports metering, so unknown asks the user.
+const PREFETCH = {
+  met: "prefetch",
+  unknown: "ask",
+  unmet: "skip",
+} satisfies Record<ConditionStatus, Prefetch>;
+
+export const prefetchDecision = () => PREFETCH[unmetered.get().status];
+```
+
 `{ metered: false }` is `unknown` with `unsupported` on every Expo Network device. Decide `unknown` explicitly with a user exit, or use `netInfo()` on Android, which reports metering. Source: src/utils/getExpoCapabilities.ts.
 
 ### HIGH: Requiring the internet on iOS
+
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const canSync = network.condition({ internet: "online" });
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+export const canSync = network.endpoint("api").available;
+```
 
 `{ internet: "online" }` is never met on iOS through Expo Network. Check your endpoint instead. Source: src/utils/readExpoInternet.ts.
 
 ### HIGH: Installing it on Expo SDK 57
 
-The peer is `expo-network` 58.0.1 or later, and the mapping was read from 58's sources. On SDK 57 use `@priemskiyyy/reach-netinfo`. Source: packages/adapters/expo-network/package.json.
+Wrong, on Expo SDK 57:
+
+```sh
+npx expo install @priemskiyyy/reach @priemskiyyy/reach-expo-network expo-network
+```
+
+Correct, on Expo SDK 57:
+
+```sh
+npx expo install @priemskiyyy/reach @priemskiyyy/reach-netinfo @react-native-community/netinfo
+```
+
+The peer is `expo-network` 58.0.1 or later, and the mapping was read from 58's sources. On SDK 57, use `@priemskiyyy/reach-netinfo`. Source: packages/adapters/expo-network/package.json.
 
 ### MEDIUM: Expecting a refresh to confirm a disconnection on iOS
 
@@ -154,7 +246,8 @@ A refresh is a read, and an iOS `NONE` read is ambiguous. Wait for the live even
 
 ## Completion
 
-- The project is on Expo SDK 58 with `expo-network` 58.0.1 or later, and the Reach uses `expoNetwork({ sdk: Network, platform: Platform.OS })` with an `AppState` activity source.
-- No code reads `useNetworkState`, `getNetworkStateAsync` or `isInternetReachable` beside the Reach.
-- No feature requires `metered`, `expensive`, `constrained` or, on iOS, `internet` without an explicit `unknown` choice.
-- The behavior the app depends on was checked on a real device.
+- Read `package.json`. The project is on Expo SDK 58 with `expo-network` 58.0.1 or later. If it is on SDK 57, switch to `@priemskiyyy/reach-netinfo`.
+- Read `src/network.ts`. The Reach uses `expoNetwork({ sdk: Network, platform: Platform.OS })` with an `AppState` activity source. If the activity source is missing, add it from reach-runtime's activity reference.
+- Search for `useNetworkState`, `getNetworkStateAsync` and `isInternetReachable`. None is read beside the Reach. If one is, replace it with a condition.
+- No feature requires metered, expensive, constrained or, on iOS, internet without an explicit `unknown` choice. If one does, map `unknown` or check the endpoint.
+- Run the feature on a real iPhone and a real Android phone, online and offline. If it behaves differently from this skill, trust the device and report the difference.
