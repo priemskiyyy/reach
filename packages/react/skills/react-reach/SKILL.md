@@ -51,6 +51,7 @@ import { network } from "src/network";
 const disconnected = network.condition({ connection: "disconnected" });
 
 const OfflineBanner = () => {
+  // Unknown is not offline, so only a known disconnection shows the banner.
   const isOffline = useCondition(
     disconnected,
     ({ status }) => status === "met",
@@ -168,6 +169,7 @@ import { useCondition } from "@priemskiyyy/reach-react";
 import { useEffect, useEffectEvent } from "react";
 import { network } from "src/network";
 
+// Unknown is not offline, so only a known disconnection shows the notice or calls onDisconnect.
 const disconnected = network.condition({ connection: "disconnected" });
 
 type ConnectionNoticeProps = { onDisconnect: () => void };
@@ -274,54 +276,7 @@ import { outbox } from "src/outbox";
 
 const connected = network.condition({ connection: "connected" });
 
-const flushIfConnected = () => {
-  if (connected.get().status !== "met") {
-    return;
-  }
-
-  outbox.flush();
-};
-
-flushIfConnected();
-connected.subscribe(flushIfConnected);
-```
-
-The effect acts a render and a commit late, fires on mount, misses a drop and a recovery that both happen between two renders, runs once per mounted copy, and stops when the component unmounts. The subscription at the entry runs once per change for the life of the app; the first call covers a condition already met when it subscribes. Source: packages/core/src/types/ObservableValue.ts.
-
-### HIGH: Reacting to a hook's value with `useEffect`
-
-Wrong:
-
-```tsx
-import { useCondition } from "@priemskiyyy/reach-react";
-import { useEffect } from "react";
-import { network } from "src/network";
-import { outbox } from "src/outbox";
-
-const connected = network.condition({ connection: "connected" });
-
-export const OutboxFlusher = () => {
-  const { status } = useCondition(connected);
-
-  useEffect(() => {
-    if (status === "met") {
-      outbox.flush();
-    }
-  }, [status]);
-
-  return null;
-};
-```
-
-Correct:
-
-```ts
-// src/main.ts
-import { network } from "src/network";
-import { outbox } from "src/outbox";
-
-const connected = network.condition({ connection: "connected" });
-
+// Unknown waits: the listener runs again once the link is known.
 const flushIfConnected = () => {
   if (connected.get().status !== "met") {
     return;
