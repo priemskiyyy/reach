@@ -539,7 +539,7 @@ skills:
   - name: solid-reach
     slug: solid-reach
     domain: framework-bindings
-    description: "Use when reading Reach network state in Solid with @priemskiyyy/reach-solid: ReachProvider with network and start, useNetwork, useCondition, useEndpoint and useReach as accessors, selectors and isEqual, primitives that need a reactive owner, reading accessors where values are used, checking or monitoring endpoints from handlers and onMount, server rendering and hydration. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    description: "Use when showing network state in Solid components with @priemskiyyy/reach-solid: providing the Reach to the app, reading the network, a condition or an endpoint as accessors, writing your own primitives on top, checking or monitoring your API from a component, acting on a network change from a component, and server rendering and hydration. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
     packages:
       - "@priemskiyyy/reach-solid"
     tasks:
@@ -549,6 +549,11 @@ skills:
     failure_modes:
       - mistake: "Calling the accessor once in the component body"
         mechanism: "A Solid component body runs once, before the primitive has subscribed, so the value read there is the unknown snapshot and never changes."
+        source: "src/primitives/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Reacting to an accessor with `createEffect`"
+        mechanism: "The accessor holds the unknown snapshot until mounted, so the effect runs again on mount when the real value arrives. It also runs once per mounted copy and stops with its owner. Subscribe at the entry for app-wide work, or in `onMount` for a component's own work; the subscription runs once per change."
         source: "src/primitives/internal/useSelectedValue.ts"
         priority: HIGH
         status: active

@@ -1,12 +1,12 @@
 ---
 name: solid-reach
-description: "Use when reading Reach network state in Solid with
-  @priemskiyyy/reach-solid: ReachProvider with network and start,
-  useNetwork, useCondition, useEndpoint and useReach as accessors, selectors
-  and isEqual, primitives that need a reactive owner, reading accessors where
-  values are used, checking or monitoring endpoints from handlers and
-  onMount, server rendering and hydration. Not for creating or disposing the
-  Reach (reach-runtime) or writing conditions (network-conditions)."
+description: "Use when showing network state in Solid components with
+  @priemskiyyy/reach-solid: providing the Reach to the app, reading the
+  network, a condition or an endpoint as accessors, writing your own
+  primitives on top, checking or monitoring your API from a component,
+  acting on a network change from a component, and server rendering and
+  hydration. Not for creating or disposing the Reach (reach-runtime) or
+  writing conditions (network-conditions)."
 metadata:
   purpose: "Teach Solid components to observe Reach through primitives created under a component's owner and read as accessors where values are used, instead of calling an accessor once in a component body or creating primitives where nothing disposes them."
   type: framework
@@ -28,6 +28,14 @@ requires:
 # Reach in Solid
 
 Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first: this skill covers only the component side. `@priemskiyyy/reach-solid` needs Solid 1.9.15 or later. Its primitives observe only: they never start the runtime, check an endpoint or monitor one. The examples carry a `@jsxImportSource solid-js` pragma; a Solid project sets `jsxImportSource` in its tsconfig instead.
+
+## Rules
+
+- Render one `ReachProvider`, with `start` unless the entry file starts the Reach (see Setup).
+- Create primitives under a component's owner, and call their accessors where the value is used (see Choose the primitive).
+- Map every condition status in the primitive's selector (see Compose your own primitive).
+- Check from handlers, and monitor in `onMount` with the release in `onCleanup` (see Check on a user action, monitor while mounted).
+- Act on a change by subscribing: at the entry for app-wide work, in `onMount` for a component's own work, and never in `createEffect` on an accessor (see React to a change by subscribing).
 
 ## Setup
 
@@ -65,11 +73,14 @@ export const App = () => (
 );
 ```
 
-`ReachProvider` publishes a Reach to the components below and follows a new `network` prop. With `start`, it holds one runtime lease while mounted and releases only that lease on cleanup; it never disposes the Reach and starts no monitor.
+- `ReachProvider` publishes a Reach to the components below and follows a new `network` prop.
+- With `start`, it holds one runtime lease while mounted and releases only that lease on cleanup. It never disposes the Reach and starts no monitor.
 
 ## Core Patterns
 
 ### Choose the primitive
+
+Use this when a component reads the network, a condition or an endpoint.
 
 | Primitive                                      | Returns an accessor of                                       |
 | ---------------------------------------------- | ------------------------------------------------------------ |
@@ -79,9 +90,14 @@ export const App = () => (
 | `useEndpoint(endpoint, selector?, options?)`   | an endpoint handle's state, or a selection of it             |
 | `useReach()`                                   | the provider's Reach as `{ state, start }`                   |
 
-Call primitives in a component body or another primitive, under the component's owner. Each one subscribes once mounted and unsubscribes when the owner is disposed. Call the accessor where the value is used, in JSX, a memo or an effect, so Solid tracks it. With a selector, the accessor notifies only when the selection changes; `options.isEqual`, `Object.is` by default, decides. `useNetwork()` without arguments and `useReach()` throw a `ReachError` with `INVALID_CONFIGURATION` outside a provider.
+- Call primitives in a component body or another primitive, under the component's owner. Each one subscribes once mounted and unsubscribes when the owner is disposed.
+- Call the accessor where the value is used, in JSX, a memo or an effect, so Solid tracks it.
+- With a selector, the accessor notifies only when the selection changes. `options.isEqual` decides, and it is `Object.is` by default.
+- Outside a provider, `useNetwork()` without arguments and `useReach()` throw. The error is a `ReachError` with `INVALID_CONFIGURATION`.
 
 ### Compose your own primitive
+
+Use this when several components share a decision, such as a video quality.
 
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -100,9 +116,12 @@ export const useVideoQuality = () =>
   useCondition(unmetered, ({ status }) => QUALITY[status]);
 ```
 
-Return accessors, never their values, so callers stay reactive. Map in the selector rather than in a second accessor, so the accessor notifies only when the decision changes.
+- Return accessors, never their values, so callers stay reactive.
+- Map in the selector rather than in a second accessor, so the accessor notifies only when the decision changes.
 
 ### Check on a user action, monitor while mounted
+
+Use this when a component shows your API's status or lets the user check it.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -141,7 +160,9 @@ export const ApiStatus = () => {
 };
 ```
 
-`onMount` never runs on the server, and the cleanup releases the monitor with the component. A failed endpoint resolves `check()` with verdict `fail`; a rejection means the check could not answer; catch it to show why.
+- `onMount` never runs on the server, and the cleanup releases the monitor with the component.
+- A failed endpoint resolves `check()` with the verdict `fail`.
+- A rejection means the check could not answer, and it never reaches the endpoint's state. Catch it, and keep it only to show why.
 
 ### React to a change by subscribing
 
@@ -181,11 +202,20 @@ export const ConnectionNotice = (props: ConnectionNoticeProps) => {
 };
 ```
 
-The primitive renders the value; the subscription acts on each later change, once per change, and `onCleanup` removes it. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount runs once in `onMount`. Reading `props.onDisconnect` inside the listener, without destructuring, always finds the latest prop. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below); refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
+- The primitive renders the value. The subscription acts once on each later change, and `onCleanup` removes it.
+- `subscribe` never calls the listener at once. A reaction that also needs the value at mount runs once in `onMount`.
+- Reading `props.onDisconnect` inside the listener, without destructuring, always finds the latest prop.
+- Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see Reacting to an accessor with `createEffect`). Refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
 
-### Server rendering and hydration
+## Server rendering and hydration
 
-Effects never run on the server, so the provider holds no lease there and the primitives read the same snapshots as the React binding until mounted: every fact unknown, every condition `unknown` with the reason `unobserved`, every endpoint never checked and unscoped. Hydration claims the server markup as it is.
+Effects never run on the server, so the provider holds no lease there. Until mounted, the primitives read the same snapshots as the React binding:
+
+- every fact is unknown;
+- every condition is `unknown` with the reason `unobserved`;
+- every endpoint is never checked and unscoped.
+
+Hydration claims the server markup as it is.
 
 ## Common Mistakes
 
@@ -271,15 +301,115 @@ The accessor holds the unknown snapshot until mounted, so the effect runs again 
 
 ### HIGH: Creating primitives without an owner
 
-A primitive called at module scope, in a store, a timer or an event handler has no owner: its subscription is never removed, and Solid warns that computations created outside a root are never disposed. Call primitives in components; outside them, read `network.state.get()` and `subscribe` (see reach-runtime). Source: src/primitives/internal/useSelectedValue.ts.
+Wrong:
+
+```ts
+// src/stores/connection.ts
+import { useCondition } from "@priemskiyyy/reach-solid";
+import { network } from "src/network";
+
+export const isOffline = useCondition(
+  network.condition({ connection: "disconnected" }),
+  ({ status }) => status === "met",
+);
+```
+
+Correct:
+
+```ts
+// src/stores/connection.ts
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+export const readDisconnected = () => disconnected.get().status;
+export const followDisconnected = (listener: () => void) =>
+  disconnected.subscribe(listener);
+```
+
+A primitive called at module scope, in a store, a timer or an event handler has no owner. Its subscription is never removed, and Solid warns that computations created outside a root are never disposed. Call primitives in components; outside them, read `network.state.get()` or a condition's `get()`, and `subscribe` (see reach-runtime). Source: src/primitives/internal/useSelectedValue.ts.
 
 ### HIGH: Monitoring or checking in the component body
 
-`api.monitor()` called directly in the body also runs during server rendering and is never released; `api.check()` there runs on the server too. Monitor in `onMount` with `onCleanup`, and check from handlers. Source: docs/solid.md.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useEndpoint } from "@priemskiyyy/reach-solid";
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const ApiBadge = () => {
+  const state = useEndpoint(api);
+
+  api.monitor();
+
+  return <span>{state().status}</span>;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useEndpoint } from "@priemskiyyy/reach-solid";
+import { onCleanup, onMount } from "solid-js";
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+
+export const ApiBadge = () => {
+  const state = useEndpoint(api);
+
+  onMount(() => {
+    onCleanup(api.monitor());
+  });
+
+  return <span>{state().status}</span>;
+};
+```
+
+`api.monitor()` called directly in the body also runs during server rendering and is never released, and `api.check()` there runs on the server too. Monitor in `onMount` with `onCleanup`, and check from handlers. Source: docs/solid.md.
 
 ### HIGH: Disposing the Reach in `onCleanup`
 
-`onCleanup(() => network.dispose())` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned. Source: src/context/ReachProvider.ts.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { ReachProvider } from "@priemskiyyy/reach-solid";
+import type { JSX } from "solid-js";
+import { onCleanup } from "solid-js";
+import { network } from "src/network";
+
+export const App = (props: { children: JSX.Element }) => {
+  onCleanup(() => network.dispose());
+
+  return (
+    <ReachProvider network={network} start>
+      {props.children}
+    </ReachProvider>
+  );
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { ReachProvider } from "@priemskiyyy/reach-solid";
+import type { JSX } from "solid-js";
+import { network } from "src/network";
+
+export const App = (props: { children: JSX.Element }) => (
+  <ReachProvider network={network} start>
+    {props.children}
+  </ReachProvider>
+);
+```
+
+Disposing in `onCleanup` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned. Source: src/context/ReachProvider.ts.
 
 ### MEDIUM: Looking up endpoints through `useReach`
 
@@ -287,6 +417,6 @@ A primitive called at module scope, in a store, a timer or an event handler has 
 
 ## Completion
 
-- One `ReachProvider` (with `start`, unless the entry file starts the Reach) wraps the app; no component creates or disposes the Reach.
-- Every primitive is created under a component's owner, and its accessor is called where the value is used.
-- Monitors start in `onMount` with `onCleanup`; checks run from handlers.
+- Search for `ReachProvider`, `new Reach(` and `dispose(`. One provider wraps the app, with `start` unless the entry file starts the Reach, and no component creates or disposes the Reach. If not, move the Reach to its module and let the provider hold the lease.
+- Search for Reach primitives outside components and primitives, and for accessors called once in a component body. Each primitive has an owner, and each accessor is called where its value is used. If not, move the call into JSX or read `get()` outside components.
+- Search for `createEffect` on a Reach accessor, and for `.monitor(` and `.check(`. No effect reacts to a Reach accessor, monitors start in `onMount` with `onCleanup`, and checks run from handlers. If not, move them as shown above.

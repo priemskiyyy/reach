@@ -329,13 +329,13 @@ skills:
     domain: framework-bindings
     package: packages/solid
     path: skills/solid-reach/SKILL.md
-    description: "Use when reading Reach network state in Solid with
-      @priemskiyyy/reach-solid: ReachProvider with network and start,
-      useNetwork, useCondition, useEndpoint and useReach as accessors, selectors
-      and isEqual, primitives that need a reactive owner, reading accessors
-      where values are used, checking or monitoring endpoints from handlers and
-      onMount, server rendering and hydration. Not for creating or disposing the
-      Reach (reach-runtime) or writing conditions (network-conditions)."
+    description: "Use when showing network state in Solid components with
+      @priemskiyyy/reach-solid: providing the Reach to the app, reading the
+      network, a condition or an endpoint as accessors, writing your own
+      primitives on top, checking or monitoring your API from a component,
+      acting on a network change from a component, and server rendering and
+      hydration. Not for creating or disposing the Reach (reach-runtime) or
+      writing conditions (network-conditions)."
     sources:
       - src/index.ts
       - src/context/ReachProvider.ts
