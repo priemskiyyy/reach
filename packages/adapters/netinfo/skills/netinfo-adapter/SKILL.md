@@ -87,11 +87,11 @@ const unmeteredLink = network.condition({
 });
 
 // iOS never reports metering, so unknown skips the prefetch everywhere it cannot tell.
-const PREFETCH: Record<ConditionStatus, Prefetch> = {
+const PREFETCH = {
   met: "prefetch",
   unknown: "skip",
   unmet: "skip",
-};
+} satisfies Record<ConditionStatus, Prefetch>;
 
 export const shouldPrefetch = () => PREFETCH[unmeteredLink.get().status];
 ```
@@ -150,7 +150,8 @@ import { network } from "src/network";
 
 const noPath = network.condition({ connection: "disconnected" });
 
-export const useIsOffline = () => useCondition(noPath).status === "met";
+export const useIsOffline = () =>
+  useCondition(noPath, ({ status }) => status === "met");
 ```
 
 NetInfo reports `isInternetReachable: false` after its own reachability request failed or was skipped, while the device has a working path. Reach reads that as `unknown` with `source-ambiguous`; only a native report of no path is offline. Source: src/utils/readNetInfoInternet.ts.
