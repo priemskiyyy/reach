@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "5a0e7cb5aaff429a317c1a8179102685e4660103",
+  "baseline": "f8a4973d9dee91f1989b16bbe5d49b841dacd35a",
   "items": {
     "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
       "fingerprint": "02fae200bdd370974da9528a729064f2d9fb7cdff67edcc2f24db2f1613f89a2",
@@ -13,7 +13,7 @@
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -33,7 +33,7 @@
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5d02aebd9290b63de1ee8d695f517ebc38f0286a6dfcce2119546fb5032d6d95",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -70,7 +70,7 @@
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -111,7 +111,7 @@
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
         "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -139,7 +139,7 @@
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "bcbef448e85f5ca698645ada34ad357e07fb690215626d349374d8c6e8398278"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -201,7 +201,7 @@
         "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -219,7 +219,7 @@
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
         "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -237,7 +237,7 @@
         "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -254,7 +254,7 @@
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
         "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -273,7 +273,7 @@
         "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -400,7 +400,7 @@
         "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
+      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
       "outcome": "updated",
       "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
@@ -412,7 +412,7 @@
       "snapshot": {
         "CONTRIBUTING.md": "ad9b92e698e43324ce4142e391dea0c51e70160a14c915a1bf2cd3582c003c5f"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -424,7 +424,7 @@
       "snapshot": {
         ".github/workflows/docs.test.yml": "515897b07f8578fb98541ad703bf30c50cf3ee0d05624e5f7a086f6ddcadcedf"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -436,7 +436,7 @@
       "snapshot": {
         ".github/workflows/packages.test.yml": "049e2f910855ca05d8231a89cb8ea15a0b915eb0fe63a37f2af3dcc8a17e24d4"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -448,7 +448,7 @@
       "snapshot": {
         "scripts/snippets.app/appActivity.d.ts": "f5d3463713ffdac5297b184b57507871ff268f8ee5f3634cefbd01769794f653"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -460,7 +460,7 @@
       "snapshot": {
         "scripts/snippets.app/client.d.ts": "86510da98946564b4bd31f0659a5db7fbbdd355b245ceb0332c4e7d94ee4bf0f"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -472,7 +472,7 @@
       "snapshot": {
         "scripts/snippets.app/network.d.ts": "30e91bab778b29e6df268637ca595c903cc02f642d3e3ec34b475f74440e04e3"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -484,7 +484,7 @@
       "snapshot": {
         "scripts/snippets.app/outbox.d.ts": "e61e30ce9d09b35d7607fa567b91c80af732d3bd24c74f313338db542f5317bc"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -496,7 +496,7 @@
       "snapshot": {
         "scripts/snippets.app/session.d.ts": "447fa6125133bbff2507db869f417415fbe4746a49dc3782bfe3679409fd26a2"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -508,7 +508,7 @@
       "snapshot": {
         "scripts/verify-snippets.mjs": "9bb941c5d9e518b70bbbab989e931f7758073d189ecaf022787030a81eb77946"
       },
-      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
       "outcome": "no-change",
       "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
@@ -520,7 +520,7 @@
       "snapshot": {
         "CHANGELOG.md": "d6ab4c33024086d325165dd6be575ebdd6f48b24adfda1b0d157784b2f90b179"
       },
-      "head": "56d5bc68f7958c50510ee0f636c23a04cb70ffbe",
+      "head": "10967a092feb83836a9243b652576555fa734dd5",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
