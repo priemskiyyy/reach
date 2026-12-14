@@ -152,7 +152,7 @@ import { browser } from "@priemskiyyy/reach-browser";
 import { http } from "@priemskiyyy/reach-http";
 import { client } from "src/client";
 
-const activity: ObservableValue<Activity> = {
+const activity = {
   get: () =>
     document.visibilityState === "visible" ? "foreground" : "background",
   subscribe: (listener) => {
@@ -162,7 +162,7 @@ const activity: ObservableValue<Activity> = {
       document.removeEventListener("visibilitychange", listener);
     };
   },
-};
+} satisfies ObservableValue<Activity>;
 
 export const network = new Reach({
   adapter: browser(),
@@ -245,7 +245,9 @@ setInterval(() => {
   network
     .endpoint("api")
     .check()
-    .catch(() => {});
+    .catch((error: unknown) => {
+      console.warn("The API check could not run", error);
+    });
 }, 5_000);
 ```
 

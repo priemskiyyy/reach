@@ -17,7 +17,7 @@ import { Reach } from "@priemskiyyy/reach";
 import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 
-const pageActivity: ObservableValue<Activity> = {
+const pageActivity = {
   get: () =>
     document.visibilityState === "visible" ? "foreground" : "background",
   subscribe: (listener) => {
@@ -27,7 +27,7 @@ const pageActivity: ObservableValue<Activity> = {
       document.removeEventListener("visibilitychange", listener);
     };
   },
-};
+} satisfies ObservableValue<Activity>;
 
 export const network = new Reach({
   adapter: browser(),
@@ -44,13 +44,13 @@ import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { AppState } from "react-native";
 import type { AppStateStatus } from "react-native";
 
-const ACTIVITIES: Record<AppStateStatus, Activity> = {
+const ACTIVITIES = {
   active: "foreground",
   background: "background",
   inactive: "background",
   extension: "background",
   unknown: "unknown",
-};
+} satisfies Record<AppStateStatus, Activity>;
 
 // React Native types the current state as a plain string from 0.87, and a later release can add a status.
 const isStatus = (state: string): state is AppStateStatus =>
@@ -64,7 +64,7 @@ const readActivity = (state: string | null | undefined): Activity => {
   return ACTIVITIES[state];
 };
 
-export const appActivity: ObservableValue<Activity> = {
+export const appActivity = {
   get: () => readActivity(AppState.currentState),
   subscribe: (listener) => {
     const subscription = AppState.addEventListener("change", listener);
@@ -73,7 +73,7 @@ export const appActivity: ObservableValue<Activity> = {
       subscription.remove();
     };
   },
-};
+} satisfies ObservableValue<Activity>;
 ```
 
 Pass `activity: appActivity` to the Reach beside `netInfo()` or `expoNetwork()`. Reach's foreground is eligibility for automatic checks, not a promise that the OS keeps the app running; background work belongs to a background task library.

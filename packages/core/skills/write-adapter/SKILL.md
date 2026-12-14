@@ -49,9 +49,9 @@ export type LinkSource = {
   subscribe: (listener: (state: LinkState) => void) => () => void;
 };
 
-const unsupported: FieldObservation<never> = { status: "unsupported" };
+const unsupported = { status: "unsupported" } satisfies FieldObservation<never>;
 
-const CAPABILITIES: NetworkCapabilities = {
+const CAPABILITIES = {
   "connection.status": {
     support: "supported",
     notifications: "complete",
@@ -68,22 +68,28 @@ const CAPABILITIES: NetworkCapabilities = {
   "cost.expensive": { support: "unsupported" },
   "preferences.constrained": { support: "unsupported" },
   "preferences.saveData": { support: "unsupported" },
+} satisfies NetworkCapabilities;
+
+const readType = ({ up, wifi }: LinkState) => {
+  if (!up) {
+    return "none";
+  }
+
+  return wifi ? "wifi" : "other";
 };
 
-const toObservation = ({ up, wifi }: LinkState): NetworkObservation => ({
+const toObservation = (state: LinkState): NetworkObservation => ({
   connection: {
     status: {
       status: "current",
-      value: up ? "connected" : "disconnected",
+      value: state.up ? "connected" : "disconnected",
       basis: "provider-report",
     },
-    type: up
-      ? {
-          status: "current",
-          value: wifi ? "wifi" : "other",
-          basis: "provider-report",
-        }
-      : { status: "current", value: "none", basis: "provider-report" },
+    type: {
+      status: "current",
+      value: readType(state),
+      basis: "provider-report",
+    },
     transports: unsupported,
   },
   internet: { status: unsupported },

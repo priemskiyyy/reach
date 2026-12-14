@@ -82,18 +82,10 @@ Construction validates the options and does nothing else: it opens no source, ar
 ```ts
 import { network } from "src/network";
 
-export const startNetwork = () => {
-  const lease = network.start();
-
-  lease.ready.catch(() => {
-    // The failure is also in network.status as { state: "error", error }.
-  });
-
-  return lease.release;
-};
+export const startNetwork = () => network.start().release;
 ```
 
-`start()` returns a `RuntimeLease`. The first lease opens the source and the last release closes it; concurrent owners share one session, and `release()` is idempotent and ends only its own hold. `ready` resolves once the source is adopted, which says nothing about connectivity. It rejects with `SOURCE_ERROR` or `SOURCE_TIMEOUT` when opening fails, `RELEASED` when this lease is released first, and `DISPOSED` after disposal. A failed opening is not retried on a timer: the next `start()` or `refresh()` tries again.
+`start()` returns a `RuntimeLease`. The first lease opens the source and the last release closes it; concurrent owners share one session, and `release()` is idempotent and ends only its own hold. `ready` resolves once the source is adopted, which says nothing about connectivity. It rejects with `SOURCE_ERROR` or `SOURCE_TIMEOUT` when opening fails, `RELEASED` when this lease is released first, and `DISPOSED` after disposal. Reach marks `ready` as handled, so a lease nobody awaits never raises an unhandled rejection, and a failed opening also shows in `network.status` as `{ state: "error", error }`. A failed opening is not retried on a timer: the next `start()` or `refresh()` tries again.
 
 An application that needs the network for its whole life starts once in its entry file and never releases. A provider from a binding with `start` holds one lease while mounted.
 
@@ -102,16 +94,18 @@ An application that needs the network for its whole life starts once in its entr
 ```ts
 import { network } from "src/network";
 
-const { connection, internet, cost, evidence } = network.state.get();
-const internetEvidence = evidence["internet.status"];
+export const describeInternet = () => {
+  const { internet, evidence } = network.state.get();
+  const internetEvidence = evidence["internet.status"];
 
-if (internetEvidence.status === "current") {
-  console.info(internet.status, internetEvidence.basis);
-}
+  if (internetEvidence.status !== "current") {
+    return `internet is not known: ${internetEvidence.reason}`;
+  }
 
-if (internetEvidence.status !== "current") {
-  console.info("internet is not known:", internetEvidence.reason);
-}
+  return `internet is ${internet.status}, from ${internetEvidence.basis}`;
+};
+
+const { connection, cost } = network.state.get();
 
 console.info(connection.status, connection.type, cost.metered);
 ```
@@ -125,11 +119,10 @@ console.info(connection.status, connection.type, cost.metered);
 ### Observe outside components with subscriptions
 
 ```ts
+import type { ConnectionStatus } from "@priemskiyyy/reach";
 import { network } from "src/network";
 
-export const followConnection = (
-  show: (status: "connected" | "disconnected" | "unknown") => void,
-) => {
+export const followConnection = (show: (status: ConnectionStatus) => void) => {
   show(network.state.get().connection.status);
 
   return network.state.subscribe(() => {
@@ -217,14 +210,16 @@ Correct:
 ```ts
 import { network } from "src/network";
 
-let internet = network.state.get().internet.status;
+const internet = network.condition({ internet: "online" });
 
-const stop = network.state.subscribe(() => {
-  internet = network.state.get().internet.status;
+export const readInternet = () => internet.get().status;
+
+export const stopLogging = internet.subscribe(() => {
+  console.info("internet:", internet.get().status);
 });
 ```
 
-A value copied at startup is the unknown snapshot every Reach begins with, and stays wrong. Polling misses changes between ticks and runs forever; the subscription runs once per change and ends with `stop()`. A Boolean also throws away `unknown`: decide with a condition instead. Source: src/types/ObservableValue.ts, docs/mental-model.md.
+A value copied at startup is the unknown snapshot every Reach begins with, and stays wrong. Polling misses changes between ticks and runs forever. `get()` is always current, so read it at the moment of the decision instead of keeping a copy; subscribe only to act on a change, and the subscription runs once per change until you call the function it returned. A Boolean also throws away `unknown`: decide with a condition instead. Source: src/types/ObservableValue.ts, docs/mental-model.md.
 
 ### HIGH: Expecting the listener to receive the value, or to replay
 

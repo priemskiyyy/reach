@@ -84,25 +84,25 @@ type AutomaticDecision = "back-up" | "wait" | "pause";
 type ManualDecision = "upload" | "try" | "refuse";
 
 // Nobody asked for an automatic backup, so an unknown answer waits.
-const AUTOMATIC: Record<ConditionStatus, AutomaticDecision> = {
+const AUTOMATIC = {
   met: "back-up",
   unknown: "wait",
   unmet: "pause",
-};
+} satisfies Record<ConditionStatus, AutomaticDecision>;
 
 // Somebody pressed the button, so an unknown answer is worth a try.
-const MANUAL: Record<ConditionStatus, ManualDecision> = {
+const MANUAL = {
   met: "upload",
   unknown: "try",
   unmet: "refuse",
-};
+} satisfies Record<ConditionStatus, ManualDecision>;
 
 export const automaticDecision = () => AUTOMATIC[automaticUpload.get().status];
 
 export const manualDecision = () => MANUAL[apiAvailable.get().status];
 ```
 
-A `Record<ConditionStatus, …>` makes every feature answer all three statuses, and a new status would fail to compile. Usual choices:
+A table that `satisfies Record<ConditionStatus, …>` makes every feature answer all three statuses, and a new status would fail to compile. Usual choices:
 
 | The feature is                          | On unknown, usually | Why                                                                 |
 | --------------------------------------- | ------------------- | ------------------------------------------------------------------- |
@@ -173,7 +173,7 @@ type UploadSettings = { allowAnyNetwork: boolean };
 const listeners = new Set<() => void>();
 let settings: UploadSettings = { allowAnyNetwork: false };
 
-export const uploadSettings: ObservableValue<UploadSettings> = {
+export const uploadSettings = {
   get: () => settings,
   subscribe: (listener) => {
     listeners.add(listener);
@@ -182,7 +182,7 @@ export const uploadSettings: ObservableValue<UploadSettings> = {
       listeners.delete(listener);
     };
   },
-};
+} satisfies ObservableValue<UploadSettings>;
 
 export const allowAnyNetwork = (allowed: boolean) => {
   settings = { allowAnyNetwork: allowed };
@@ -260,11 +260,11 @@ import { network } from "src/network";
 
 const unmetered = network.condition({ metered: false });
 
-const PREFETCH: Record<ConditionStatus, boolean> = {
+const PREFETCH = {
   met: true,
   unknown: false,
   unmet: false,
-};
+} satisfies Record<ConditionStatus, boolean>;
 
 export const shouldPrefetch = () => PREFETCH[unmetered.get().status];
 ```
