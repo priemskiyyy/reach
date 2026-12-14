@@ -1,13 +1,12 @@
 ---
 name: netinfo-adapter
-description: 'Use when observing the network in React Native or Expo through
-  NetInfo with @priemskiyyy/reach-netinfo: netInfo({ sdk, platform, internet
-  }), passing Platform.OS and the NetInfo module, how isConnected, type and
-  isInternetReachable map to facts, why a false reachability is unknown and
-  not offline, Android-only metering, internet: "ignore", NetInfo.configure
-  and refresh, the web build, and replacing useNetInfo or addEventListener
-  with Reach conditions. Not for Expo Network (expo-network-adapter) or the
-  activity source (reach-runtime).'
+description: "Use when observing the network in a React Native or Expo app
+  through NetInfo with @priemskiyyy/reach-netinfo: setting it up, what
+  NetInfo's answers mean, why a failed reachability check is not offline,
+  metering that only Android reports, configuring and refreshing NetInfo, a
+  web build of the app, and replacing useNetInfo or NetInfo listeners. Not
+  for Expo Network (expo-network-adapter) or the activity source
+  (reach-runtime)."
 metadata:
   purpose: "Teach the conservative NetInfo mapping, so React Native code stops treating isInternetReachable false as offline, stops reading NetInfo beside Reach, and decides on unknown for the facts NetInfo cannot report."
   type: core
@@ -29,7 +28,16 @@ requires:
 
 # The NetInfo adapter
 
-Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first, and pass an activity source from reach-runtime's activity reference (the `AppState` version) so endpoint checks follow the app's foreground. `netInfo()` maps NetInfo's reports onto Reach's facts conservatively: an ambiguous answer stays `unknown` instead of becoming offline.
+Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first. `netInfo()` maps NetInfo's reports onto Reach's facts conservatively: an ambiguous answer stays `unknown` instead of becoming offline.
+
+## Rules
+
+- Pass NetInfo's module, `Platform.OS` and an `AppState` activity source (see Setup).
+- Decide from conditions, never from `useNetInfo` or NetInfo listeners beside the Reach (see Decide from conditions, not from NetInfo).
+- Read `isInternetReachable: false` as unknown, never as offline (see What NetInfo's answers become).
+- Map unknown explicitly for metering and low data mode in every feature (see Decide from conditions, not from NetInfo).
+- Configure NetInfo before the Reach starts (see Configure and refresh NetInfo).
+- Use the browser adapter on a web build (see Choose the adapter on a web build).
 
 ## Setup
 
@@ -39,13 +47,15 @@ import { Reach } from "@priemskiyyy/reach";
 import { netInfo } from "@priemskiyyy/reach-netinfo";
 import NetInfo from "@react-native-community/netinfo";
 import { Platform } from "react-native";
+import { appActivity } from "src/appActivity";
 
 export const network = new Reach({
   adapter: netInfo({ sdk: NetInfo, platform: Platform.OS }),
+  activity: appActivity,
 });
-
-network.start();
 ```
+
+`src/appActivity.ts` is the `AppState` activity source from reach-runtime's activity reference, so endpoint checks follow the app's foreground. Start the Reach in the entry file, after any `NetInfo.configure` (see Configure and refresh NetInfo).
 
 | Option     | Default    | Means                                                                               |
 | ---------- | ---------- | ----------------------------------------------------------------------------------- |
@@ -53,11 +63,10 @@ network.start();
 | `platform` | required   | `Platform.OS`; only `ios` and `android` are mapped                                  |
 | `internet` | `reported` | `ignore` leaves NetInfo's reachability out: `internet.status` becomes `unsupported` |
 
-Anywhere but iOS and Android, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`. The adapter borrows the module you pass and never calls `configure`: NetInfo's configuration is global and yours.
+- Anywhere but iOS and Android, the web included, the adapter is unavailable. The runtime then runs with every fact `unsupported` for the reason `source-unavailable`.
+- The adapter borrows the module you pass and never calls `configure`: NetInfo's configuration is global and yours.
 
-## Core Patterns
-
-### Know what NetInfo's answers become
+## What NetInfo's answers become
 
 | NetInfo reports                                                | Reach reads                                                             |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -71,9 +80,17 @@ Anywhere but iOS and Android, the web included, the adapter is unavailable and t
 | Android `details.isConnectionExpensive`                        | `metered` on `native-metering`                                          |
 | iOS                                                            | `metered` unsupported: iOS derives the flag from the cellular transport |
 
-`connection.transports`, `cost.expensive`, `preferences.constrained` and `preferences.saveData` are always unsupported, so a condition requiring them stays `unknown` on every NetInfo device.
+These facts are always unsupported, so a condition requiring them stays `unknown` on every NetInfo device:
+
+- `connection.transports`;
+- `cost.expensive`;
+- `preferences.constrained` and `preferences.saveData`.
+
+## Core Patterns
 
 ### Decide from conditions, not from NetInfo
+
+Use this when a feature depends on the link, its type or its cost.
 
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -96,15 +113,31 @@ const PREFETCH = {
 export const shouldPrefetch = () => PREFETCH[unmeteredLink.get().status];
 ```
 
-A condition carries the reason with it (`unsupported` on iOS, `mismatch` on a metered Android link), so the same code is right on both platforms. In components, read it with `useCondition` from `@priemskiyyy/reach-react`.
+- A condition carries the reason with it: `unsupported` on iOS, `mismatch` on a metered Android link. The same code is right on both platforms.
+- In components, read it with `useCondition` from `@priemskiyyy/reach-react`.
 
-### Refresh and configuration
+### Configure and refresh NetInfo
 
-`network.refresh()` calls `NetInfo.refresh()` and reports what it read. NetInfo keeps sending its own reachability requests whatever Reach reads; configure them with `NetInfo.configure` before the Reach starts. If you reconfigure NetInfo later in a way that drops its listeners, restart the runtime afterwards: release every lease, then start again.
+Use this when the app sets NetInfo's reachability options or needs a fresh read.
 
-### The web build of a React Native app
+```ts
+// src/main.ts
+import NetInfo from "@react-native-community/netinfo";
+import { network } from "src/network";
 
-NetInfo's web module reads the browser under other names, and the adapter is unavailable there by design. Choose the adapter by platform when the app also runs on the web:
+NetInfo.configure({ reachabilityUrl: "https://api.example.com/health" });
+network.start();
+
+export const confirmNetwork = () => network.refresh();
+```
+
+- `network.refresh()` calls `NetInfo.refresh()` and reports what it read.
+- NetInfo keeps sending its own reachability requests whatever Reach reads. Configure them with `NetInfo.configure` before the Reach starts.
+- If you later reconfigure NetInfo in a way that drops its listeners, restart the runtime: release every lease, then start again.
+
+### Choose the adapter on a web build
+
+Use this when the React Native app also runs on the web.
 
 ```ts
 import { Reach } from "@priemskiyyy/reach";
@@ -122,9 +155,23 @@ const adapter: NetworkAdapter<unknown> =
 export const network = new Reach({ adapter });
 ```
 
-### The native object
+- NetInfo's web module reads the browser under other names, and the adapter is unavailable there by design.
+- The adapter type is widened to `NetworkAdapter<unknown>`, because the two adapters borrow different native objects.
 
-`network.native.get()` is the NetInfo module you passed. Releasing a session removes only the adapter's own listener; other NetInfo listeners in your app stay.
+### Read the NetInfo module through `network.native`
+
+Use this when a feature needs a NetInfo detail that Reach does not model.
+
+```ts
+import { network } from "src/network";
+
+export const stopFollowingNetInfo = network.native.subscribe(() => {
+  console.info("NetInfo module", network.native.get());
+});
+```
+
+- `network.native.get()` is the NetInfo module you passed.
+- Releasing a session removes only the adapter's own listener; other NetInfo listeners in your app stay.
 
 ## Common Mistakes
 
@@ -158,15 +205,119 @@ NetInfo reports `isInternetReachable: false` after its own reachability request 
 
 ### HIGH: Reading NetInfo beside Reach
 
+Wrong:
+
+```ts
+import NetInfo from "@react-native-community/netinfo";
+
+export const followConnection = (show: (connected: boolean) => void) =>
+  NetInfo.addEventListener(({ isConnected }) => {
+    show(isConnected === true);
+  });
+```
+
+Correct:
+
+```ts
+import type { ConditionStatus } from "@priemskiyyy/reach";
+import { network } from "src/network";
+
+const connected = network.condition({ connection: "connected" });
+
+export const followConnection = (show: (status: ConditionStatus) => void) => {
+  show(connected.get().status);
+
+  return connected.subscribe(() => {
+    show(connected.get().status);
+  });
+};
+```
+
 `useNetInfo()`, `NetInfo.fetch()` or `NetInfo.addEventListener` next to a Reach gives the app two models of the network that disagree on every ambiguous answer. Read facts and conditions from the Reach, and endpoints for whether your service answers. Source: docs/adapters.md#what-the-table-means-for-you.
 
 ### HIGH: Expecting metering on iOS
 
-`{ metered: false }` is `unknown` with `unsupported` on iOS through NetInfo, always. A feature gated on `met` never runs on iPhones. Decide `unknown` per feature and give the user an exit such as "allow any network". Source: src/utils/getNetInfoCapabilities.ts.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+const unmetered = network.condition({ metered: false });
+
+export const shouldBackUp = () => unmetered.get().status === "met";
+```
+
+Correct:
+
+```ts
+import type { ConditionStatus } from "@priemskiyyy/reach";
+import { network } from "src/network";
+
+type Backup = "back-up" | "ask" | "wait";
+
+const unmetered = network.condition({ metered: false });
+
+// iOS never reports metering, so unknown asks the user instead of waiting forever.
+const BACKUP = {
+  met: "back-up",
+  unknown: "ask",
+  unmet: "wait",
+} satisfies Record<ConditionStatus, Backup>;
+
+export const backupDecision = () => BACKUP[unmetered.get().status];
+```
+
+`{ metered: false }` is `unknown` with `unsupported` on iOS through NetInfo, always, so a feature gated on `met` never runs on iPhones. Decide `unknown` per feature, and give the user an exit such as "allow any network". Source: src/utils/getNetInfoCapabilities.ts.
 
 ### HIGH: Omitting the activity source
 
-Without `activity`, Reach treats the app as always in the foreground: a network change in the background still triggers monitored checks, a return to the foreground is not a gap, and an `interval` or the `foreground` trigger throws `INVALID_CONFIGURATION` at construction. Pass the `AppState` activity source from reach-runtime's activity reference. Source: docs/react-native.md#appstate-as-the-activity-source.
+Wrong:
+
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import { http } from "@priemskiyyy/reach-http";
+import { netInfo } from "@priemskiyyy/reach-netinfo";
+import NetInfo from "@react-native-community/netinfo";
+import { Platform } from "react-native";
+import { client } from "src/client";
+
+export const network = new Reach({
+  adapter: netInfo({ sdk: NetInfo, platform: Platform.OS }),
+  endpoints: {
+    api: http({
+      request: ({ signal }) => client.health.get({ signal }),
+      staleAfter: 30_000,
+      monitoring: { interval: 15_000 },
+    }),
+  },
+});
+```
+
+Correct:
+
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import { http } from "@priemskiyyy/reach-http";
+import { netInfo } from "@priemskiyyy/reach-netinfo";
+import NetInfo from "@react-native-community/netinfo";
+import { Platform } from "react-native";
+import { appActivity } from "src/appActivity";
+import { client } from "src/client";
+
+export const network = new Reach({
+  adapter: netInfo({ sdk: NetInfo, platform: Platform.OS }),
+  activity: appActivity,
+  endpoints: {
+    api: http({
+      request: ({ signal }) => client.health.get({ signal }),
+      staleAfter: 30_000,
+      monitoring: { interval: 15_000 },
+    }),
+  },
+});
+```
+
+Without `activity`, Reach treats the app as always in the foreground. A network change in the background still triggers monitored checks, and a return to the foreground is not a gap. An `interval` or the `foreground` trigger throws `INVALID_CONFIGURATION` at construction. Source: docs/react-native.md#appstate-as-the-activity-source.
 
 ### MEDIUM: Expecting `internet: "ignore"` to stop NetInfo's requests
 
@@ -178,7 +329,7 @@ It changes what Reach reads, not what NetInfo does. Turn NetInfo's reachability 
 
 ## Completion
 
-- The Reach uses `netInfo({ sdk: NetInfo, platform: Platform.OS })` with an `AppState` activity source, and the browser adapter on a web build.
-- No code reads `useNetInfo`, `NetInfo.fetch` or `isInternetReachable` beside the Reach.
-- Features that depend on metering or low data mode map `unknown` explicitly.
-- NetInfo is configured before the Reach starts.
+- Read `src/network.ts`. The Reach uses `netInfo({ sdk: NetInfo, platform: Platform.OS })` with an `AppState` activity source, and the browser adapter on a web build. If the activity source is missing, add it from reach-runtime's activity reference.
+- Search for `useNetInfo`, `NetInfo.fetch` and `isInternetReachable`. None is read beside the Reach. If one is, replace it with a condition.
+- Each feature that depends on metering or low data mode maps `unknown` explicitly. If one tests `=== "met"` alone, give it a table and a user exit.
+- `NetInfo.configure` runs before `network.start()`. If it runs later, move it, or restart the runtime after it.

@@ -361,7 +361,7 @@ skills:
   - name: netinfo-adapter
     slug: netinfo-adapter
     domain: sources
-    description: 'Use when observing the network in React Native or Expo through NetInfo with @priemskiyyy/reach-netinfo: netInfo({ sdk, platform, internet }), passing Platform.OS and the NetInfo module, how isConnected, type and isInternetReachable map to facts, why a false reachability is unknown and not offline, Android-only metering, internet: "ignore", NetInfo.configure and refresh, the web build, and replacing useNetInfo or addEventListener with Reach conditions. Not for Expo Network (expo-network-adapter) or the activity source (reach-runtime).'
+    description: "Use when observing the network in a React Native or Expo app through NetInfo with @priemskiyyy/reach-netinfo: setting it up, what NetInfo's answers mean, why a failed reachability check is not offline, metering that only Android reports, configuring and refreshing NetInfo, a web build of the app, and replacing useNetInfo or NetInfo listeners. Not for Expo Network (expo-network-adapter) or the activity source (reach-runtime)."
     packages:
       - "@priemskiyyy/reach-netinfo"
     tasks:
