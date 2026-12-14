@@ -63,21 +63,21 @@ Online means Query may treat networking as available, not that Reach verified th
 ### Choose the condition by platform
 
 ```ts
+// src/query.ts
 import { toOnlineEventListener } from "@priemskiyyy/reach-tanstack-query";
 import { onlineManager } from "@tanstack/query-core";
+import { Platform } from "react-native";
 import { network } from "src/network";
 
-export const installOnlineManager = (platform: "web" | "native") => {
-  const condition =
-    platform === "web"
-      ? network.condition({ connection: "connected" })
-      : network.condition({ internet: "online" });
+const online =
+  Platform.OS === "web"
+    ? network.condition({ connection: "connected" })
+    : network.condition({ internet: "online" });
 
-  onlineManager.setEventListener(toOnlineEventListener(condition));
-};
+onlineManager.setEventListener(toOnlineEventListener(online));
 ```
 
-In a browser, `internet` is unsupported, so `{ internet: "online" }` is always `unknown` and the default keeps Query online even while the browser reports no link. `{ connection: "connected" }` lets the browser's offline hint pause Query. On native sources, `{ internet: "online" }` is unmet on a native report of no path and `unknown` for an ambiguous reachability, which the default treats as online.
+An app with a web and a native build, such as an Expo app, chooses once at bootstrap by `Platform.OS`; a web-only app installs the browser condition from Setup. In a browser, `internet` is unsupported, so `{ internet: "online" }` is always `unknown` and the default keeps Query online even while the browser reports no link. `{ connection: "connected" }` lets the browser's offline hint pause Query. On native sources, `{ internet: "online" }` is unmet on a native report of no path and `unknown` for an ambiguous reachability, which the default treats as online.
 
 ## Common Mistakes
 
