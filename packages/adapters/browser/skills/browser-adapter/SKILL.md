@@ -112,6 +112,7 @@ import { network } from "src/network";
 
 const disconnected = network.condition({ connection: "disconnected" });
 
+// Unknown is not offline, so only a known disconnection shows the banner.
 export const followOfflineBanner = (show: (visible: boolean) => void) => {
   show(disconnected.get().status === "met");
 
@@ -239,6 +240,7 @@ import { network } from "src/network";
 
 const disconnected = network.condition({ connection: "disconnected" });
 
+// Unknown is not offline, so only a known disconnection counts.
 export const followOffline = (show: (offline: boolean) => void) => {
   show(disconnected.get().status === "met");
 
