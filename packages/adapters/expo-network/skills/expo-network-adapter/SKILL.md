@@ -91,11 +91,11 @@ const canUpload = all(
   network.condition({ connection: "connected" }),
 );
 
-const UPLOAD: Record<ConditionStatus, Upload> = {
+const UPLOAD = {
   met: "upload",
   unknown: "wait",
   unmet: "pause",
-};
+} satisfies Record<ConditionStatus, Upload>;
 
 export const uploadDecision = () => UPLOAD[canUpload.get().status];
 ```
@@ -130,7 +130,8 @@ import { network } from "src/network";
 
 const disconnected = network.condition({ connection: "disconnected" });
 
-export const useIsOffline = () => useCondition(disconnected).status === "met";
+export const useIsOffline = () =>
+  useCondition(disconnected, ({ status }) => status === "met");
 ```
 
 `isInternetReachable` is false on Android when validation fails or the network is suspended, and on iOS a timed-out read looks like no path. Reading the SDK directly gives the app a second model that calls those offline. Source: src/utils/readExpoInternet.ts.
