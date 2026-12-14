@@ -60,6 +60,7 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
   import { network } from "src/network";
 
   const type = useNetwork(network, (state) => state.connection.type);
+  // Unknown is not offline, so only a known disconnection shows the banner.
   const offline = useCondition(
     network.condition({ connection: "disconnected" }),
     ({ status }) => status === "met",
@@ -173,6 +174,7 @@ Use this when a change must trigger work, such as telling the parent the connect
 
   const props: ConnectionNoticeProps = $props();
 
+  // Unknown is not offline, so only a known disconnection shows the notice or calls ondisconnect.
   const disconnected = network.condition({ connection: "disconnected" });
   const isOffline = useCondition(
     disconnected,
@@ -272,6 +274,7 @@ import { outbox } from "src/outbox";
 
 const connected = network.condition({ connection: "connected" });
 
+// Unknown waits: the listener runs again once the link is known.
 const flushIfConnected = () => {
   if (connected.get().status !== "met") {
     return;
