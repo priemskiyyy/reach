@@ -54,6 +54,7 @@ const disconnected = network.condition({ connection: "disconnected" });
 
 const NetworkStatus = () => {
   const type = useNetwork(network, (state) => state.connection.type);
+  // Unknown is not offline, so only a known disconnection shows the banner.
   const offline = useCondition(disconnected, ({ status }) => status === "met");
 
   return (
@@ -174,6 +175,7 @@ import { useCondition } from "@priemskiyyy/reach-solid";
 import { onCleanup, onMount, Show } from "solid-js";
 import { network } from "src/network";
 
+// Unknown is not offline, so only a known disconnection shows the notice or calls onDisconnect.
 const disconnected = network.condition({ connection: "disconnected" });
 
 type ConnectionNoticeProps = { onDisconnect: () => void };
@@ -285,6 +287,7 @@ import { outbox } from "src/outbox";
 
 const connected = network.condition({ connection: "connected" });
 
+// Unknown waits: the listener runs again once the link is known.
 const flushIfConnected = () => {
   if (connected.get().status !== "met") {
     return;
