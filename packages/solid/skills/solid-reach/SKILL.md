@@ -90,20 +90,17 @@ import { network } from "src/network";
 
 const unmetered = network.condition({ metered: false });
 
-const QUALITY: Record<ConditionStatus, "high" | "standard"> = {
+const QUALITY = {
   met: "high",
   unknown: "standard",
   unmet: "standard",
-};
+} satisfies Record<ConditionStatus, "high" | "standard">;
 
-export const useVideoQuality = () => {
-  const status = useCondition(unmetered, (state) => state.status);
-
-  return () => QUALITY[status()];
-};
+export const useVideoQuality = () =>
+  useCondition(unmetered, ({ status }) => QUALITY[status]);
 ```
 
-Return accessors, never their values, so callers stay reactive.
+Return accessors, never their values, so callers stay reactive. Map in the selector rather than in a second accessor, so the accessor notifies only when the decision changes.
 
 ### Check on a user action, monitor while mounted
 
@@ -146,6 +143,46 @@ export const ApiStatus = () => {
 
 `onMount` never runs on the server, and the cleanup releases the monitor with the component. A failed endpoint resolves `check()` with verdict `fail`; a rejection means the check could not answer; catch it to show why.
 
+### React to a change by subscribing
+
+Use this when a change must trigger work, such as telling the parent the connection dropped, rather than only render a value.
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useCondition } from "@priemskiyyy/reach-solid";
+import { onCleanup, onMount, Show } from "solid-js";
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+type ConnectionNoticeProps = { onDisconnect: () => void };
+
+export const ConnectionNotice = (props: ConnectionNoticeProps) => {
+  const isOffline = useCondition(
+    disconnected,
+    ({ status }) => status === "met",
+  );
+
+  onMount(() => {
+    onCleanup(
+      disconnected.subscribe(() => {
+        if (disconnected.get().status === "met") {
+          props.onDisconnect();
+        }
+      }),
+    );
+  });
+
+  return (
+    <Show when={isOffline()}>
+      <p role="status">You are offline.</p>
+    </Show>
+  );
+};
+```
+
+The primitive renders the value; the subscription acts on each later change, once per change, and `onCleanup` removes it. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount runs once in `onMount`. Reading `props.onDisconnect` inside the listener, without destructuring, always finds the latest prop. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below); refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
+
 ### Server rendering and hydration
 
 Effects never run on the server, so the provider holds no lease there and the primitives read the same snapshots as the React binding until mounted: every fact unknown, every condition `unknown` with the reason `unobserved`, every endpoint never checked and unscoped. Hydration claims the server markup as it is.
@@ -183,6 +220,54 @@ export const ConnectionLabel = () => {
 ```
 
 A Solid component body runs once, before the primitive has subscribed, so the value read there is the unknown snapshot and never changes. Source: src/primitives/internal/useSelectedValue.ts.
+
+### HIGH: Reacting to an accessor with `createEffect`
+
+Wrong:
+
+```ts
+import { useCondition } from "@priemskiyyy/reach-solid";
+import { createEffect } from "solid-js";
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+export const OutboxFlusher = () => {
+  const isConnected = useCondition(connected, ({ status }) => status === "met");
+
+  createEffect(() => {
+    if (isConnected()) {
+      outbox.flush();
+    }
+  });
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+// src/main.ts
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+const flushIfConnected = () => {
+  if (connected.get().status !== "met") {
+    return;
+  }
+
+  outbox.flush();
+};
+
+flushIfConnected();
+connected.subscribe(flushIfConnected);
+```
+
+The accessor holds the unknown snapshot until mounted, so the effect runs again on mount when the real value arrives. It also runs once per mounted copy and stops with its owner. The subscription at the entry runs once per change for the life of the app; the first call covers a condition already met when it subscribes. Source: src/primitives/internal/useSelectedValue.ts.
 
 ### HIGH: Creating primitives without an owner
 
