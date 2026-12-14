@@ -72,11 +72,11 @@ import { network } from "src/network";
 
 type Save = "save-now" | "save-and-retry" | "queue";
 
-const SAVE: Record<ConditionStatus, Save> = {
+const SAVE = {
   met: "save-now",
   unknown: "save-and-retry",
   unmet: "queue",
-};
+} satisfies Record<ConditionStatus, Save>;
 
 export const howToSave = () =>
   SAVE[network.endpoint("api").available.get().status];
