@@ -88,61 +88,93 @@ Call composables in `setup` (or `<script setup>`). Each one subscribes in `onMou
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
 import { useCondition } from "@priemskiyyy/reach-vue";
-import { computed } from "vue";
 import { network } from "src/network";
 
 const unmetered = network.condition({ metered: false });
 
-const QUALITY: Record<ConditionStatus, "high" | "standard"> = {
+const QUALITY = {
   met: "high",
   unknown: "standard",
   unmet: "standard",
-};
+} satisfies Record<ConditionStatus, "high" | "standard">;
 
-export const useVideoQuality = () => {
-  const status = useCondition(unmetered, (state) => state.status);
-
-  return computed(() => QUALITY[status.value]);
-};
+export const useVideoQuality = () =>
+  useCondition(unmetered, ({ status }) => QUALITY[status]);
 ```
 
-Return refs or computed refs, never `.value`, so the caller stays reactive. A composable built on Reach's composables must itself be called from `setup`.
+Return refs or computed refs, never `.value`, so the caller stays reactive. Map in the selector rather than in a `computed` over a second ref, so the ref notifies only when the decision changes. A composable built on Reach's composables must itself be called from `setup`.
 
 ### Check on a user action, monitor while mounted
 
-```ts
+```vue
+<!-- src/ApiStatus.vue -->
+<script setup lang="ts">
 import { useEndpoint } from "@priemskiyyy/reach-vue";
 import { onMounted, onUnmounted, shallowRef } from "vue";
 import { network } from "src/network";
 
 const api = network.endpoint("api");
+const state = useEndpoint(api);
+const problem = shallowRef<string | null>(null);
 
-export const useApiStatus = () => {
-  const state = useEndpoint(api);
-  const problem = shallowRef<string | null>(null);
-  let release = () => {};
+onMounted(() => {
+  onUnmounted(api.monitor());
+});
 
-  onMounted(() => {
-    release = api.monitor();
+const checkNow = () => {
+  problem.value = null;
+  api.check().catch((error: unknown) => {
+    problem.value =
+      error instanceof Error ? error.message : "The check could not run.";
   });
-
-  onUnmounted(() => {
-    release();
-  });
-
-  const checkNow = () => {
-    problem.value = null;
-    api.check().catch((error: unknown) => {
-      problem.value =
-        error instanceof Error ? error.message : "The check could not run.";
-    });
-  };
-
-  return { state, problem, checkNow };
 };
+</script>
+
+<template>
+  <section>
+    <p v-if="state.checking">Checking the API</p>
+    <p v-else>API: {{ state.status }}</p>
+    <p v-if="problem !== null">{{ problem }}</p>
+    <button type="button" @click="checkNow">Check now</button>
+  </section>
+</template>
 ```
 
-Monitor in `onMounted` so it never runs on the server, and release it on unmount. A failed endpoint resolves `check()` with verdict `fail` and shows in `state`; a rejection means the check could not answer; catch it to show why.
+Monitor in `onMounted` so it never runs on the server, and register the release with `onUnmounted` inside it: a hook registered while `onMounted` runs belongs to the same component and runs on its unmount. A failed endpoint resolves `check()` with verdict `fail` and shows in `state`; a rejection means the check could not answer; catch it to show why.
+
+### React to a change by subscribing
+
+Use this when a change must trigger work, such as telling the parent the connection dropped, rather than only render a value.
+
+```vue
+<!-- src/ConnectionNotice.vue -->
+<script setup lang="ts">
+import { useCondition } from "@priemskiyyy/reach-vue";
+import { onMounted, onUnmounted } from "vue";
+import { network } from "src/network";
+
+const emit = defineEmits<{ disconnect: [] }>();
+
+const disconnected = network.condition({ connection: "disconnected" });
+const isOffline = useCondition(disconnected, ({ status }) => status === "met");
+
+onMounted(() => {
+  onUnmounted(
+    disconnected.subscribe(() => {
+      if (disconnected.get().status === "met") {
+        emit("disconnect");
+      }
+    }),
+  );
+});
+</script>
+
+<template>
+  <p v-if="isOffline" role="status">You are offline.</p>
+</template>
+```
+
+The composable renders the value; the subscription acts on each later change, once per change, and `onUnmounted` removes it. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount runs once in `onMounted`. The listener needs no wrapper to see the latest props: Vue's `props` object is reactive and always current. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below); refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
 
 ### Server rendering and hydration
 
@@ -183,6 +215,53 @@ export const useConnectionLabel = () => {
 ```
 
 In setup the ref still holds the unknown snapshot, because it subscribes only once mounted, so the copied string says `unknown` forever. Source: src/composables/internal/useSelectedValue.ts.
+
+### HIGH: Watching a composable's ref to react to a change
+
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useCondition } from "@priemskiyyy/reach-vue";
+import { watch } from "vue";
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const isConnected = useCondition(
+  network.condition({ connection: "connected" }),
+  ({ status }) => status === "met",
+);
+
+watch(isConnected, (connected) => {
+  if (connected) {
+    outbox.flush();
+  }
+});
+</script>
+```
+
+Correct:
+
+```ts
+// src/main.ts
+import { network } from "src/network";
+import { outbox } from "src/outbox";
+
+const connected = network.condition({ connection: "connected" });
+
+const flushIfConnected = () => {
+  if (connected.get().status !== "met") {
+    return;
+  }
+
+  outbox.flush();
+};
+
+flushIfConnected();
+connected.subscribe(flushIfConnected);
+```
+
+The ref holds the unknown snapshot until mounted, so the watcher fires on mount when it first reads the real value. It also runs once per mounted copy and stops when the component unmounts. The subscription at the entry runs once per change for the life of the app; the first call covers a condition already met when it subscribes. Source: src/composables/internal/useSelectedValue.ts.
 
 ### HIGH: Calling composables outside setup
 
