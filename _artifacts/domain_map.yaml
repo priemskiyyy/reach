@@ -493,7 +493,7 @@ skills:
   - name: vue-reach
     slug: vue-reach
     domain: framework-bindings
-    description: "Use when reading Reach network state in Vue 3 with @priemskiyyy/reach-vue: ReachProvider with :network and start, useNetwork, useCondition, useEndpoint and useReach as read-only computed refs, selectors and isEqual, composables that must run in setup, checking or monitoring endpoints from handlers and lifecycle hooks, server rendering and hydration, and testing components over a mock Reach. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
+    description: "Use when showing network state in Vue 3 components with @priemskiyyy/reach-vue: providing the Reach to the app, reading the network, a condition or an endpoint as refs, writing your own composables on top, checking or monitoring your API from a component, acting on a network change from a component, and server rendering and hydration. Not for creating or disposing the Reach (reach-runtime) or writing conditions (network-conditions)."
     packages:
       - "@priemskiyyy/reach-vue"
     tasks:
@@ -503,6 +503,11 @@ skills:
     failure_modes:
       - mistake: "Copying `.value` out of the ref"
         mechanism: "In setup the ref still holds the unknown snapshot, because it subscribes only once mounted, so the copied string says `unknown` forever."
+        source: "src/composables/internal/useSelectedValue.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Watching a composable's ref to react to a change"
+        mechanism: "The ref holds the unknown snapshot until mounted, so the watcher fires on mount when it first reads the real value. It also runs once per mounted copy and stops when the component unmounts. Subscribe at the entry for app-wide work, or in `onMounted` for a component's own work; the subscription runs once per change."
         source: "src/composables/internal/useSelectedValue.ts"
         priority: HIGH
         status: active

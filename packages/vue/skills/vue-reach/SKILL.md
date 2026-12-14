@@ -1,12 +1,11 @@
 ---
 name: vue-reach
-description: "Use when reading Reach network state in Vue 3 with
-  @priemskiyyy/reach-vue: ReachProvider with :network and start,
-  useNetwork, useCondition, useEndpoint and useReach as read-only computed
-  refs, selectors and isEqual, composables that must run in setup, checking
-  or monitoring endpoints from handlers and lifecycle hooks, server rendering
-  and hydration, and testing components over a mock Reach. Not for creating
-  or disposing the Reach (reach-runtime) or writing conditions
+description: "Use when showing network state in Vue 3 components with
+  @priemskiyyy/reach-vue: providing the Reach to the app, reading the
+  network, a condition or an endpoint as refs, writing your own composables
+  on top, checking or monitoring your API from a component, acting on a
+  network change from a component, and server rendering and hydration. Not
+  for creating or disposing the Reach (reach-runtime) or writing conditions
   (network-conditions)."
 metadata:
   purpose: "Teach Vue components to observe Reach through composables called in setup, which subscribe once mounted and return read-only computed refs, instead of copying values out of refs or calling composables where nothing ever subscribes."
@@ -30,6 +29,14 @@ requires:
 # Reach in Vue
 
 Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first: this skill covers only the component side. `@priemskiyyy/reach-vue` needs Vue 3.5.42 or later. Its composables observe only: they never start the runtime, check an endpoint or monitor one.
+
+## Rules
+
+- Render one `ReachProvider`, with `start` unless the entry file starts the Reach (see Setup).
+- Call composables in `setup`, and read their refs in templates or `computed`, never by copying `.value` (see Choose the composable).
+- Map every condition status in the composable's selector (see Compose your own composable).
+- Check from handlers, and monitor in `onMounted` with the release in `onUnmounted` (see Check on a user action, monitor while mounted).
+- Act on a change by subscribing: at the entry for app-wide work, in `onMounted` for a component's own work, and never in a watcher on a composable's ref (see React to a change by subscribing).
 
 ## Setup
 
@@ -67,11 +74,14 @@ const offline = useCondition(
 </template>
 ```
 
-`ReachProvider` publishes a Reach to the components below and follows a new `network` prop. With `start`, it holds one runtime lease while mounted and releases only that lease on unmount; it never disposes the Reach and starts no monitor.
+- `ReachProvider` publishes a Reach to the components below and follows a new `network` prop.
+- With `start`, it holds one runtime lease while mounted and releases only that lease on unmount. It never disposes the Reach and starts no monitor.
 
 ## Core Patterns
 
 ### Choose the composable
+
+Use this when a component reads the network, a condition or an endpoint.
 
 | Composable                                     | Returns a read-only computed ref of                          |
 | ---------------------------------------------- | ------------------------------------------------------------ |
@@ -81,9 +91,14 @@ const offline = useCondition(
 | `useEndpoint(endpoint, selector?, options?)`   | an endpoint handle's state, or a selection of it             |
 | `useReach()`                                   | the provider's Reach as `{ state, start }`                   |
 
-Call composables in `setup` (or `<script setup>`). Each one subscribes in `onMounted` and unsubscribes when the component unmounts. With a selector, the ref notifies only when the selection changes; `options.isEqual`, `Object.is` by default, decides. `useNetwork()` without arguments and `useReach()` throw a `ReachError` with `INVALID_CONFIGURATION` outside a provider. Setup runs once per component, so creating a condition there is fine.
+- Call composables in `setup` or `<script setup>`. Each one subscribes in `onMounted` and unsubscribes when the component unmounts.
+- With a selector, the ref notifies only when the selection changes. `options.isEqual` decides, and it is `Object.is` by default.
+- Outside a provider, `useNetwork()` without arguments and `useReach()` throw. The error is a `ReachError` with `INVALID_CONFIGURATION`.
+- Setup runs once per component, so creating a condition there is fine.
 
 ### Compose your own composable
+
+Use this when several components share a decision, such as a video quality.
 
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -102,9 +117,13 @@ export const useVideoQuality = () =>
   useCondition(unmetered, ({ status }) => QUALITY[status]);
 ```
 
-Return refs or computed refs, never `.value`, so the caller stays reactive. Map in the selector rather than in a `computed` over a second ref, so the ref notifies only when the decision changes. A composable built on Reach's composables must itself be called from `setup`.
+- Return refs or computed refs, never `.value`, so the caller stays reactive.
+- Map in the selector rather than in a `computed` over a second ref, so the ref notifies only when the decision changes.
+- A composable built on Reach's composables must itself be called from `setup`.
 
 ### Check on a user action, monitor while mounted
+
+Use this when a component shows your API's status or lets the user check it.
 
 ```vue
 <!-- src/ApiStatus.vue -->
@@ -140,7 +159,10 @@ const checkNow = () => {
 </template>
 ```
 
-Monitor in `onMounted` so it never runs on the server, and register the release with `onUnmounted` inside it: a hook registered while `onMounted` runs belongs to the same component and runs on its unmount. A failed endpoint resolves `check()` with verdict `fail` and shows in `state`; a rejection means the check could not answer; catch it to show why.
+- Monitor in `onMounted`, so it never runs on the server.
+- Register the release with `onUnmounted` inside it. A hook registered while `onMounted` runs belongs to the same component and runs on its unmount.
+- A failed endpoint resolves `check()` with the verdict `fail` and shows in `state`.
+- A rejection means the check could not answer, and it never reaches the endpoint's state. Catch it, and keep it only to show why.
 
 ### React to a change by subscribing
 
@@ -174,11 +196,20 @@ onMounted(() => {
 </template>
 ```
 
-The composable renders the value; the subscription acts on each later change, once per change, and `onUnmounted` removes it. `subscribe` never calls the listener at once, so a reaction that also needs the value at mount runs once in `onMounted`. The listener needs no wrapper to see the latest props: Vue's `props` object is reactive and always current. Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see the mistake below); refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
+- The composable renders the value. The subscription acts once on each later change, and `onUnmounted` removes it.
+- `subscribe` never calls the listener at once. A reaction that also needs the value at mount runs once in `onMounted`.
+- The listener needs no wrapper to see the latest props: Vue's `props` object is reactive and always current.
+- Work that belongs to the whole app, such as flushing an outbox, logging or analytics, subscribes once at the entry instead (see Watching a composable's ref to react to a change). Refetching on reconnect is TanStack Query's job once its online manager hears Reach (`@priemskiyyy/reach-tanstack-query#tanstack-query-online`).
 
-### Server rendering and hydration
+## Server rendering and hydration
 
-Mounted hooks never run on the server, so the provider holds no lease there and the composables never subscribe. Until mounted they read the same snapshots as the React binding: every fact unknown, every condition `unknown` with the reason `unobserved`, every endpoint never checked and unscoped. Server and hydrating client render the same markup.
+Mounted hooks never run on the server, so the provider holds no lease there and the composables never subscribe. Until mounted, they read the same snapshots as the React binding:
+
+- every fact is unknown;
+- every condition is `unknown` with the reason `unobserved`;
+- every endpoint is never checked and unscoped.
+
+Server and hydrating client render the same markup.
 
 ## Common Mistakes
 
@@ -265,15 +296,115 @@ The ref holds the unknown snapshot until mounted, so the watcher fires on mount 
 
 ### HIGH: Calling composables outside setup
 
-A composable called in a store, a plain module, a timer or an event handler has no component: `onMounted` never runs, so the ref never subscribes and stays the unknown snapshot, and `useNetwork()` without a Reach throws `INVALID_CONFIGURATION`. Outside components, read `network.state.get()` and `subscribe` (see reach-runtime). Source: src/composables/internal/useSelectedValue.ts.
+Wrong:
+
+```ts
+// src/stores/connection.ts
+import { useCondition } from "@priemskiyyy/reach-vue";
+import { network } from "src/network";
+
+export const isOffline = useCondition(
+  network.condition({ connection: "disconnected" }),
+  ({ status }) => status === "met",
+);
+```
+
+Correct:
+
+```ts
+// src/stores/connection.ts
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+export const readDisconnected = () => disconnected.get().status;
+export const followDisconnected = (listener: () => void) =>
+  disconnected.subscribe(listener);
+```
+
+A composable called in a store, a plain module, a timer or an event handler has no component. `onMounted` never runs, so the ref never subscribes and stays the unknown snapshot, and `useNetwork()` without a Reach throws `INVALID_CONFIGURATION`. Outside components, read `network.state.get()` or a condition's `get()`, and `subscribe` (see reach-runtime). Source: src/composables/internal/useSelectedValue.ts.
 
 ### HIGH: Checking or monitoring in setup
 
-`api.monitor()` called directly in setup also runs on the server and is never released; `api.check()` there runs during server rendering. Monitor in `onMounted` with a release in `onUnmounted`, and check from handlers. Source: docs/vue.md.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { useEndpoint } from "@priemskiyyy/reach-vue";
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+const state = useEndpoint(api);
+
+api.monitor();
+</script>
+
+<template>
+  <p>API: {{ state.status }}</p>
+</template>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { useEndpoint } from "@priemskiyyy/reach-vue";
+import { onMounted, onUnmounted } from "vue";
+import { network } from "src/network";
+
+const api = network.endpoint("api");
+const state = useEndpoint(api);
+
+onMounted(() => {
+  onUnmounted(api.monitor());
+});
+</script>
+
+<template>
+  <p>API: {{ state.status }}</p>
+</template>
+```
+
+`api.monitor()` called directly in setup also runs on the server and is never released, and `api.check()` there runs during server rendering. Monitor in `onMounted` with a release in `onUnmounted`, and check from handlers. Source: docs/vue.md.
 
 ### HIGH: Disposing the Reach on unmount
 
-`onUnmounted(() => network.dispose())` breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned. Source: src/context/ReachProvider.ts.
+Wrong:
+
+```vue
+<script setup lang="ts">
+import { ReachProvider } from "@priemskiyyy/reach-vue";
+import { onUnmounted } from "vue";
+import { network } from "src/network";
+
+onUnmounted(() => {
+  network.dispose();
+});
+</script>
+
+<template>
+  <ReachProvider :network="network" start>
+    <slot />
+  </ReachProvider>
+</template>
+```
+
+Correct:
+
+```vue
+<script setup lang="ts">
+import { ReachProvider } from "@priemskiyyy/reach-vue";
+import { network } from "src/network";
+</script>
+
+<template>
+  <ReachProvider :network="network" start>
+    <slot />
+  </ReachProvider>
+</template>
+```
+
+Disposing on unmount breaks the Reach for the whole app, and `start()` after disposal throws `DISPOSED`. The provider releases its own lease; dispose only where the Reach is owned. Source: src/context/ReachProvider.ts.
 
 ### MEDIUM: Writing to the ref
 
@@ -285,7 +416,7 @@ The refs are read-only computed refs: assigning `.value` fails to compile and Vu
 
 ## Completion
 
-- One `ReachProvider` (with `start`, unless the entry file starts the Reach) wraps the app; nothing in a component creates or disposes the Reach.
-- Every composable is called from `setup`, and its refs are read in templates or `computed`, never copied.
-- Monitors start in `onMounted` and are released in `onUnmounted`; checks run from handlers.
-- `vue-tsc` passes on the components that use the composables.
+- Search for `ReachProvider`, `new Reach(` and `dispose(`. One provider wraps the app, with `start` unless the entry file starts the Reach, and no component creates or disposes the Reach. If not, move the Reach to its module and let the provider hold the lease.
+- Search for Reach composables outside `.vue` files and composables. Each is called from `setup`, and its refs are read in templates or `computed`. If one runs in a store or copies `.value`, read `get()` there or return the ref.
+- Search for `watch(` on a Reach ref, and for `.monitor(` and `.check(`. No watcher reacts to a Reach ref, monitors start in `onMounted` with a release in `onUnmounted`, and checks run from handlers. If not, move them as shown above.
+- Run `vue-tsc --noEmit`. It passes on every component that uses the composables. If it fails, fix the types before relying on the component.
