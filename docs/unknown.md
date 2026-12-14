@@ -17,18 +17,18 @@ type AutomaticDecision = "back-up" | "wait" | "pause";
 type ManualDecision = "upload" | "try" | "refuse";
 
 // Nobody asked for an automatic backup, so an unknown answer waits.
-const AUTOMATIC: Record<ConditionStatus, AutomaticDecision> = {
+const AUTOMATIC = {
   met: "back-up",
   unknown: "wait",
   unmet: "pause",
-};
+} satisfies Record<ConditionStatus, AutomaticDecision>;
 
 // Somebody pressed the button, so an unknown answer is worth a try.
-const MANUAL: Record<ConditionStatus, ManualDecision> = {
+const MANUAL = {
   met: "upload",
   unknown: "try",
   unmet: "refuse",
-};
+} satisfies Record<ConditionStatus, ManualDecision>;
 
 const { status } = network.endpoint("api").available.get();
 

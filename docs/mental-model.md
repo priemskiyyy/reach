@@ -28,15 +28,17 @@ Connection and internet are different facts. A phone joined to a hotel Wi-Fi is 
 Every fact has an entry in `state.evidence`:
 
 ```ts
-const evidence = network.state.get().evidence["internet.status"];
+const describeInternet = () => {
+  const evidence = network.state.get().evidence["internet.status"];
 
-if (evidence.status === "current") {
-  console.info(evidence.basis, new Date(evidence.receivedAt));
-}
+  if (evidence.status !== "current") {
+    return `${evidence.status}: ${evidence.reason}`;
+  }
 
-if (evidence.status !== "current") {
-  console.info(evidence.status, evidence.reason);
-}
+  return `${evidence.basis} at ${new Date(evidence.receivedAt).toISOString()}`;
+};
+
+console.info(describeInternet());
 ```
 
 | Status        | Means                                                                         |

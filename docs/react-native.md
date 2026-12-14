@@ -49,13 +49,13 @@ import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { AppState } from "react-native";
 import type { AppStateStatus } from "react-native";
 
-const ACTIVITIES: Record<AppStateStatus, Activity> = {
+const ACTIVITIES = {
   active: "foreground",
   background: "background",
   inactive: "background",
   extension: "background",
   unknown: "unknown",
-};
+} satisfies Record<AppStateStatus, Activity>;
 
 // React Native types the current state as a plain string from 0.87, and a later release can add a status.
 const isStatus = (state: string): state is AppStateStatus =>
@@ -69,7 +69,7 @@ const readActivity = (state: string | null | undefined): Activity => {
   return ACTIVITIES[state];
 };
 
-export const appActivity: ObservableValue<Activity> = {
+export const appActivity = {
   get: () => readActivity(AppState.currentState),
   subscribe: (listener) => {
     const subscription = AppState.addEventListener("change", listener);
@@ -78,7 +78,7 @@ export const appActivity: ObservableValue<Activity> = {
       subscription.remove();
     };
   },
-};
+} satisfies ObservableValue<Activity>;
 ```
 
 Pass `activity: appActivity` to the Reach, and a return to the foreground becomes a gap: older endpoint results end, the source is read again, and monitored endpoints with the `foreground` trigger check once. See [monitoring](monitoring.md).

@@ -20,9 +20,9 @@ export type LinkSource = {
   subscribe: (listener: () => void) => () => void;
 };
 
-const unsupported: FieldObservation<never> = { status: "unsupported" };
+const unsupported = { status: "unsupported" } satisfies FieldObservation<never>;
 
-const CAPABILITIES: NetworkCapabilities = {
+const CAPABILITIES = {
   "connection.status": {
     support: "supported",
     notifications: "complete",
@@ -35,7 +35,7 @@ const CAPABILITIES: NetworkCapabilities = {
   "cost.expensive": { support: "unsupported" },
   "preferences.constrained": { support: "unsupported" },
   "preferences.saveData": { support: "unsupported" },
-};
+} satisfies NetworkCapabilities;
 
 const read = (source: LinkSource): NetworkObservation => ({
   connection: {

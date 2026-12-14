@@ -12,7 +12,7 @@ import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 import { http } from "@priemskiyyy/reach-http";
 
-const activity: ObservableValue<Activity> = {
+const activity = {
   get: () =>
     document.visibilityState === "visible" ? "foreground" : "background",
   subscribe: (listener) => {
@@ -22,7 +22,7 @@ const activity: ObservableValue<Activity> = {
       document.removeEventListener("visibilitychange", listener);
     };
   },
-};
+} satisfies ObservableValue<Activity>;
 
 const network = new Reach({
   adapter: browser(),
