@@ -1,12 +1,11 @@
 ---
 name: browser-adapter
-description: "Use when observing the network in a web application with
-  @priemskiyyy/reach-browser: browser() and its target option, what it reports
-  (navigator.onLine as a connection hint, the Network Information type and
-  data saver where present), why internet and cost stay unsupported on the
-  web, offline banners, replacing navigator.onLine and online/offline
-  listeners, page hide, freeze and back/forward cache gaps, server rendering,
-  and network.native's connection object. Not for React Native or Expo
+description: "Use when observing the network in a web app with
+  @priemskiyyy/reach-browser: what a browser can and cannot tell, replacing
+  navigator.onLine and online and offline listeners, showing an offline
+  banner, learning whether your service answers, pages that are hidden,
+  frozen or restored from the back-forward cache, server rendering, and
+  observing an iframe or a test window. Not for React Native or Expo
   (netinfo-adapter, expo-network-adapter)."
 metadata:
   purpose: "Teach what a browser can and cannot tell, so web code stops treating navigator.onLine as internet, stops requiring facts the web never reports, and checks its own endpoint for whether the service answers."
@@ -29,6 +28,14 @@ requires:
 
 Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditions` first. `browser()` is the web source: it maps what the page can see onto Reach's facts and claims nothing more. A browser can say it has a link, never that the internet works.
 
+## Rules
+
+- Ask your own endpoint whether the service answers, and never require `internet` on the web (see Ask your endpoint whether the service answers).
+- Show an offline banner only on a met `{ connection: "disconnected" }`, and nothing on unknown (see Show an offline banner only on a known disconnection).
+- Read connection facts through Reach, never through `navigator.onLine` or your own `online` listeners (see What the web reports).
+- Start the Reach on the client only (see Setup).
+- Pass an activity source, so monitored endpoints pause while the page is hidden (see Trust nothing from before the page left).
+
 ## Setup
 
 ```ts
@@ -50,11 +57,11 @@ export const network = new Reach({
 });
 ```
 
-Creating the adapter reads nothing; it uses `window` when the runtime opens. Without a `window`, as in a server render, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable` instead of failing. Start the Reach on the client.
+- Creating the adapter reads nothing. It uses `window` when the runtime opens.
+- Without a `window`, as in a server render, the adapter is unavailable. The runtime then runs with every fact `unsupported` for the reason `source-unavailable` instead of failing.
+- Start the Reach on the client.
 
-## Core Patterns
-
-### Know what the web reports
+## What the web reports
 
 | Fact                   | Source                                      | Basis                  |
 | ---------------------- | ------------------------------------------- | ---------------------- |
@@ -62,9 +69,20 @@ Creating the adapter reads nothing; it uses `window` when the runtime opens. Wit
 | `connection.type`      | `navigator.connection.type`, if present     | `browser-hint`         |
 | `preferences.saveData` | `navigator.connection.saveData`, if present | `user-data-preference` |
 
-Everything else is `unsupported`, so a condition on it stays `unknown`: `internet.status`, `cost.metered`, `cost.expensive`, `preferences.constrained` and `connection.transports`. Each Network Information property is detected when the session opens; where the browser lacks it, that fact is `unsupported` too, and a type the adapter does not recognize is `unknown`. `network.capabilities.get()` says which ones this browser has.
+Everything else is `unsupported`, so a condition on it stays `unknown`:
+
+- `internet.status`;
+- `cost.metered` and `cost.expensive`;
+- `preferences.constrained`;
+- `connection.transports`.
+
+Each Network Information property is detected when the session opens. Where the browser lacks it, that fact is `unsupported` too, and a type the adapter does not recognize is `unknown`. `network.capabilities.get()` says which ones this browser has.
+
+## Core Patterns
 
 ### Ask your endpoint whether the service answers
+
+Use this when a feature needs your service, such as saving.
 
 ```ts
 import type { ConditionStatus } from "@priemskiyyy/reach";
@@ -82,9 +100,12 @@ export const howToSave = () =>
   SAVE[network.endpoint("api").available.get().status];
 ```
 
-On the web, the endpoint is the only evidence that your service is reachable. Someone must check it: hold `monitor()` or call `check()` (see `@priemskiyyy/reach#endpoint-checks`).
+- On the web, the endpoint is the only evidence that your service is reachable.
+- Someone must check it: hold `monitor()` or call `check()` (see `@priemskiyyy/reach#endpoint-checks`).
 
 ### Show an offline banner only on a known disconnection
+
+Use this when the app tells the user they are offline.
 
 ```ts
 import { network } from "src/network";
@@ -100,19 +121,80 @@ export const followOfflineBanner = (show: (visible: boolean) => void) => {
 };
 ```
 
-`navigator.onLine` false is the browser's report that it has no link at all, which is worth a banner; `true` proves nothing about the internet. Show the banner on `met` only, and nothing on `unknown`. In components, use the binding's `useCondition` instead of subscribing by hand.
+- `navigator.onLine` false is the browser's report that it has no link at all, which is worth a banner. `true` proves nothing about the internet.
+- Show the banner on `met` only, and nothing on `unknown`.
+- In components, use the binding's `useCondition` instead of subscribing by hand.
 
-### Page lifecycle
+### Trust nothing from before the page left
 
-Hiding the page (`pagehide`) and freezing it (`freeze`) are observation gaps: every current fact goes stale and the generation advances, so endpoint results from before the page left are not trusted when it returns. Showing (`pageshow`) and resuming (`resume`) read everything afresh. Pass an `activity` source too (see reach-runtime's activity reference) so monitored endpoints pause while the page is hidden and, with the `foreground` trigger, check again on return.
+Use this when endpoints are monitored, or a decision must not use results from before the page was hidden.
+
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import type { Activity, ObservableValue } from "@priemskiyyy/reach";
+import { browser } from "@priemskiyyy/reach-browser";
+
+const pageActivity = {
+  get: () =>
+    document.visibilityState === "visible" ? "foreground" : "background",
+  subscribe: (listener) => {
+    document.addEventListener("visibilitychange", listener);
+
+    return () => {
+      document.removeEventListener("visibilitychange", listener);
+    };
+  },
+} satisfies ObservableValue<Activity>;
+
+export const network = new Reach({
+  adapter: browser(),
+  activity: pageActivity,
+});
+```
+
+- Hiding the page (`pagehide`) and freezing it (`freeze`) are observation gaps. Every current fact goes stale and the generation advances, so endpoint results from before the page left are not trusted when it returns.
+- Showing the page (`pageshow`) and resuming it (`resume`) read everything afresh.
+- The activity source pauses monitored endpoints while the page is hidden. With the `foreground` trigger, they check again on return; see reach-runtime's activity reference.
 
 ### Observe another window
 
-`browser({ target })` observes a window you pass, such as an iframe's `contentWindow`, or a jsdom window in tests. The target needs `navigator.onLine`, `addEventListener` and `removeEventListener` for `online`, `offline`, `pagehide` and `pageshow`, and the same on its `document` for `freeze` and `resume`. With a `target`, `available()` is always `true`.
+Use this when the network to observe belongs to an iframe, or to a jsdom window in tests.
 
-### The native object
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import { browser } from "@priemskiyyy/reach-browser";
 
-`network.native.get()` is `{ connection }`: the page's Network Information object, or `null` where the browser has none, typed with only `type`, `saveData` and its `change` event. Subscribe to `network.native` rather than caching it.
+export const createFrameNetwork = (frame: HTMLIFrameElement) => {
+  const target = frame.contentWindow;
+
+  if (target === null) {
+    return null;
+  }
+
+  return new Reach({ adapter: browser({ target }) });
+};
+```
+
+- `browser({ target })` observes the window you pass, and `available()` is then always `true`.
+- The target needs `navigator.onLine`, `addEventListener` and `removeEventListener`. It must deliver these events:
+  - on the window: online, offline, pagehide and pageshow;
+  - on its `document`: freeze and resume.
+
+### Read the page's Network Information object
+
+Use this when a feature needs a Network Information detail that Reach does not model.
+
+```ts
+import { network } from "src/network";
+
+export const stopFollowingConnection = network.native.subscribe(() => {
+  console.info(network.native.get()?.connection?.type);
+});
+```
+
+- `network.native.get()` is `{ connection }`: the page's Network Information object, or `null` where the browser has none.
+- It is typed with only `type`, `saveData` and its `change` event.
+- Subscribe to `network.native` rather than caching it.
 
 ## Common Mistakes
 
@@ -138,11 +220,61 @@ export const canSync = network.endpoint("api").available;
 
 ### HIGH: Reading `navigator.onLine` beside Reach
 
-A component that reads `navigator.onLine` or listens to `online` and `offline` itself duplicates the adapter, copies a value that goes stale, and skips the page lifecycle gaps. Read `network.condition({ connection: … })` through the binding instead. Source: src/browser.ts.
+Wrong:
+
+```ts
+export const followOnline = (show: (online: boolean) => void) => {
+  const update = () => show(navigator.onLine);
+
+  update();
+  window.addEventListener("online", update);
+  window.addEventListener("offline", update);
+};
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+const disconnected = network.condition({ connection: "disconnected" });
+
+export const followOffline = (show: (offline: boolean) => void) => {
+  show(disconnected.get().status === "met");
+
+  return disconnected.subscribe(() => {
+    show(disconnected.get().status === "met");
+  });
+};
+```
+
+Code that reads `navigator.onLine` or listens to `online` and `offline` itself duplicates the adapter, copies a value that goes stale, and skips the page lifecycle gaps. Read `network.condition({ connection: … })` instead, through the binding in components. Source: src/browser.ts.
 
 ### HIGH: Treating a connected browser as online
 
-`connection.status` `connected` comes from `navigator.onLine`, which is `true` behind a captive portal and on a local network without an uplink. Use it for nudges such as offering a retry, never as proof that a request will succeed. Source: packages/adapters/browser/README.md#what-it-reports.
+Wrong:
+
+```ts
+import { network } from "src/network";
+
+export const canUpload = () =>
+  network.state.get().connection.status === "connected";
+```
+
+Correct:
+
+```ts
+import { network } from "src/network";
+
+const connected = network.condition({ connection: "connected" });
+
+// A link is worth offering a retry; whether an upload works is the endpoint's answer.
+export const shouldOfferRetry = () => connected.get().status === "met";
+export const readUploadReach = () =>
+  network.endpoint("api").available.get().status;
+```
+
+A connected `connection.status` comes from `navigator.onLine`. That is true behind a captive portal and on a local network without an uplink. Use it for nudges such as offering a retry, never as proof that a request will succeed. Source: packages/adapters/browser/README.md#what-it-reports.
 
 ### MEDIUM: Inferring the transport from the effective type
 
@@ -154,7 +286,7 @@ A component that reads `navigator.onLine` or listens to `online` and `offline` i
 
 ## Completion
 
-- The Reach uses `browser()` and starts on the client only.
-- No condition requires `internet`, `metered`, `expensive` or `constrained` on the web without an explicit `unknown` choice; reachability of your service goes through an endpoint someone checks.
-- No component reads `navigator.onLine` or `navigator.connection` directly.
-- An offline banner shows only on a met `{ connection: "disconnected" }`.
+- Search for `browser(`. The Reach uses it once and starts on the client only. If it starts during a server render, guard the start with `typeof window`.
+- Search for conditions on internet, metered, expensive and constrained. Each has an explicit choice for `unknown`, and reachability of your service goes through an endpoint someone checks. If not, switch to the endpoint's `available` or map `unknown`.
+- Search for `navigator.onLine` and `navigator.connection`. No component reads them. If one does, read a condition instead.
+- Go offline in the browser's developer tools. The banner shows only then, and never on `unknown`. If it shows on unknown, require `{ connection: "disconnected" }` to be met.

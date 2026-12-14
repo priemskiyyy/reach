@@ -325,7 +325,7 @@ skills:
   - name: browser-adapter
     slug: browser-adapter
     domain: sources
-    description: "Use when observing the network in a web application with @priemskiyyy/reach-browser: browser() and its target option, what it reports (navigator.onLine as a connection hint, the Network Information type and data saver where present), why internet and cost stay unsupported on the web, offline banners, replacing navigator.onLine and online/offline listeners, page hide, freeze and back/forward cache gaps, server rendering, and network.native's connection object. Not for React Native or Expo (netinfo-adapter, expo-network-adapter)."
+    description: "Use when observing the network in a web app with @priemskiyyy/reach-browser: what a browser can and cannot tell, replacing navigator.onLine and online and offline listeners, showing an offline banner, learning whether your service answers, pages that are hidden, frozen or restored from the back-forward cache, server rendering, and observing an iframe or a test window. Not for React Native or Expo (netinfo-adapter, expo-network-adapter)."
     packages:
       - "@priemskiyyy/reach-browser"
     tasks:
