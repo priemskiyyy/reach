@@ -268,6 +268,7 @@ Use this when a service or the entry file must act when a condition changes.
 ```ts
 import { automaticUpload } from "src/conditions";
 
+// Nobody asked for an automatic upload, so unknown waits and only met starts it.
 const runIfMet = (start: () => void) => {
   if (automaticUpload.get().status === "met") {
     start();

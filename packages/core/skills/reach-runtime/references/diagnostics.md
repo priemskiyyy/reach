@@ -42,17 +42,40 @@ A detached check is one Reach stopped waiting for, at its deadline or on a netwo
 import type { ReachDiagnosticEventType } from "@priemskiyyy/reach";
 import { network } from "src/network";
 
-const WORTH_REPORTING = new Set<ReachDiagnosticEventType>([
-  "session-failed",
-  "source-error",
-  "source-invalidated",
-  "check-failed",
-  "check-superseded",
-]);
+const WORTH_REPORTING = {
+  "lease-acquired": false,
+  "lease-released": false,
+  "session-opening": false,
+  "session-opened": false,
+  "source-unavailable": false,
+  "session-failed": true,
+  "session-stopped": false,
+  disposed: false,
+  "observation-accepted": false,
+  "observation-duplicate": false,
+  "observation-discarded": false,
+  "late-callback": false,
+  "source-invalidated": true,
+  "source-error": true,
+  "refresh-started": false,
+  "refresh-settled": false,
+  "monitor-acquired": false,
+  "monitor-released": false,
+  "check-started": false,
+  "check-joined": false,
+  "check-completed": false,
+  "check-aborted": false,
+  "check-superseded": true,
+  "check-failed": true,
+  "check-skipped": false,
+  // Reach rethrows these where your error reporter already sees them.
+  "listener-error": false,
+  "cleanup-error": false,
+} satisfies Record<ReachDiagnosticEventType, boolean>;
 
 export const stopReporting = network.diagnostics.events.subscribe(
   ({ type, endpoint, reason, networkGeneration }) => {
-    if (!WORTH_REPORTING.has(type)) {
+    if (!WORTH_REPORTING[type]) {
       return;
     }
 
@@ -60,6 +83,8 @@ export const stopReporting = network.diagnostics.events.subscribe(
   },
 );
 ```
+
+The table names every event type, so a type added in a later version fails to compile until you decide whether it is worth reporting.
 
 Unlike the other observables, the event listener receives the event. Events are recorded only while someone subscribes, so an application that never listens pays nothing, and there is no history to read later.
 
