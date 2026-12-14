@@ -60,7 +60,7 @@ jobs:
       - name: Lint rule probes
         run: pnpm test:lint
 
-      # Every TypeScript example in the READMEs and docs, against the built packages.
+      # Every TypeScript example in the READMEs, docs and skills, against the built packages.
       - name: Documentation snippets
         run: pnpm verify:snippets
 

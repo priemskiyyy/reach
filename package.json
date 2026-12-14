@@ -28,7 +28,7 @@
     "test:world": "WORLD_RUNS=100000 vitest run --project core packages/core/src/world/world.fuzz.test.ts && WORLD_RUNS=100000 WORLD_STRICT=1 vitest run --project core packages/core/src/world/world.fuzz.test.ts",
     "test:unit:watch": "vitest",
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
-    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm verify:snippets && pnpm lint:prettier && pnpm lint:skills && pnpm test:unit",
+    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm lint:prettier && pnpm lint:skills && pnpm verify:snippets && pnpm test:unit",
     "check:release": "pnpm check && pnpm lint:docs && pnpm build:docs && pnpm verify:docs && pnpm verify:release && pnpm verify:packages && pnpm test:size && pnpm -r --if-present --filter './examples/*' build"
   },
   "devDependencies": {

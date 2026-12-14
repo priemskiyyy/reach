@@ -408,15 +408,111 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "08bf81380fbada37c2510e44fcaceba7e3ca536ac2509d01acd587d2daae6c4a",
+      "fingerprint": "4b1c13af32f0faea670103c5ac0c7724833d3df814a1f5de8be8419f5b40d5ec",
       "snapshot": {
-        "CONTRIBUTING.md": "437e240ca980e079cfe0fcefc75b7199a01e082a2b8354f10f2bcef279d7033a"
+        "CONTRIBUTING.md": "ad9b92e698e43324ce4142e391dea0c51e70160a14c915a1bf2cd3582c003c5f"
       },
-      "head": "3796dbefb8b15fea058e0eb9a79a101ffe9686d0",
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 3796dbefb8b15fea058e0eb9a79a101ffe9686d0"
+        "Changed: CONTRIBUTING.md at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:.github/workflows/docs.test.yml": {
+      "fingerprint": "77f16d9aac15e4e7133c85c330b5c6d44a55c9075584b16138eabeda4d289cda",
+      "snapshot": {
+        ".github/workflows/docs.test.yml": "515897b07f8578fb98541ad703bf30c50cf3ee0d05624e5f7a086f6ddcadcedf"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: .github/workflows/docs.test.yml at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "50db95c3ee37acee57ea24b4e0ec97f3424e77b83e6ea70d4b5c6011d5d7aba6",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "049e2f910855ca05d8231a89cb8ea15a0b915eb0fe63a37f2af3dcc8a17e24d4"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:scripts/snippets.app/appActivity.d.ts": {
+      "fingerprint": "39d55b200b29e1e87ad00321d65252d52ed09111ac07ecee52dd0289d23968dc",
+      "snapshot": {
+        "scripts/snippets.app/appActivity.d.ts": "f5d3463713ffdac5297b184b57507871ff268f8ee5f3634cefbd01769794f653"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: scripts/snippets.app/appActivity.d.ts at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:scripts/snippets.app/client.d.ts": {
+      "fingerprint": "ae8e4019d3871f260621f92179118aafa4ca3ae51371cd8ed44cdcbaf22058f0",
+      "snapshot": {
+        "scripts/snippets.app/client.d.ts": "86510da98946564b4bd31f0659a5db7fbbdd355b245ceb0332c4e7d94ee4bf0f"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: scripts/snippets.app/client.d.ts at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:scripts/snippets.app/network.d.ts": {
+      "fingerprint": "ee4336c2cb7c10248a08092b83527142bfd05d7911d8e1ff1e18eac82b4a7bec",
+      "snapshot": {
+        "scripts/snippets.app/network.d.ts": "30e91bab778b29e6df268637ca595c903cc02f642d3e3ec34b475f74440e04e3"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: scripts/snippets.app/network.d.ts at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:scripts/snippets.app/outbox.d.ts": {
+      "fingerprint": "8f0e521858cc6644b1e72d1751ca86cf4013afdfa891aa61ee2b51faf7867ad8",
+      "snapshot": {
+        "scripts/snippets.app/outbox.d.ts": "e61e30ce9d09b35d7607fa567b91c80af732d3bd24c74f313338db542f5317bc"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: scripts/snippets.app/outbox.d.ts at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:scripts/snippets.app/session.d.ts": {
+      "fingerprint": "c921ca1eba1b3db0eb90adad2bb454ca15a947f5eb73399a1f3e43f828552549",
+      "snapshot": {
+        "scripts/snippets.app/session.d.ts": "447fa6125133bbff2507db869f417415fbe4746a49dc3782bfe3679409fd26a2"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: scripts/snippets.app/session.d.ts at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "29dbd15cb4e3d27f88766d4dfdacfd54afab7591e874882f13ae25b1385ea17c",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "9bb941c5d9e518b70bbbab989e931f7758073d189ecaf022787030a81eb77946"
+      },
+      "head": "3959364cc451bd8ab05b115e859d03debe02e2ac",
+      "outcome": "no-change",
+      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at 3959364cc451bd8ab05b115e859d03debe02e2ac"
       ]
     }
   }
