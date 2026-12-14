@@ -101,7 +101,11 @@ onlineManager.setEventListener(
 );
 ```
 
-| `unknown` | the `unknown` option's choice |
+| `unknown`          | Query hears while the condition is unknown                      |
+| ------------------ | --------------------------------------------------------------- |
+| `online` (default) | online: Query may attempt requests                              |
+| `offline`          | offline: Query pauses                                           |
+| `preserve`         | nothing, at setup either: the manager keeps what it already has |
 
 - `preserve` keeps the manager's last answer while the condition is unknown, so a moment of unknown during a change does not flip Query.
 - `offline` pauses every query until the condition is known, including before the Reach's source first reports.

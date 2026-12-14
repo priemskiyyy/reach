@@ -3,41 +3,41 @@
   "baseline": "5a0e7cb5aaff429a317c1a8179102685e4660103",
   "items": {
     "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "72cdbf8cfe32a8b9a353f2254d92966b6e66919c5842824c2480a9cf0e14c3bb",
+      "fingerprint": "02fae200bdd370974da9528a729064f2d9fb7cdff67edcc2f24db2f1613f89a2",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "packages/adapters/browser/README.md": "7472e7882f222bfd99332f2b3e39874d42d84916ffb616bf14e60135ea666d23",
-        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "4c30ffca6220eb6a1fa0b80d080250e6bee967e710a85327b2a9044b3c053142",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
         "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: packages/adapters/browser/skills/browser-adapter/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/adapters/browser/skills/browser-adapter/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "7bb9524dd287f3693a877d06e81996b33ebdc36cf3b46dce924ee34542c0337b",
+      "fingerprint": "4fcf6033d5a7eb01594a00bc9b496186f550e252e1459798b58db7bfda655b93",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "66abe8ecac6b1f4c78a95d7b3d48adb9fce4c4273addceaa7b752804da282bca",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
         "packages/adapters/expo-network/src/expoNetwork.ts": "cf5d9ec663339e40e72bd3ac000f8a1e8ab21b8420027e4a9b2dd0eaa3f81fcf",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "297501948ccbdfd0f3df48cdfd693bc2837a71b5c11baf7668f869568de438bf",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "b2c4528f10999db754a6231e7bf010fb76fb694d8b409514041bd9b662457998",
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5d02aebd9290b63de1ee8d695f517ebc38f0286a6dfcce2119546fb5032d6d95",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: docs/react-native.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
@@ -58,23 +58,23 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "772324712d140ba5bdefae1f6df7080745223b9ca47db9c12b0b12b6e4470f6f",
+      "fingerprint": "0b447e05ac00fdf70f0102f8a9dcebe315588cb0cb7b600af7b8e93dae89ebcb",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "8e423b45fed8a3e6f852f698a1ed2ead655548b44d60fe2b3a1ca713ffa7945b",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
         "packages/adapters/netinfo/src/netInfo.ts": "f4b4761a7ee7f3bb480ae9e13e613a388748ce6d119fa20b7fc4ab872bd04d19",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "77432b0d8c92e46fbf3a8a5eeefda9aa83dec4ad47258abe583d38441a4457db",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "0bbae8b0ed66f5dc8eb5ed9bfa8b05353ac308271f5c00bd342d29cda0f157fd",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: docs/react-native.md, packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
@@ -98,12 +98,12 @@
       ]
     },
     "skill:packages/core/skills/network-conditions/SKILL.md": {
-      "fingerprint": "3b70b0c3656e84b0271ec6cc54280d3bf01802603c18c7b0030f096f371934df",
+      "fingerprint": "cc67507925d5943de4a417deeeca658ece2cdbb1bd4b624a0dd5f215d8b91333",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
-        "packages/core/skills/network-conditions/SKILL.md": "3ddd85fa4f72b58606c26f9fb5584ca0ed5ee908c4124fd54a12e6d1856d11ad",
+        "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
         "packages/core/src/types/ConditionState.ts": "3ddc85bd923d666776427f1441eb2ff161a24cfb0ad4e60e61fad9bbd0b4b2ad",
         "packages/core/src/types/NetworkRequirements.ts": "d73fd40cba5364b4583f0917e1e7b50b41772d07106dfa2f9e2d4263f6fbe454",
         "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
@@ -111,15 +111,15 @@
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
         "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: docs/unknown.md, packages/core/skills/network-conditions/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/core/skills/network-conditions/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "72073bb46786cfe80de98f174efae5f5b60df6fee412ff17cb5e49b9889f1b9d",
+      "fingerprint": "1e4e5b4e2237c6101fde066d21d65c2bfc496981a68ba0473caf59aadaf3c43f",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "be73992f1e1a0f975d0c125947df19ef515a9064918439492e88614a54ade80f",
@@ -129,7 +129,7 @@
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "packages/core/skills/reach-runtime/SKILL.md": "40abc1acdecef4e7f486667870e44ce5bfee5f437b648d85020ef81f40cba24d",
         "packages/core/skills/reach-runtime/references/activity.md": "8f739baec6000216445c1c60a6e30e74b8c13de7d052f53751d09dd348e264d7",
-        "packages/core/skills/reach-runtime/references/diagnostics.md": "57f63bf950ba45955a1ccfb14590907c2c7b84bb8f24bd85998ee3ee8031d5c1",
+        "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
         "packages/core/src/types/Evidence.ts": "7149cecfc7012b623b82d9da8c637f0a809af46997a07c165e5b55da1950cff6",
@@ -139,11 +139,11 @@
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "bcbef448e85f5ca698645ada34ad357e07fb690215626d349374d8c6e8398278"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: docs/mental-model.md, docs/react-native.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/skills/reach-runtime/references/diagnostics.md, packages/core/skills/reach-runtime/references/errors.md, packages/core/skills/reach-runtime/references/native.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/core/skills/reach-runtime/references/diagnostics.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
@@ -186,11 +186,11 @@
       ]
     },
     "skill:packages/react/skills/react-reach/SKILL.md": {
-      "fingerprint": "81787f792bb7330af0f4f36c83e23bfba866e916c3b0423162ad13c7e464f314",
+      "fingerprint": "d81d4e4436ba045f4119d62caf7fd3dd964936d9364215d3e4eb19187df9a519",
       "snapshot": {
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
-        "packages/react/skills/react-reach/SKILL.md": "302a1efe957efb9fe754dbbb92fa481c813035506573e5d211364f46de666e37",
+        "packages/react/skills/react-reach/SKILL.md": "49c034bd98978485bdd07adfecd518895b8f9d9f8273e4ffb7458dbd1ea3e463",
         "packages/react/skills/react-reach/references/server-rendering.md": "fc37c85b058e8af7bc524ecbee79394d08f167fc50bc200c0feb86003a0700c9",
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
@@ -201,87 +201,87 @@
         "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: packages/react/skills/react-reach/SKILL.md, packages/react/skills/react-reach/references/server-rendering.md, packages/react/skills/react-reach/references/testing.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/react/skills/react-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/solid/skills/solid-reach/SKILL.md": {
-      "fingerprint": "7fc928544c89aa3007c0521f5744cc3541bdc7ba1bca296b9f204e77aa6abcb2",
+      "fingerprint": "862f32d8dc16c5cd7b63752b232e902506e547b8b92c34d3db0a7a95132f96fb",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
-        "packages/solid/skills/solid-reach/SKILL.md": "e23a855b2719a133a0b41bc91d21876a73f787c47b841c444e9bc127c57a4b5f",
+        "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
         "packages/solid/src/context/ReachProvider.ts": "8e3b5515d222f224bc3e96382cf4257d5ee68a50ad249dff861feacb5e48b759",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
         "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: packages/solid/skills/solid-reach/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/solid/skills/solid-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/svelte/skills/svelte-reach/SKILL.md": {
-      "fingerprint": "f699ac2520bfcc2d0e6559f553a13c2112633e8062e48c86c183ab47aed27ee0",
+      "fingerprint": "a55127253791af21e75f09c98074870f54dd8b03093d61e4b8798b3ac79dd01b",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/svelte.md": "e4893cf1940b7d6a3d00b24b80e0f7a4ba2d9bba1cd45154a84e4b2a8f7f5927",
-        "packages/svelte/skills/svelte-reach/SKILL.md": "e9eeaa4ec2f6fee875f70fb36cc5c5cc17297e36173594b33f81695a8194fc26",
+        "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
         "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
         "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-reach/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/svelte/skills/svelte-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/tanstack-query/skills/tanstack-query-online/SKILL.md": {
-      "fingerprint": "941fb1f48d3635ae9e64e041d332806dfa5684fcab62f3bc71a3b15d43ca5b0a",
+      "fingerprint": "921af95fbff10bebfefa4f76ad51decda49cc4d4b0220ed0fa6da3491fd4ea3e",
       "snapshot": {
         "docs/tanstack-query.md": "85282407c938bae8748dc74356ee7adea1fd7ccec4ba4743fde490c8bf5eb24b",
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
-        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "d58e5be2bd768bc9df8808b206e3205493ffc3bb2aaa2dc89d4c7eb5941e362b",
+        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
         "packages/tanstack-query/src/toOnlineEventListener.ts": "7b0a0b083bfcf20b52ab2b2221e1cd9043f7f0a9ba8c25d351175ae3a6fa0ac0",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
         "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: docs/unknown.md, packages/tanstack-query/skills/tanstack-query-online/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/tanstack-query/skills/tanstack-query-online/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "skill:packages/vue/skills/vue-reach/SKILL.md": {
-      "fingerprint": "2d85a4da89ae7a4817b91b96f79e0b222398395728a0ec548a78f922244cd6e4",
+      "fingerprint": "216278b034cb413e3a0fa4f3134e0d388e262e736d0b635fa81ff96e93ae7701",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
-        "packages/vue/skills/vue-reach/SKILL.md": "de85bcce3a39c47375435aa7c9dc61a0cfb8f14c1f5f635833ef872956366c15",
+        "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
         "packages/vue/src/composables/internal/useSelectedValue.ts": "181577dc1bb620a73e718efaa32c3605e8b4de23d9e37c8a488effc703ed679e",
         "packages/vue/src/composables/useNetwork.ts": "f11f0b8b3d7910478483bce5c7f73da838d648b10669c9afea78f754c6455cb1",
         "packages/vue/src/composables/useReach.ts": "a7ce675e5c5fe88a43fbdcb7db4ff0634131061db3563c8351daaf8526bf20c9",
         "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: packages/vue/skills/vue-reach/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/vue/skills/vue-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "232a17a0c5bc840ccc99387878716e68d9fc1868c37ba4568f45cadf510b020d",
+      "fingerprint": "fe118a2b563f08ec44ec6306825c0735b6e5f7263aa997026c83e182fce6df1e",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -307,13 +307,13 @@
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
         "packages/adapters/browser/README.md": "7472e7882f222bfd99332f2b3e39874d42d84916ffb616bf14e60135ea666d23",
-        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "4c30ffca6220eb6a1fa0b80d080250e6bee967e710a85327b2a9044b3c053142",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
         "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15",
         "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "66abe8ecac6b1f4c78a95d7b3d48adb9fce4c4273addceaa7b752804da282bca",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
         "packages/adapters/expo-network/src/expoNetwork.ts": "cf5d9ec663339e40e72bd3ac000f8a1e8ab21b8420027e4a9b2dd0eaa3f81fcf",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "297501948ccbdfd0f3df48cdfd693bc2837a71b5c11baf7668f869568de438bf",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "b2c4528f10999db754a6231e7bf010fb76fb694d8b409514041bd9b662457998",
@@ -324,17 +324,17 @@
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
         "packages/adapters/http/src/utils/sendRequest.ts": "da385cac0b80205ff63278ad28e17ad657bc9d8d1f6b6f86551edccbf710bc34",
         "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "8e423b45fed8a3e6f852f698a1ed2ead655548b44d60fe2b3a1ca713ffa7945b",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
         "packages/adapters/netinfo/src/netInfo.ts": "f4b4761a7ee7f3bb480ae9e13e613a388748ce6d119fa20b7fc4ab872bd04d19",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "77432b0d8c92e46fbf3a8a5eeefda9aa83dec4ad47258abe583d38441a4457db",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "0bbae8b0ed66f5dc8eb5ed9bfa8b05353ac308271f5c00bd342d29cda0f157fd",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9",
         "packages/core/skills/endpoint-checks/SKILL.md": "3346f7008083886c43a67fde95775301fddfd1897f4dd9b1a1550f5f82935fad",
-        "packages/core/skills/network-conditions/SKILL.md": "3ddd85fa4f72b58606c26f9fb5584ca0ed5ee908c4124fd54a12e6d1856d11ad",
+        "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
         "packages/core/skills/reach-runtime/SKILL.md": "40abc1acdecef4e7f486667870e44ce5bfee5f437b648d85020ef81f40cba24d",
         "packages/core/skills/reach-runtime/references/activity.md": "8f739baec6000216445c1c60a6e30e74b8c13de7d052f53751d09dd348e264d7",
-        "packages/core/skills/reach-runtime/references/diagnostics.md": "57f63bf950ba45955a1ccfb14590907c2c7b84bb8f24bd85998ee3ee8031d5c1",
+        "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
         "packages/core/skills/test-network/SKILL.md": "8e24f758fd3ef0eaf47331b729c2735d04197d35e96bb545973ea98d15f74c54",
@@ -369,7 +369,7 @@
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
         "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632",
         "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d",
-        "packages/react/skills/react-reach/SKILL.md": "302a1efe957efb9fe754dbbb92fa481c813035506573e5d211364f46de666e37",
+        "packages/react/skills/react-reach/SKILL.md": "49c034bd98978485bdd07adfecd518895b8f9d9f8273e4ffb7458dbd1ea3e463",
         "packages/react/skills/react-reach/references/server-rendering.md": "fc37c85b058e8af7bc524ecbee79394d08f167fc50bc200c0feb86003a0700c9",
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
@@ -379,32 +379,32 @@
         "packages/react/src/hooks/useEndpoint.ts": "2926cee23c59508d64679fd975f3e11ea9f4a4b7ad99bcc8b034e00660da61d4",
         "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b",
-        "packages/solid/skills/solid-reach/SKILL.md": "e23a855b2719a133a0b41bc91d21876a73f787c47b841c444e9bc127c57a4b5f",
+        "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
         "packages/solid/src/context/ReachProvider.ts": "8e3b5515d222f224bc3e96382cf4257d5ee68a50ad249dff861feacb5e48b759",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
         "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7",
-        "packages/svelte/skills/svelte-reach/SKILL.md": "e9eeaa4ec2f6fee875f70fb36cc5c5cc17297e36173594b33f81695a8194fc26",
+        "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
         "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
         "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9",
-        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "d58e5be2bd768bc9df8808b206e3205493ffc3bb2aaa2dc89d4c7eb5941e362b",
+        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
         "packages/tanstack-query/src/toOnlineEventListener.ts": "7b0a0b083bfcf20b52ab2b2221e1cd9043f7f0a9ba8c25d351175ae3a6fa0ac0",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
         "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82",
-        "packages/vue/skills/vue-reach/SKILL.md": "de85bcce3a39c47375435aa7c9dc61a0cfb8f14c1f5f635833ef872956366c15",
+        "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
         "packages/vue/src/composables/internal/useSelectedValue.ts": "181577dc1bb620a73e718efaa32c3605e8b4de23d9e37c8a488effc703ed679e",
         "packages/vue/src/composables/useNetwork.ts": "f11f0b8b3d7910478483bce5c7f73da838d648b10669c9afea78f754c6455cb1",
         "packages/vue/src/composables/useReach.ts": "a7ce675e5c5fe88a43fbdcb7db4ff0634131061db3563c8351daaf8526bf20c9",
         "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "1c8ef8b767779c38cde35df3f6b1eee975f6057b",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_tree.yaml, docs/mental-model.md, docs/monitoring.md, docs/react-native.md, docs/unknown.md, docs/writing-an-adapter.md, packages/adapters/browser/skills/browser-adapter/SKILL.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md, packages/adapters/http/skills/http-endpoint/SKILL.md, packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/network-conditions/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/skills/reach-runtime/references/diagnostics.md, packages/core/skills/reach-runtime/references/errors.md, packages/core/skills/reach-runtime/references/native.md, packages/core/skills/test-network/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/conformance.md, packages/core/skills/write-adapter/references/contract.md, packages/react/skills/react-reach/SKILL.md, packages/react/skills/react-reach/references/server-rendering.md, packages/react/skills/react-reach/references/testing.md, packages/solid/skills/solid-reach/SKILL.md, packages/svelte/skills/svelte-reach/SKILL.md, packages/tanstack-query/skills/tanstack-query-online/SKILL.md, packages/vue/skills/vue-reach/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/adapters/browser/skills/browser-adapter/SKILL.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md, packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md, packages/core/skills/network-conditions/SKILL.md, packages/core/skills/reach-runtime/references/diagnostics.md, packages/react/skills/react-reach/SKILL.md, packages/solid/skills/solid-reach/SKILL.md, packages/svelte/skills/svelte-reach/SKILL.md, packages/tanstack-query/skills/tanstack-query-online/SKILL.md, packages/vue/skills/vue-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
       ]
     },
     "source:CONTRIBUTING.md": {
