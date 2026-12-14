@@ -164,6 +164,7 @@ import { network } from "src/network";
 
 const disconnected = network.condition({ connection: "disconnected" });
 
+// Unknown is not offline, so only a known disconnection counts.
 export const useIsOffline = () =>
   useCondition(disconnected, ({ status }) => status === "met");
 ```
