@@ -194,6 +194,8 @@ export default tseslint.config(
       "tasks/**",
       "docs/.vitepress/cache/**",
       "docs/.vitepress/.temp/**",
+      // Copied into an app outside of this repository, where `src` is somebody else's.
+      "evals/*/hidden/**",
       "docs/.vitepress/dist/**",
       "test-results/**",
       "playwright-report/**",
