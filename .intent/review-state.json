@@ -78,23 +78,23 @@
       ]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
-      "fingerprint": "e8b53d710e053f77fbf9eed25670b87d354bea10d085a11082d05d78b3ae509c",
+      "fingerprint": "69d755d732a4f6e2d0e665971363e0f52cdf230da966b8ae92b16dc41b02dda1",
       "snapshot": {
         "docs/endpoints.md": "c4610dda547287dc6d21578bed048b072b596cdcdec0097d64f9bcf1f321f1a1",
-        "docs/monitoring.md": "c7639e9dc258cf52c96d1d1c5083176bc4567230960ce6822bd524f5efecb627",
+        "docs/monitoring.md": "216a106e7941d6443629ba81f7989b225221b62d92fd2921c42276ce7a0b0555",
         "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
-        "packages/core/skills/endpoint-checks/SKILL.md": "3346f7008083886c43a67fde95775301fddfd1897f4dd9b1a1550f5f82935fad",
+        "packages/core/skills/endpoint-checks/SKILL.md": "8ac7c13939cae73746d6b882ab60bc358f7372d17967476e9d6b3ac382cfc7b4",
         "packages/core/src/types/EndpointDefinition.ts": "5a3e9befb0995fa7c27d88e351cc98b4ed52462c178477f524cda03360315b13",
         "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
         "packages/core/src/types/EndpointState.ts": "0cf15d9e53cd4783c4c147cd6669103c9eaa1c4f48d21d0d94a56b31f4f1cf61",
         "packages/core/src/types/MonitoringPolicy.ts": "9eb3c728d06df3614690cacd6baf27eac40086889ca3b3076f07298e75226478",
         "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
       "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "skill:packages/core/skills/network-conditions/SKILL.md": {
@@ -119,15 +119,15 @@
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "2ea292c7315cb8081b1c087712cbf4b798f45fb145149b7cfaca99cdacaa8afa",
+      "fingerprint": "52728f7dd4dc6f1cbae81e76ef0176a1a9c0b982b2d21f7c71731985bea8bad1",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
-        "docs/lifecycle.md": "be73992f1e1a0f975d0c125947df19ef515a9064918439492e88614a54ade80f",
+        "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
-        "packages/core/skills/reach-runtime/SKILL.md": "40abc1acdecef4e7f486667870e44ce5bfee5f437b648d85020ef81f40cba24d",
+        "packages/core/skills/reach-runtime/SKILL.md": "24543c8f577494e345b39fc7aa8ecc6bc8d1a63f04efe18a0ea8e663752f85ff",
         "packages/core/skills/reach-runtime/references/activity.md": "8f739baec6000216445c1c60a6e30e74b8c13de7d052f53751d09dd348e264d7",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
@@ -137,13 +137,13 @@
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
         "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
-        "packages/core/src/utils/Reach.ts": "be6c6fb57604af262ceb31172769bf11a2c56ce585f15655f9ed8405746475e1"
+        "packages/core/src/utils/Reach.ts": "7c2c4f2b4bbc6ea37e6a428d01b34474c48f0b8046fd60775564a1dbe0b62ad1"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/Reach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: docs/lifecycle.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/src/utils/Reach.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
@@ -164,13 +164,13 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "44a7a5e0914de4682df16e365d54a46a27433f57e6f8c95c86ed3f81567612dd",
+      "fingerprint": "dd9bd258762e1d3cdc112c8be1852fd0dc30c82f3773c08e9870bc2bdab24ccd",
       "snapshot": {
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
         "packages/core/skills/write-adapter/SKILL.md": "a96df72ba93240fa6f64ac87a6886899854dd3df407f49bfa1f1fc22b1263190",
-        "packages/core/skills/write-adapter/references/conformance.md": "eb69b7d723b2f47eb7059c21caf0112d0cac94b97b2325206b78f7073b113899",
+        "packages/core/skills/write-adapter/references/conformance.md": "c1bd4665edd86828bd7665f491fc3505afbaed44134cf716bd5c8b7ebe8232de",
         "packages/core/skills/write-adapter/references/contract.md": "e59384f44c870afd82247e42d8606a5639db46fcf2d2a25b04fc4a39eb9299b2",
-        "packages/core/src/testing/testNetworkAdapter.ts": "27af7daf5d5f7b7ee39bb41b00ecc447bc87c37682d768fb42950ff1c66dac84",
+        "packages/core/src/testing/testNetworkAdapter.ts": "94b287ae60b196268aa56df32f93acf923579099c709dd5da625ad56a2540abb",
         "packages/core/src/types/FieldCapability.ts": "ba3fab7471ae25b1a869d9ece1f8d203f15db2aaa04f47ccfdc12b9bc4dc00ea",
         "packages/core/src/types/FieldObservation.ts": "36334ed339a838825c577bdbe146202c44e447748e2335fdafccff1447ddb20c",
         "packages/core/src/types/NetworkAdapter.ts": "b0b74d3bc82fd8c430ffe7b3121996c3d4496b930587068bcae415b303e86343",
@@ -178,15 +178,15 @@
         "packages/core/src/types/NetworkObservation.ts": "6c1a4990284cef083367c3b29cd3480c2f90b3fd3034c608c0b0f4dd0fa8d35f",
         "packages/core/src/types/NetworkSession.ts": "89a3c37f6e1e8af50203dab62aa20592616377a4dec9959f11d585770f36d280"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/types/FieldCapability.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/skills/write-adapter/references/conformance.md, packages/core/src/testing/testNetworkAdapter.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "skill:packages/react/skills/react-reach/SKILL.md": {
-      "fingerprint": "af0e58ec01f38c72a3c842b8d3b937e7ab5a4812313ca8f2b1464abd1f5678b5",
+      "fingerprint": "e45699795700baf751b9439196b0cda828ce3bffdb6254d2d0d4e93afcde90a2",
       "snapshot": {
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
@@ -195,53 +195,53 @@
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
         "packages/react/src/context/ReachProvider.tsx": "d5ae4529da81d8b6befaf57a1fb119d62faccb1915ebc86407c408a6708a32d3",
-        "packages/react/src/hooks/internal/useSelectedValue.ts": "15f8d1d76c9de63bcc1f2e290df652cff5893f61845f0329f9ecbfffa72229b5",
+        "packages/react/src/hooks/internal/useSelectedValue.ts": "08d1ab1c44bb1a831699de8cc94d3d2dd46aef78506ad3f86a870b24d6dc793e",
         "packages/react/src/hooks/useCondition.ts": "803619619e1588be1341d18fe5bf559792066554b2c6f97ba18606d4d39374e5",
         "packages/react/src/hooks/useEndpoint.ts": "99d07232f9a7847d34039f114fb137274e040130edde4301884e7e34650c8482",
         "packages/react/src/hooks/useNetwork.ts": "f09db83e365435d37f435720708f8df7174ce9288ecea2b0eb603c1997fff585",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/react/src/context/ReachProvider.tsx, packages/react/src/hooks/internal/useSelectedValue.ts, packages/react/src/hooks/useCondition.ts, packages/react/src/hooks/useEndpoint.ts, packages/react/src/hooks/useNetwork.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/react/src/hooks/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "skill:packages/solid/skills/solid-reach/SKILL.md": {
-      "fingerprint": "8c4e183200c02838b1a653b3200d67e22fd68ab7be46fa10d9c0a8b7e729d54c",
+      "fingerprint": "22d30c240df23225df4c7729868180ca0b65ea5bb6eca376d85810342c1c3cf4",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
         "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
-        "packages/solid/src/context/ReachProvider.ts": "6158176913ee5962b7004811629b124d2743f553ee5ad97a3d9411d551c013e2",
+        "packages/solid/src/context/ReachProvider.ts": "071a16194a1451bcbb01a37463d24e0c87620364351833f072ce6f0d8e3ed977",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
-        "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
+        "packages/solid/src/primitives/internal/useSelectedValue.ts": "7817deb29933fbe9f40d3e80547d1f6c5afab9fe727ee9cc876f755e6fc98438",
         "packages/solid/src/primitives/useNetwork.ts": "4b677955f4ef00b06a8fcd5ea41168315c0eff0991cb5d2497350bbad6b63a68"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/useNetwork.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "skill:packages/svelte/skills/svelte-reach/SKILL.md": {
-      "fingerprint": "a55127253791af21e75f09c98074870f54dd8b03093d61e4b8798b3ac79dd01b",
+      "fingerprint": "e4043e5de94f2413fb6d09f90259f9bfd41b22ffa9379056a0371e8dd3e9ba3e",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/svelte.md": "e4893cf1940b7d6a3d00b24b80e0f7a4ba2d9bba1cd45154a84e4b2a8f7f5927",
         "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
-        "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
+        "packages/svelte/src/context/ReachProvider.svelte": "1592deef854c84d3c8db1c97a35366573ce106a63c613e6b215c71be1a0b914f",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
-        "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
+        "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "ae12fdc7a86ddbfad902bc7812982e3e628dc393e6bacc9830c282c31b74ef6c",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
       "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/svelte/src/context/ReachProvider.svelte, packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "skill:packages/tanstack-query/skills/tanstack-query-online/SKILL.md": {
@@ -262,26 +262,26 @@
       ]
     },
     "skill:packages/vue/skills/vue-reach/SKILL.md": {
-      "fingerprint": "e3e750bb33129632c33ebc24caa7d20c6917fa2c2ac84fc05236cb023d7ce8d2",
+      "fingerprint": "36ac156488f4dc86fa3c83ef150102f855a6d0af8991bc75efc92edfb4b49f51",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
         "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
-        "packages/vue/src/composables/internal/useSelectedValue.ts": "778b3d96d787132bfa37b6396de7aab7d117944b28d0867afc45dffb73dee4f6",
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "85d4bde132ba2930c7741ee3c5dbc95264f9e46bbdcae0fbf1a5340c033ebe9e",
         "packages/vue/src/composables/useNetwork.ts": "c1e305f5a67804f27515271b39b08f368a906b11f90b475af63a76dce31401a7",
         "packages/vue/src/composables/useReach.ts": "3ee7dedd19cdbedb1b58aa3a2ca864439d6a1333a23be5913f4bae003ea1be3e",
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/vue/src/composables/internal/useSelectedValue.ts, packages/vue/src/composables/useNetwork.ts, packages/vue/src/composables/useReach.ts, packages/vue/src/context/ReachProvider.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/vue/src/composables/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e1368803124d09c64a9ed6249edbaf95cc236d6a4b488a43ee548ae5e5d83c3b",
+      "fingerprint": "21075852d08ab4d5048752abff329233d351a519c002462cd99917cb2e825f4a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -291,9 +291,9 @@
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/endpoints.md": "c4610dda547287dc6d21578bed048b072b596cdcdec0097d64f9bcf1f321f1a1",
         "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
-        "docs/lifecycle.md": "be73992f1e1a0f975d0c125947df19ef515a9064918439492e88614a54ade80f",
+        "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
-        "docs/monitoring.md": "c7639e9dc258cf52c96d1d1c5083176bc4567230960ce6822bd524f5efecb627",
+        "docs/monitoring.md": "216a106e7941d6443629ba81f7989b225221b62d92fd2921c42276ce7a0b0555",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
@@ -330,22 +330,22 @@
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec",
-        "packages/core/skills/endpoint-checks/SKILL.md": "3346f7008083886c43a67fde95775301fddfd1897f4dd9b1a1550f5f82935fad",
+        "packages/core/skills/endpoint-checks/SKILL.md": "8ac7c13939cae73746d6b882ab60bc358f7372d17967476e9d6b3ac382cfc7b4",
         "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
-        "packages/core/skills/reach-runtime/SKILL.md": "40abc1acdecef4e7f486667870e44ce5bfee5f437b648d85020ef81f40cba24d",
+        "packages/core/skills/reach-runtime/SKILL.md": "24543c8f577494e345b39fc7aa8ecc6bc8d1a63f04efe18a0ea8e663752f85ff",
         "packages/core/skills/reach-runtime/references/activity.md": "8f739baec6000216445c1c60a6e30e74b8c13de7d052f53751d09dd348e264d7",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
         "packages/core/skills/test-network/SKILL.md": "8e24f758fd3ef0eaf47331b729c2735d04197d35e96bb545973ea98d15f74c54",
         "packages/core/skills/write-adapter/SKILL.md": "a96df72ba93240fa6f64ac87a6886899854dd3df407f49bfa1f1fc22b1263190",
-        "packages/core/skills/write-adapter/references/conformance.md": "eb69b7d723b2f47eb7059c21caf0112d0cac94b97b2325206b78f7073b113899",
+        "packages/core/skills/write-adapter/references/conformance.md": "c1bd4665edd86828bd7665f491fc3505afbaed44134cf716bd5c8b7ebe8232de",
         "packages/core/skills/write-adapter/references/contract.md": "e59384f44c870afd82247e42d8606a5639db46fcf2d2a25b04fc4a39eb9299b2",
         "packages/core/src/mock.ts": "3039b76ff6d6de345bf6cdbe9458ebb32267f8bb848c5fd043dbed4029bb8eb9",
         "packages/core/src/mock/createMockEndpoint.ts": "fe44fca1bfaab78d7ff8438a667a792af74803545fcff0d8aed35aa349040617",
         "packages/core/src/mock/createMockNetwork.ts": "3ff1e75cf8e0c83f5a9be22e06e94a433ce0ee8847c30e24883841dbefc71275",
         "packages/core/src/mock/createTestClock.ts": "4fdca1ac7af5b0213080acf4f4de4d94a3770e3137f1efbd9db6e3df92f074ae",
-        "packages/core/src/testing/testNetworkAdapter.ts": "27af7daf5d5f7b7ee39bb41b00ecc447bc87c37682d768fb42950ff1c66dac84",
+        "packages/core/src/testing/testNetworkAdapter.ts": "94b287ae60b196268aa56df32f93acf923579099c709dd5da625ad56a2540abb",
         "packages/core/src/types/ConditionState.ts": "3ddc85bd923d666776427f1441eb2ff161a24cfb0ad4e60e61fad9bbd0b4b2ad",
         "packages/core/src/types/EndpointDefinition.ts": "5a3e9befb0995fa7c27d88e351cc98b4ed52462c178477f524cda03360315b13",
         "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
@@ -363,7 +363,7 @@
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
         "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
-        "packages/core/src/utils/Reach.ts": "be6c6fb57604af262ceb31172769bf11a2c56ce585f15655f9ed8405746475e1",
+        "packages/core/src/utils/Reach.ts": "7c2c4f2b4bbc6ea37e6a428d01b34474c48f0b8046fd60775564a1dbe0b62ad1",
         "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
         "packages/core/src/utils/any.ts": "1672ddc6b1cb3deedea7f2b179f2aa2973f717c944d68b29d85695a44fe8242b",
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
@@ -374,37 +374,37 @@
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
         "packages/react/src/context/ReachProvider.tsx": "d5ae4529da81d8b6befaf57a1fb119d62faccb1915ebc86407c408a6708a32d3",
-        "packages/react/src/hooks/internal/useSelectedValue.ts": "15f8d1d76c9de63bcc1f2e290df652cff5893f61845f0329f9ecbfffa72229b5",
+        "packages/react/src/hooks/internal/useSelectedValue.ts": "08d1ab1c44bb1a831699de8cc94d3d2dd46aef78506ad3f86a870b24d6dc793e",
         "packages/react/src/hooks/useCondition.ts": "803619619e1588be1341d18fe5bf559792066554b2c6f97ba18606d4d39374e5",
         "packages/react/src/hooks/useEndpoint.ts": "99d07232f9a7847d34039f114fb137274e040130edde4301884e7e34650c8482",
         "packages/react/src/hooks/useNetwork.ts": "f09db83e365435d37f435720708f8df7174ce9288ecea2b0eb603c1997fff585",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b",
         "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
-        "packages/solid/src/context/ReachProvider.ts": "6158176913ee5962b7004811629b124d2743f553ee5ad97a3d9411d551c013e2",
+        "packages/solid/src/context/ReachProvider.ts": "071a16194a1451bcbb01a37463d24e0c87620364351833f072ce6f0d8e3ed977",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
-        "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
+        "packages/solid/src/primitives/internal/useSelectedValue.ts": "7817deb29933fbe9f40d3e80547d1f6c5afab9fe727ee9cc876f755e6fc98438",
         "packages/solid/src/primitives/useNetwork.ts": "4b677955f4ef00b06a8fcd5ea41168315c0eff0991cb5d2497350bbad6b63a68",
         "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
-        "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
+        "packages/svelte/src/context/ReachProvider.svelte": "1592deef854c84d3c8db1c97a35366573ce106a63c613e6b215c71be1a0b914f",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
-        "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
+        "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "ae12fdc7a86ddbfad902bc7812982e3e628dc393e6bacc9830c282c31b74ef6c",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9",
         "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
         "packages/tanstack-query/src/toOnlineEventListener.ts": "ffec991285b7036bf0414a0b87f112993f54f1d6f04d8d017eb6ed0a213328c1",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
         "packages/tanstack-query/src/utils/readOnline.ts": "3d500ff3319d5228965d8fc1110046a31b659a396c39e308906313efd59dd86b",
         "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
-        "packages/vue/src/composables/internal/useSelectedValue.ts": "778b3d96d787132bfa37b6396de7aab7d117944b28d0867afc45dffb73dee4f6",
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "85d4bde132ba2930c7741ee3c5dbc95264f9e46bbdcae0fbf1a5340c033ebe9e",
         "packages/vue/src/composables/useNetwork.ts": "c1e305f5a67804f27515271b39b08f368a906b11f90b475af63a76dce31401a7",
         "packages/vue/src/composables/useReach.ts": "3ee7dedd19cdbedb1b58aa3a2ca864439d6a1333a23be5913f4bae003ea1be3e",
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/adapters/browser/src/browser.ts, packages/adapters/browser/src/utils/getBrowserCapabilities.ts, packages/adapters/browser/src/utils/readBrowserObservation.ts, packages/adapters/browser/src/utils/readConnectionType.ts, packages/adapters/expo-network/src/expoNetwork.ts, packages/adapters/expo-network/src/utils/getExpoCapabilities.ts, packages/adapters/expo-network/src/utils/readExpoInternet.ts, packages/adapters/expo-network/src/utils/readExpoStatus.ts, packages/adapters/http/src/http.ts, packages/adapters/http/src/utils/sendRequest.ts, packages/adapters/netinfo/src/netInfo.ts, packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts, packages/adapters/netinfo/src/utils/readNetInfoInternet.ts, packages/adapters/netinfo/src/utils/readNetInfoMetered.ts, packages/adapters/netinfo/src/utils/readNetInfoStatus.ts, packages/core/src/types/FieldCapability.ts, packages/core/src/utils/Reach.ts, packages/react/src/context/ReachProvider.tsx, packages/react/src/hooks/internal/useSelectedValue.ts, packages/react/src/hooks/useCondition.ts, packages/react/src/hooks/useEndpoint.ts, packages/react/src/hooks/useNetwork.ts, packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/useNetwork.ts, packages/tanstack-query/src/toOnlineEventListener.ts, packages/tanstack-query/src/utils/readOnline.ts, packages/vue/src/composables/internal/useSelectedValue.ts, packages/vue/src/composables/useNetwork.ts, packages/vue/src/composables/useReach.ts, packages/vue/src/context/ReachProvider.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: docs/lifecycle.md, docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/write-adapter/references/conformance.md, packages/core/src/testing/testNetworkAdapter.ts, packages/core/src/utils/Reach.ts, packages/react/src/hooks/internal/useSelectedValue.ts, packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/internal/useSelectedValue.ts, packages/svelte/src/context/ReachProvider.svelte, packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts, packages/vue/src/composables/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -516,15 +516,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "a59865946b48ba6c16acb63b38b15ac07911f7f27788a257b1f94f606f63f397",
+      "fingerprint": "9805e7c758c20c5d4f6bf00747ad0354fcc0ff77d5ebd005e20749e1935e1583",
       "snapshot": {
-        "CHANGELOG.md": "d6ab4c33024086d325165dd6be575ebdd6f48b24adfda1b0d157784b2f90b179"
+        "CHANGELOG.md": "04eb121fda1272768ec1d7779236d0efada4953b79136017340d770db763fe44"
       },
-      "head": "10967a092feb83836a9243b652576555fa734dd5",
-      "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: CHANGELOG.md at 56d5bc68f7958c50510ee0f636c23a04cb70ffbe"
+        "Changed: CHANGELOG.md at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -2364,15 +2364,15 @@
       ]
     },
     "source:packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": {
-      "fingerprint": "b80d7db79c220be6ebfe91cfba8640925f66ac3985a089a0553ddde791ad3be1",
+      "fingerprint": "e327d77913ce36b02ac89ebba622061b5de4ac69ddf61c1c60d951ea472b4884",
       "snapshot": {
-        "packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": "75ee4d80968ee3e55cca7b9e8a353d04cff8086530a37c218f6a14656915a13b"
+        "packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": "656d7950c08aa7336b47d9771f4828eac1d528bb70b397f6552681ef6849d5e0"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/adapters/netinfo/src/fakeNetInfo.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/adapters/netinfo/src/fakeNetInfo.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/adapters/netinfo/src/index.test.ts": {
@@ -2400,15 +2400,15 @@
       ]
     },
     "source:packages/adapters/netinfo/src/netInfo.test.ts": {
-      "fingerprint": "148ce8606061000bc9d7b89a43fa20e272348720bba9c13ccee4a727dbdbe776",
+      "fingerprint": "3437898517802e510c1c4ed91cde2d5df4b55216487b4b15afd1d129cb52b0ff",
       "snapshot": {
-        "packages/adapters/netinfo/src/netInfo.test.ts": "9c60c9600ec1c7a5b23a96c9c324d94912226bd15be87226089c79cbb100053c"
+        "packages/adapters/netinfo/src/netInfo.test.ts": "151aec6578bc301d118d8f6d3f2930599ca62e5077d8d3e5456c52934a156cb9"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/adapters/netinfo/src/netInfo.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/adapters/netinfo/src/netInfo.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/adapters/netinfo/src/utils/constants/connectionTypes.ts": {
@@ -2484,15 +2484,15 @@
       ]
     },
     "source:packages/core/src/testing/testNetworkAdapter.test.ts": {
-      "fingerprint": "aed378aa211983ca1d1365afe8cbe8740daa89471eeb179ea5030baf25a6255b",
+      "fingerprint": "2e7394de1c7234f9acd05ff7339d0d67b4786c3c0effdfec9acc6785a72da49f",
       "snapshot": {
-        "packages/core/src/testing/testNetworkAdapter.test.ts": "1747a97b907d45e8a812a72d0244da428409e6c92cc5166ecaf6c4bdbeb73b1f"
+        "packages/core/src/testing/testNetworkAdapter.test.ts": "fc1a0430aeb1fc5f8cb10e8a4006fbde6cce8548b078f7d89e0c0b8b03131e43"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/testing/testNetworkAdapter.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/testing/testNetworkAdapter.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/types/ReachDiagnosticSnapshot.ts": {
@@ -2532,15 +2532,15 @@
       ]
     },
     "source:packages/core/src/types/internal/RuntimeSession.ts": {
-      "fingerprint": "168c013e37bf3a78c07bae61bb0cb9452a6f021f640000f59e875840e3345504",
+      "fingerprint": "f38561c4bdeaf4e47ad94ff3f5854a6bd451284e03d413924b37e28ad45bb8cc",
       "snapshot": {
-        "packages/core/src/types/internal/RuntimeSession.ts": "3228278657c2149c8668505d5f2ecb9aa2f6042bca3781b2e0779914722475e3"
+        "packages/core/src/types/internal/RuntimeSession.ts": "c7a2cb6a575c2d0066b0481b92f1d828af7065789fa38c3a01810a7d997d023b"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/types/internal/RuntimeSession.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/types/internal/RuntimeSession.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/ReachError.test.ts": {
@@ -2604,15 +2604,15 @@
       ]
     },
     "source:packages/core/src/utils/freshness.test.ts": {
-      "fingerprint": "bcb5f31fe7200bee5eea19b6137a4bb272af4b8decade599e728142cc4c6fcc8",
+      "fingerprint": "07bb200ebf45b1f99af3711e48a9215f872fd9ca5e710875759bb1d12354c6ac",
       "snapshot": {
-        "packages/core/src/utils/freshness.test.ts": "ff545921e4c2744dc837728fd3c48e3fe47f08116053b71b120eb5e565798a05"
+        "packages/core/src/utils/freshness.test.ts": "9f45498cfc2b594f42667ab20799bd09b32790296bf55f4e998372a0e267c082"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/freshness.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/freshness.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/internal/clock/createSystemClock.test.ts": {
@@ -2652,27 +2652,27 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRecord.ts": {
-      "fingerprint": "da6bec2458bb0fb396183871d5beddc2a6c776713f745d526c0f1948d80d2812",
+      "fingerprint": "51b66ebab69b6dada367713b823add3349b03e82e6312606cc189490c9b38ec7",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRecord.ts": "567ec169ef65b08e212953cd3b1c6c4edf389ff78ceebe64a81e1316ba8b44a7"
+        "packages/core/src/utils/internal/endpoints/EndpointRecord.ts": "974086abcf377a5c7690bbf3e2c10a4df3bbb2959c59805a9bdd6da6967aa26b"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRecord.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRecord.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
-      "fingerprint": "d13819b6a7438631d87ce8d353ce7d412f5c47958080635564d23b1ee851b00d",
+      "fingerprint": "8b0b2375f8f047907350f63199e55a419670e1d88d75494dbc2d870ee92b4304",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "a8e4937600e753ccfe818e91f39c050aff7b074720cb6d81da0332b0849e0e6d"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "e97068309498b618077f87f22e21f32db5e311780fdae65faf3f422ef2929d0c"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
@@ -2760,15 +2760,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/evidence/evidence.test.ts": {
-      "fingerprint": "3387eac43f12410270928562055767caaa8affedaa1c005c196188f4e9b45166",
+      "fingerprint": "c042bfab62976d9ddc2a40c394716fcecc5509a5f818bf204c4d12f45b6d1243",
       "snapshot": {
-        "packages/core/src/utils/internal/evidence/evidence.test.ts": "ec537b07ad29e88e41a019194d867ffaf60e67ffe5415249d09d7a0cacbd08d5"
+        "packages/core/src/utils/internal/evidence/evidence.test.ts": "34d67264ca831880c6910dc49b439536e574c29c6758308278b84f04f64d1810"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/evidence/evidence.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/internal/evidence/evidence.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/internal/evidence/isConnectionChange.test.ts": {
@@ -2928,51 +2928,51 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "487044721dbb29f91398940a6e39f864e90c03c9841d4ce6aa81872ae92992c6",
+      "fingerprint": "f5c4f72853975912a9f1070aa80648546cf69c451d76917cdaedefa6d1a01e46",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "d3ccbc98df8c8fe02c5c62a9f187cffc8859f3f69b6cb8670ecc4fbefdcff755"
+        "packages/core/src/utils/monitoring.test.ts": "8f8a230d810408cc25ef9e1767cccd97b871bda0564d26bb7e5994a6a6848f19"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/monitoring.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
-      "fingerprint": "286cd827d353b86d7dc1347d41f410175ffa92199800a86fbc76d69983f1a25f",
+      "fingerprint": "81673e9b95b5d8570f137988ce2a35ebe714f4747420ecb6b8fa688daa004575",
       "snapshot": {
-        "packages/core/src/utils/reentrancy.test.ts": "c0ef1d29de424ec52b1533380c5b9babdfc11fa99db027c7ef96ab99e7596b5a"
+        "packages/core/src/utils/reentrancy.test.ts": "83c3c7700ceca914c1a69508fa3baae43a676570d01650fbfde2e5348c5337e6"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/reentrancy.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/reentrancy.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/runtime.test.ts": {
-      "fingerprint": "0178e07764a9fb9a64d62e4f26e7f4711b6680d7f93034453a02bf795cc50a3e",
+      "fingerprint": "5297c35f98bdea810cb0a3690a55ef500929c7924dd13ceb108aabe059b3004f",
       "snapshot": {
-        "packages/core/src/utils/runtime.test.ts": "29ffaaedfe967f0aa29a8ea1756b1bd27147ccddaa7482858c9ac494e0be7caa"
+        "packages/core/src/utils/runtime.test.ts": "d9a07056395dc866d3c7a2f6cbe211ce936dabe2278f71fdc060f06817c3cbc4"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/runtime.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/runtime.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/utils/scopes.test.ts": {
-      "fingerprint": "322e0083a3348b8a80e8ffe40098924fc99e444f2a6dfe68f751e3036d4bed5c",
+      "fingerprint": "e0a84445474247585ded9c1769d02634dddd357ee0b3ad1909c5b0f4e6a4a9bf",
       "snapshot": {
-        "packages/core/src/utils/scopes.test.ts": "b9ee526789f5bbaada6571c5859d173a9f27f02d093e66844014f2e2aa96d03c"
+        "packages/core/src/utils/scopes.test.ts": "e427fa72e929ae6904ec8ee980ee647887ae81992dad947a99215d314ac0e199"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/core/src/utils/scopes.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/scopes.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/core/src/world/createRandom.fixture.ts": {
@@ -3096,15 +3096,15 @@
       ]
     },
     "source:packages/react/src/hooks/hooks.test.tsx": {
-      "fingerprint": "8634a6d9a3678dd203a1f0dcd55b3e51ea0ac5ad69c998a5f0db04f44c694329",
+      "fingerprint": "49c35e742458034c7470e7c4c425a3f34e50096561d238193ce252f5772910f1",
       "snapshot": {
-        "packages/react/src/hooks/hooks.test.tsx": "3d2b599fc14b44d2a13869de9c9792ad8b8b1ade0f915237295578697405dd63"
+        "packages/react/src/hooks/hooks.test.tsx": "9b43f959ed8bac2fe3cd7a268a74c0bcf3f33be35afceca16c91c988a0dd733b"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/react/src/hooks/hooks.test.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/react/src/hooks/hooks.test.tsx at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/react/src/hooks/useReach.ts": {
@@ -3312,15 +3312,15 @@
       ]
     },
     "source:packages/svelte/src/utils/createSelection.test.ts": {
-      "fingerprint": "1d2715fc43ae7dc57df565df64cc030132caa4a9d04b69f77129624f23c76a68",
+      "fingerprint": "c230686a87fd6f5171d4607b850abbb8086a1f9db21b80eab011bd637749623d",
       "snapshot": {
-        "packages/svelte/src/utils/createSelection.test.ts": "b09e152e330ab7e9c7378c786274f7aba2e06715286741c6048555c4cb3e0793"
+        "packages/svelte/src/utils/createSelection.test.ts": "5d090269ce6ae7e5e200e788edb4103d91b45c9658d42ead3436c5ce5a59d048"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/svelte/src/utils/createSelection.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/svelte/src/utils/createSelection.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:packages/tanstack-query/src/fakes.fixture.ts": {
@@ -3468,15 +3468,15 @@
       ]
     },
     "source:packages/vue/src/utils/createSelection.test.ts": {
-      "fingerprint": "6cb3383187969a10de867e6c5ec9515d8d5a6ee11fbea8903b8f01a6961ee8df",
+      "fingerprint": "7889169b01e34247fdbe67f4a682cdd7299ec7f69b313fa93bf5512e380c85b7",
       "snapshot": {
-        "packages/vue/src/utils/createSelection.test.ts": "9ce5a92c046a3c2eaf3195fd264f2ee41c0b932e188a66510048a4427ba560e1"
+        "packages/vue/src/utils/createSelection.test.ts": "800bfb667ca752230dae0ac1ba95ca1cb7fc4e614fdc38408dca3592857965e2"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
-        "Changed: packages/vue/src/utils/createSelection.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/vue/src/utils/createSelection.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     },
     "source:scripts/lint-canon.mjs": {
@@ -3513,6 +3513,342 @@
       "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
         "Changed: vitest.config.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/laws/constants.fixture.ts": {
+      "fingerprint": "3326e9ffbfb7b82e5635309f326b8879e90cb743e1a1a0296740b6aed050f505",
+      "snapshot": {
+        "packages/core/src/laws/constants.fixture.ts": "f05a2a42683fe6b53709fce1b1eb3781bfcd8acd2442a13cf539d860891fc95b"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/constants.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/createApp.fixture.ts": {
+      "fingerprint": "54ea8e6d3c7a38595511bd748226d0fd4afe817d55769fd8a9f5177d5cb7b294",
+      "snapshot": {
+        "packages/core/src/laws/createApp.fixture.ts": "f5753381945e9183e93e0c864fdee7f4bbb60e872a6e8621034ba6606e157cf8"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/createApp.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/findBroken.fixture.ts": {
+      "fingerprint": "c847cbada675b7dabd7b4c1d9b007c7b99e5b0cdd4f3047933a3d59537ee08cf",
+      "snapshot": {
+        "packages/core/src/laws/findBroken.fixture.ts": "bfd2f10a43c216064f7b190acae21da24c66f161c72f19bcd30927d6f5ad8e95"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/listOrders.fixture.ts": {
+      "fingerprint": "b32f805c960201f085b8990c7600d0575049a60e70d660cb74f4c427c2a0ad69",
+      "snapshot": {
+        "packages/core/src/laws/listOrders.fixture.ts": "76f7e0795fdb81f0b548d0b87cc45314900c01b0b7c8025308025c75d9dfb264"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/listOrders.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "2d7a0761fc278daf64b079aac2fa8f772258ac5b59f88cba5d6ba6126f8f7870",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "40a99fbad6decd35164efdca68b447cc9bc737f7ac789d0ab4d75beeb34bf963"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/playStory.fixture.ts": {
+      "fingerprint": "c843fdcbb0b7467ee3418ed6ed0e9e5583f8017241919dc0a33798adcc843ea1",
+      "snapshot": {
+        "packages/core/src/laws/playStory.fixture.ts": "97cd561977334c6c00f48044b42c9fe952f03442277b5d0af5aee85de1c6bebc"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/playStory.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/types/Act.ts": {
+      "fingerprint": "bb837744587baa6941362d5d566b4e50ba3c8e277bcfe8663f4315bdd9522131",
+      "snapshot": {
+        "packages/core/src/laws/types/Act.ts": "789d2db2d615f9e8ab71ae469650e3dde3907f43e4a62847ca39b911386a890e"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Act.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/types/App.ts": {
+      "fingerprint": "e76e65c18bfbaa56ac5e91a5376d4aa7f75fc3ecf4bdddc46099dc69c4a7a921",
+      "snapshot": {
+        "packages/core/src/laws/types/App.ts": "e27848b9e5e5007e4a309ccde58dc341635f9bb336106d450cc7b8b723c0b72d"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/App.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/types/Caller.ts": {
+      "fingerprint": "aa9bd3f3122355706893955fde56a4df682e66b0c6cd98afa48b462e08952e2e",
+      "snapshot": {
+        "packages/core/src/laws/types/Caller.ts": "7b1fb149d2feb75db022732c22fe67fe160dbcfb761d7a92a5375ba83f2693a7"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Caller.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/laws/types/Story.ts": {
+      "fingerprint": "f53bd3a8f92e6ca2b31353ee1e7cb184f7bad72f7a8ffbf9e7f5ef66f28374b6",
+      "snapshot": {
+        "packages/core/src/laws/types/Story.ts": "726f9458d1d15440d9187afe5a12857cde50a4651d249c67140e39e1df7c64ca"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Story.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/types/RefreshResult.ts": {
+      "fingerprint": "2923841bfd72b8d93623d3a57d46e4012ce2de85c0a11114acc4936a417d8cf5",
+      "snapshot": {
+        "packages/core/src/types/RefreshResult.ts": "9cebaef428ad44f69373dd409af202770a016f461e20794d5b884cb6d674c7ae"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/types/RefreshResult.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/types/internal/EndpointEnvironment.ts": {
+      "fingerprint": "e415caf486596b1000bb66ea911a78b7c128e9ebeac3c1e34d2785043e7c48fa",
+      "snapshot": {
+        "packages/core/src/types/internal/EndpointEnvironment.ts": "790ba5f807c28f58bea80e33ed664c91960e97cfeee3f8c32597eaf5417dd7ce"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/constants/network.ts": {
+      "fingerprint": "aa65056daa856f36ae17447e9247b906aec64329fd8e76a69300fdafcaf171d2",
+      "snapshot": {
+        "packages/core/src/utils/constants/network.ts": "ccdc69f71450d7248a53c68d04ae495bb78eafa8466cfda54ae42a533a4b5882"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/constants/network.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": {
+      "fingerprint": "3d75a7a6b73aec6ac2b9fd43deb4953b1003da5e80e37b2d1cba6e36dcfc043e",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": "dff0c68b325ccf58bbdac0eacaffdd7bfbc2f710f18c4324625e0f11b4ebefca"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointMonitor.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/isExpired.ts": {
+      "fingerprint": "a26a237ed3c72ea92afeabae8bdf724be98385a90acc7144453b46a437a2d132",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/isExpired.ts": "336b2e54fa2aa5a52de766b84ac6e92a18c6e26f39f800605b6093cd88c54f51"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/isExpired.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/evidence/getFailedFacts.ts": {
+      "fingerprint": "8ebf7287303d79583d3f6a719d8a6e18eac7e2b46261cc6842b9b142bb66ba23",
+      "snapshot": {
+        "packages/core/src/utils/internal/evidence/getFailedFacts.ts": "bd7362edc81e6f05cb882a59d33cbb6a4af89bed51e08ce3a904690204fa963c"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/evidence/getFailedFacts.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/evidence/mapEvidence.ts": {
+      "fingerprint": "1154c9e7ebe3713e0627663ff82bcf8781a99e4bac3cbb55915b2fd8c86a468a",
+      "snapshot": {
+        "packages/core/src/utils/internal/evidence/mapEvidence.ts": "35d9a9a0d4e1fa3f86d42e38c20003360d726f5ae7b7ad0ed01179da43af5144"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/evidence/mapEvidence.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/Listeners.ts": {
+      "fingerprint": "e9f4589d322e235e672559b58590fccbc30d1b51d32f37bbe7182ac21762bd7d",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/Listeners.ts": "f06bd379cfd8b2c0e648347ecb83d2ecbf0758f722f46b0994131024dcda0b11"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/Listeners.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/ValueStore.ts": {
+      "fingerprint": "2e73a26aafed69ebbd5abd8e1b1d9c0e2961a23ce00243aaf960ba1413cb8ee4",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/ValueStore.ts": "7cc7996a04161b8abbad1008cbf2f9b442e07d8ee703fa6a00af9eb8a6c897c5"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/ValueStore.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/core/src/utils/internal/runtime/NetworkRuntime.ts": {
+      "fingerprint": "8319b7746e4928b347d376d2600602170047f780bdbb0d2c954db74bab943265",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "660a33bb156bb5366bcb54112fce16d743a77f3223765bd3f87b047a8c732994"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/solid/src/primitives/edges.test.ts": {
+      "fingerprint": "0678a7908986495a2ae68f8db9261009d2647f6cb5fe137893065e7aebf40873",
+      "snapshot": {
+        "packages/solid/src/primitives/edges.test.ts": "010a652980b3e8c9f040404766f407297cd4266de2e39d2c2f96bb804bba9e3c"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/edges.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/svelte/src/utilities/edges.svelte.test.ts": {
+      "fingerprint": "0fde8d1fb591751ca128c093b0c160c279e024cdc306c359ee4249bb37d1143c",
+      "snapshot": {
+        "packages/svelte/src/utilities/edges.svelte.test.ts": "47cfe5c5260f1559acedf8c84086cf13108393ff8b82020f77569811fa29bc1a"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/edges.svelte.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/svelte/src/utils/createSelection.ts": {
+      "fingerprint": "10cc8f6b736b10f6cdbdeeab09bc0a4a19ded3939d0331ce5f2ba41450fc8b7a",
+      "snapshot": {
+        "packages/svelte/src/utils/createSelection.ts": "231a20dac809be9e8bc7fb00d29303f65835aaf7d208c906fc5a013eaa25a8cf"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/svelte/src/utils/createSelection.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/vue/src/composables/edges.test.ts": {
+      "fingerprint": "d9c19683bf21f619b52e464ac1812343f25dfb0df6b8bed34b3ee86954fbabb7",
+      "snapshot": {
+        "packages/vue/src/composables/edges.test.ts": "f0d3d472557b355b58e007e5f3f70aaeaa2fabd261d20c4197ab6b30c075816a"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/vue/src/composables/edges.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:packages/vue/src/utils/createSelection.ts": {
+      "fingerprint": "52e52be2641890f019e0685a75cbe38dd1696456bc19d7c491d34d2aab67b051",
+      "snapshot": {
+        "packages/vue/src/utils/createSelection.ts": "e17da85dcd04662d09ae06e8fbb1e7003db2849b1bf04ffff968046b03438d9d"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: packages/vue/src/utils/createSelection.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "7862b96fb9186acc8901d729340651c5c1f5be221937f32c140ff380a0af2f9f",
+      "snapshot": {
+        "scripts/mutants.mjs": "f2403c9fb49a3c2c882f8c260732b4d27e030804e578b48820873568a5c9b006"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "56a0cfb12b893132641e686fa1174989a20159f19613a8cb09d2c46d98a8fc40",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "7cdbf5f2df8d56e220209ed67e7be13026d7af148e1654be6abc81cb0a542960"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "7eeb0b6b1d8b7bd03d7adf9eb08e599873e02865f2240ac46d6dbe19884c35df",
+      "snapshot": {
+        "scripts/mutate.mjs": "f2c632391830d7f9c4a8a56b3e13ff906251676ab1c3f8f4e7b0e64773c74253"
+      },
+      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "outcome": "updated",
+      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
       ]
     }
   }
