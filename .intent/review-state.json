@@ -2664,15 +2664,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
-      "fingerprint": "7871a42c1923b536e7880b7e7dde713c9c176dd21302c4786287c88b5418cc53",
+      "fingerprint": "05e4f2f568d88853af2f510a319ab2d7847189b2744bce100a2168afccb1bfed",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "268d6424a496bd84af5bf27bd2aff78e74f2d55df81fdf565c9ee3f66d547e2e"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "9b47976cd850fbf266fb14df023258813afffffb38fac0fc62c87e49fff9d004"
       },
-      "head": "0a786740590b323da48ce213f181079923a51441",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
       "outcome": "no-change",
-      "reason": "Tests, and a comment that moved",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at 0a786740590b323da48ce213f181079923a51441"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
@@ -2964,15 +2964,15 @@
       ]
     },
     "source:packages/core/src/utils/scopes.test.ts": {
-      "fingerprint": "ead50bbe386fce430cc4f5d4865aa4cbb59aa4d7b0fc9b6f22198bd018ece91f",
+      "fingerprint": "e1205927e74f2a6805eb86d2e51a123a16727173482ffecad11e0b43da6fd157",
       "snapshot": {
-        "packages/core/src/utils/scopes.test.ts": "2793f410b3f5952f064c54a801e8f936e39960a8e127e4799cc21531e2f2c0b6"
+        "packages/core/src/utils/scopes.test.ts": "040e5b42fc82ca24504b0dd8fb588d992b74de5ff45e4987595b14706db560c6"
       },
-      "head": "0a786740590b323da48ce213f181079923a51441",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
       "outcome": "no-change",
-      "reason": "Tests, and a comment that moved",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/utils/scopes.test.ts at 0a786740590b323da48ce213f181079923a51441"
+        "Changed: packages/core/src/utils/scopes.test.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/core/src/world/createRandom.fixture.ts": {
@@ -3648,15 +3648,15 @@
       ]
     },
     "source:packages/core/src/types/internal/EndpointEnvironment.ts": {
-      "fingerprint": "e415caf486596b1000bb66ea911a78b7c128e9ebeac3c1e34d2785043e7c48fa",
+      "fingerprint": "db650da73b30e0ab04076f82d8ce92504a2d7b0ada9bad3780c78ca1f03b66bb",
       "snapshot": {
-        "packages/core/src/types/internal/EndpointEnvironment.ts": "790ba5f807c28f58bea80e33ed664c91960e97cfeee3f8c32597eaf5417dd7ce"
+        "packages/core/src/types/internal/EndpointEnvironment.ts": "633feedc2bdb17804796f2bcf36c9a7331999dd59d27800e40097b8060ffd61f"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "outcome": "no-change",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/core/src/utils/constants/network.ts": {
@@ -3744,15 +3744,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/NetworkRuntime.ts": {
-      "fingerprint": "8319b7746e4928b347d376d2600602170047f780bdbb0d2c954db74bab943265",
+      "fingerprint": "1b39d89424cadf311a2a9d5c5efc79d5037474683d4d02ba99ca5282434afcbd",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "660a33bb156bb5366bcb54112fce16d743a77f3223765bd3f87b047a8c732994"
+        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "7e48fc4e6a0215229c97a33774af671388452867b94b89442e5c6d28845899fa"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "outcome": "no-change",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/solid/src/primitives/edges.test.ts": {
