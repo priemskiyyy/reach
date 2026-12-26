@@ -408,15 +408,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "6b12764174bdd74cbe2ed55d1c06c733ec73f7b5db80d2b365c4df70fd51ae14",
+      "fingerprint": "3d0060ece5feca3594d4674cf361a0d1c15b82ac184420ae0f190fd007e52d2b",
       "snapshot": {
-        "CONTRIBUTING.md": "873bb52d4e5e2bca70cf13c0780be96c15520891d3036c3f1772ebaeef11ae74"
+        "CONTRIBUTING.md": "125f774e601504ba3638618292387acd336432636eb2ac1ecd192bae2d283f44"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "104fd61320251d2763c4c70d46d98f0a7a60ea7f",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Only the wording of CONTRIBUTING.md changed",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: CONTRIBUTING.md at 104fd61320251d2763c4c70d46d98f0a7a60ea7f"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
