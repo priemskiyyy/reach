@@ -939,3 +939,20 @@ test("T117 the answer of a read from before the background is dropped, also afte
 
   expect(reach.state.get().connection.type).toBe("cellular");
 });
+
+test("T115 a monitor that begins as the runtime runs again in the background waits for the foreground", () => {
+  const { reach, probe, api, setActivity } = createEndpointReach({
+    activity: "foreground",
+  });
+
+  reach.start().release();
+  setActivity("background");
+  reach.status.subscribe(() => {
+    if (reach.status.get().state === "running") {
+      api.monitor();
+    }
+  });
+  reach.start();
+
+  expect(probe.calls).toHaveLength(0);
+});

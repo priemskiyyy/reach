@@ -113,6 +113,8 @@ export class EndpointRegistry {
   /** The runtime stopped: every check ends and nothing waits on a timer. */
   stop = (transaction: Transaction, error: ReachError) => {
     this.#unsubscribe();
+    // Nobody tells of it any more, so the next session starts without what it was.
+    this.#lastActivity = "unknown";
     this.revoke(transaction, "runtime-stopped", error);
 
     for (const { monitor } of this.#entries.values()) {
