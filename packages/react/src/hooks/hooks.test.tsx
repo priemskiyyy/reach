@@ -1,5 +1,10 @@
 import { Reach } from "@priemskiyyy/reach";
-import type { CheckResult, ObservableValue } from "@priemskiyyy/reach";
+import type {
+  CheckResult,
+  Condition,
+  ConditionState,
+  ObservableValue,
+} from "@priemskiyyy/reach";
 import {
   createMockEndpoint,
   createMockNetwork,
@@ -360,4 +365,39 @@ test("the provider releases only its own lease", async () => {
 
   expect(network.status.get().state).toBe("running");
   own.release();
+});
+
+// A condition of the public type, written as a class.
+class Switch implements Condition {
+  #state: ConditionState = { status: "met", reasons: [] };
+  #listeners = new Set<() => void>();
+
+  get(): ConditionState {
+    return this.#state;
+  }
+
+  subscribe(listener: () => void) {
+    this.#listeners.add(listener);
+
+    return () => {
+      this.#listeners.delete(listener);
+    };
+  }
+
+  set(status: ConditionState["status"]) {
+    this.#state = { status, reasons: [] };
+    this.#listeners.forEach((listener) => listener());
+  }
+}
+
+test("useCondition follows a condition whose methods need their object", () => {
+  const condition = new Switch();
+
+  const { result } = renderHook(() =>
+    useCondition(condition, ({ status }) => status),
+  );
+
+  expect(result.current).toBe("met");
+  act(() => condition.set("unmet"));
+  expect(result.current).toBe("unmet");
 });

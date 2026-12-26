@@ -1,5 +1,5 @@
 import type { ObservableValue } from "@priemskiyyy/reach";
-import { useMemo, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { createSelection } from "src/utils/createSelection";
 
 /**
@@ -19,7 +19,7 @@ export const useSelectedValue = <TValue, TSelected>(
   isEqual: (previous: TSelected, next: TSelected) => boolean,
 ): TSelected => {
   const getSnapshot = useMemo(
-    () => createSelection(value.get, selector, isEqual),
+    () => createSelection(() => value.get(), selector, isEqual),
     [value, selector, isEqual],
   );
 
@@ -28,5 +28,11 @@ export const useSelectedValue = <TValue, TSelected>(
     [serverSnapshot, selector, isEqual],
   );
 
-  return useSyncExternalStore(value.subscribe, getSnapshot, getServerSnapshot);
+  // Asked through its object, which may need it: a hook takes any object of the type.
+  const subscribe = useCallback(
+    (listener: () => void) => value.subscribe(listener),
+    [value],
+  );
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 };
