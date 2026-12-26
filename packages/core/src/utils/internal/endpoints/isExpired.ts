@@ -12,12 +12,20 @@ export const isExpired = (
   staleAfter: number,
   clock: ReachClock,
 ) => {
-  const monotonicElapsed = clock.monotonic() - completion.monotonic;
-  const wallElapsed = clock.now() - completion.wall;
+  const monotonic = clock.monotonic();
+  const wall = clock.now();
 
-  if (Math.max(monotonicElapsed, wallElapsed) >= staleAfter) {
+  // Added as the timer of the expiry adds it: a difference can round to just below `staleAfter` when that timer fires.
+  if (monotonic >= completion.monotonic + staleAfter) {
     return true;
   }
+
+  if (wall >= completion.wall + staleAfter) {
+    return true;
+  }
+
+  const monotonicElapsed = monotonic - completion.monotonic;
+  const wallElapsed = wall - completion.wall;
 
   return Math.abs(wallElapsed - monotonicElapsed) > CLOCK_SKEW_TOLERANCE;
 };
