@@ -556,7 +556,7 @@ export class NetworkRuntime<TNative> {
     this.#run(
       session,
       {
-        facts: this.#getAdoptedFacts(pending),
+        facts: this.#getAdoptedFacts(pending, capabilities),
         capabilities,
         native: source.native,
         refresh: source.refresh ?? null,
@@ -596,7 +596,10 @@ export class NetworkRuntime<TNative> {
     this.#hooks.onAdopt();
   }
 
-  #getAdoptedFacts(pending: SourceIntake | null): NetworkFacts {
+  #getAdoptedFacts(
+    pending: SourceIntake | null,
+    capabilities: NetworkCapabilities,
+  ): NetworkFacts {
     if (pending === null) {
       return UNKNOWN_NETWORK_STATE;
     }
@@ -606,7 +609,11 @@ export class NetworkRuntime<TNative> {
     }
 
     if (pending.kind === "error") {
-      return getFailedFacts(UNKNOWN_NETWORK_STATE, pending.reason);
+      return getFailedFacts(
+        UNKNOWN_NETWORK_STATE,
+        pending.reason,
+        capabilities,
+      );
     }
 
     if (pending.kind === "gap") {
@@ -810,7 +817,11 @@ export class NetworkRuntime<TNative> {
 
   // Recorded once published, so a listener of the event reads after the error.
   #applyError(session: RuntimeSession, state: NetworkState, reason: string) {
-    const facts = getFailedFacts(state, reason);
+    const facts = getFailedFacts(
+      state,
+      reason,
+      this.capabilities.get() ?? UNAVAILABLE_CAPABILITIES,
+    );
 
     if (!isSameFacts(state, facts)) {
       this.#publish(facts, state.generation + 1);
