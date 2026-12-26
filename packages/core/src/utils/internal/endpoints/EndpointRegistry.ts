@@ -112,12 +112,23 @@ export class EndpointRegistry {
 
   /** The runtime stopped: every check ends and nothing waits on a timer. */
   stop = (transaction: Transaction, error: ReachError) => {
-    this.#unsubscribe();
+    const subscriptions = this.#subscriptions;
+
+    this.#subscriptions = [];
+    // Nobody tells of it any more, so the next session starts without what it was.
+    this.#lastActivity = "unknown";
     this.revoke(transaction, "runtime-stopped", error);
 
     for (const { monitor } of this.#entries.values()) {
       monitor.pause();
     }
+
+    // The application's own code, which may start the next session, so it runs once this one has ended.
+    transaction.after(() => {
+      for (const unsubscribe of subscriptions) {
+        isolate(unsubscribe, this.#environment.reportCleanupError);
+      }
+    });
   };
 
   close = () => {
@@ -176,12 +187,17 @@ export class EndpointRegistry {
         continue;
       }
 
-      this.#subscribe(scope, () => {
-        const { reading, changed } = record.reconcileScope();
+      let { key } = record.reconcileScope();
 
-        if (!changed) {
+      this.#subscribe(scope, () => {
+        const reading = record.reconcileScope();
+
+        // Compared with the last key told here: a read or a check may have applied the new one already.
+        if (reading.key === key) {
           return;
         }
+
+        key = reading.key;
 
         // Losing the key ends checks; only a new key is something to check.
         if (reading.key === null) {
@@ -205,20 +221,26 @@ export class EndpointRegistry {
 
   // The application's own observable: one whose subscribe throws is reported, and every read still reconciles.
   #subscribe(source: ObservableValue<unknown>, listener: () => void) {
-    try {
-      this.#subscriptions.push(source.subscribe(listener));
-    } catch (error) {
-      this.#environment.reportListenerError(error);
+    // The source before this one may have ended the session.
+    if (!this.#environment.network.isRunning()) {
+      return;
     }
-  }
 
-  #unsubscribe() {
     const subscriptions = this.#subscriptions;
 
-    this.#subscriptions = [];
+    try {
+      const unsubscribe = source.subscribe(listener);
 
-    for (const unsubscribe of subscriptions) {
-      isolate(unsubscribe, this.#environment.reportCleanupError);
+      // A source that calls back while it is subscribed may have ended the session, whose cleanups have run.
+      if (subscriptions !== this.#subscriptions) {
+        isolate(unsubscribe, this.#environment.reportCleanupError);
+
+        return;
+      }
+
+      subscriptions.push(unsubscribe);
+    } catch (error) {
+      this.#environment.reportListenerError(error);
     }
   }
 
@@ -251,7 +273,7 @@ export class EndpointRegistry {
     network.advanceGeneration();
 
     // A refresh that fails has already put its failure into the state.
-    network.refresh().catch(() => {});
+    network.reread().catch(() => {});
 
     for (const { monitor } of this.#entries.values()) {
       monitor.offer("foreground");

@@ -17,9 +17,13 @@ export type EndpointEnvironment = {
     whenRunning: (signal?: AbortSignal) => Promise<void>;
     advanceGeneration: () => void;
     refresh: () => Promise<RefreshResult>;
+    /** Like `refresh`, but never satisfied by a read that began before this call. */
+    reread: () => Promise<RefreshResult>;
   };
   /** Checks physically running, abandoned ones included, and the most allowed. */
   capacity: { outstanding: number; detached: number; max: number };
+  /** Hears each slot that an abandoned check gives back. */
+  freed: Listeners;
   nextCheckId: () => number;
   record: (type: ReachDiagnosticEventType, details?: DiagnosticDetails) => void;
   /** Marks the diagnostic snapshot outdated after a change no event records. */

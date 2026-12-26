@@ -21,12 +21,13 @@ export const UNAVAILABLE_EVIDENCE: Exclude<Evidence, { status: "current" }> =
   });
 
 /** Evidence for a fact the source cannot observe at all. */
-export const UNSUPPORTED_EVIDENCE: Evidence = Object.freeze({
-  status: "unsupported",
-  basis: "none",
-  receivedAt: null,
-  reason: "unsupported",
-});
+export const UNSUPPORTED_EVIDENCE: Exclude<Evidence, { status: "current" }> =
+  Object.freeze({
+    status: "unsupported",
+    basis: "none",
+    receivedAt: null,
+    reason: "unsupported",
+  });
 
 /**
  * Every fact unknown and unobserved: each Reach's first snapshot, and the one

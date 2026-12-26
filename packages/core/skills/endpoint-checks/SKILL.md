@@ -486,7 +486,7 @@ A check that depends on the signed-in user, without `scope`, keeps the previous 
 
 ### MEDIUM: Checks that ignore their signal
 
-A check whose client ignores `signal` keeps running after Reach stops waiting. It holds one of `maxOutstandingChecks` (4) until it settles, and enough of them make the next check reject with `CAPACITY_EXHAUSTED`. `diagnostics.get().checks.detached` counts them. Pass the signal to your client. Source: docs/troubleshooting.md#why-did-capacity-become-exhausted-after-ignored-aborts.
+A check whose client ignores `signal` keeps running after Reach stops waiting. It holds one of `maxOutstandingChecks` (4) until it settles, and enough of them make the next check reject with `CAPACITY_EXHAUSTED`. A monitor skips instead, and its trigger is offered once more when such a check settles. `diagnostics.get().checks.detached` counts them. Pass the signal to your client. Source: docs/troubleshooting.md#why-did-capacity-become-exhausted-after-ignored-aborts.
 
 ## Completion
 

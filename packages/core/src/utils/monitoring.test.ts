@@ -1,8 +1,14 @@
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
+import { createObservation } from "src/mock/createObservation";
 import { createTestClock } from "src/mock/createTestClock";
 import { observed } from "src/mock/observed";
 import type { ObservationInput } from "src/mock/types/ObservationInput";
+import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
+import type { Activity } from "src/types/Activity";
+import type { ProbeContext } from "src/types/ProbeContext";
+import type { ProbeResult } from "src/types/ProbeResult";
+import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_CELLULAR,
@@ -827,4 +833,206 @@ test("a change of internet status alone neither revokes a fresh result nor trigg
     freshness: "fresh",
   });
   expect(probe.calls).toHaveLength(1);
+});
+
+test("T117 a return to the foreground reads the source again although an older refresh is unanswered", async () => {
+  const { reach, mock, setActivity } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  reach.start();
+
+  const before = reach.refresh();
+
+  setActivity("background");
+  setActivity("foreground");
+
+  expect(mock.stats().refreshes).toBe(2);
+
+  mock.resolveRefresh(CONNECTED_WIFI);
+  mock.resolveRefresh(CONNECTED_WIFI);
+  await before;
+});
+
+test("T117 a refresh whose deadline passed during the suspension does not stand in for the read of the return", async () => {
+  const { reach, mock, setActivity, clock } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  reach.start();
+  reach.refresh().catch(() => {});
+  setActivity("background");
+  clock.skip(60_000);
+  setActivity("foreground");
+  clock.runDue();
+  await settle();
+
+  expect(mock.stats().refreshes).toBe(2);
+  expect(reach.state.get().evidence["connection.status"].status).toBe(
+    "current",
+  );
+});
+
+test("T044 T117 who waits for a refresh across the background gets the read of the return, and not the one before", async () => {
+  const { reach, mock, setActivity } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  reach.start();
+
+  const before = reach.refresh();
+
+  setActivity("background");
+  setActivity("foreground");
+  mock.resolveRefresh(CONNECTED_CELLULAR);
+  await settle();
+
+  expect(reach.state.get().connection.type).toBe("wifi");
+  expect(reach.status.get()).toEqual({ state: "running", refreshing: true });
+
+  mock.resolveRefresh(CONNECTED_WIFI);
+
+  expect((await before).state.connection.type).toBe("wifi");
+  expect(reach.status.get()).toEqual({ state: "running", refreshing: false });
+});
+
+test("T117 the answer of a read from before the background is dropped, also after the read of the return", async () => {
+  const contexts: ((type: "wifi" | "cellular") => void)[] = [];
+  const activity = new ValueStore<Activity>("foreground");
+
+  const reach = new Reach({
+    clock: createTestClock(),
+    activity: activity.observable,
+    adapter: {
+      name: "slow",
+      available: () => true,
+      open: () => ({
+        native: null,
+        capabilities: MOCK_CAPABILITIES,
+        refresh: ({ emit }) =>
+          new Promise((resolve) => {
+            contexts.push((type) => {
+              emit(
+                createObservation({
+                  connection: { type: observed(type, "native-path") },
+                }),
+              );
+              resolve();
+            });
+          }),
+      }),
+    },
+  });
+
+  reach.start();
+
+  const refreshing = reach.refresh();
+
+  activity.update("background");
+  activity.update("foreground");
+  contexts[1]?.("cellular");
+  await refreshing;
+  contexts[0]?.("wifi");
+
+  expect(reach.state.get().connection.type).toBe("cellular");
+});
+
+test("T115 a monitor that begins as the runtime runs again in the background waits for the foreground", () => {
+  const { reach, probe, api, setActivity } = createEndpointReach({
+    activity: "foreground",
+  });
+
+  reach.start().release();
+  setActivity("background");
+  reach.status.subscribe(() => {
+    if (reach.status.get().state === "running") {
+      api.monitor();
+    }
+  });
+  reach.start();
+
+  expect(probe.calls).toHaveLength(0);
+});
+
+// A well-behaved client: it rejects as soon as its signal aborts, as fetch does.
+const createClient = () => {
+  const calls: ProbeContext[] = [];
+
+  return {
+    calls,
+    check: (context: ProbeContext) => {
+      calls.push(context);
+
+      return new Promise<ProbeResult>((_, reject) => {
+        context.signal.addEventListener("abort", () =>
+          reject(new Error("aborted")),
+        );
+      });
+    },
+  };
+};
+
+test("T112 a network change checks every monitored endpoint again whose client honors abort", async () => {
+  const mock = createMockNetwork({ initial: CONNECTED_WIFI });
+  const clock = createTestClock();
+  const [a, b, c] = [createClient(), createClient(), createClient()];
+
+  const reach = new Reach({
+    adapter: mock.adapter,
+    clock,
+    endpoints: {
+      a: { check: a.check, staleAfter: 30_000 },
+      b: { check: b.check, staleAfter: 30_000 },
+      c: { check: c.check, staleAfter: 30_000 },
+    },
+  });
+
+  reach.start();
+  reach.endpoint("a").monitor();
+  reach.endpoint("b").monitor();
+  reach.endpoint("c").monitor();
+  clock.advance(1_500);
+  mock.emit(CONNECTED_CELLULAR);
+  await settle();
+  clock.advance(1_400);
+  await settle();
+
+  expect(reach.diagnostics.get().checks).toEqual({
+    outstanding: 3,
+    detached: 0,
+  });
+  expect([a, b, c].map(({ calls }) => calls.length)).toEqual([2, 2, 2]);
+});
+
+test("T123 a slot that comes back after the last monitor left starts nothing, and each skip starts one check at most", async () => {
+  const { reach, probe, api, clock } = createEndpointReach({
+    endpoint: { timeout: 1_000 },
+    maxOutstandingChecks: 1,
+  });
+
+  reach.start();
+
+  const stop = api.monitor();
+
+  clock.advance(1_000);
+  stop();
+
+  const again = api.monitor();
+
+  again();
+  probe.pass();
+  await settle();
+
+  expect(probe.calls).toHaveLength(1);
+
+  api.monitor();
+  clock.advance(1_000);
+  probe.pass();
+  await settle();
+  clock.advance(60_000);
+
+  expect(probe.calls).toHaveLength(2);
 });

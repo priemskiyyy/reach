@@ -889,3 +889,104 @@ test("a refresh that reports twice keeps its first report and its outcome", asyn
     state: { connection: { type: "wifi" } },
   });
 });
+
+test("T025 T046 a first read that fails leaves a fact the source never observes unsupported", () => {
+  const mock = createMockNetwork({
+    capabilities: {
+      ...MOCK_CAPABILITIES,
+      "cost.metered": { support: "unsupported" },
+    },
+  });
+
+  const reach = new Reach({ adapter: mock.adapter, clock: createTestClock() });
+
+  reach.start();
+  mock.reserve().reportError(new Error("read failed"));
+
+  expect(reach.state.get().evidence["connection.status"].status).toBe("error");
+  expect(reach.state.get().evidence["cost.metered"].status).not.toBe("error");
+});
+
+test("T025 T046 a failed refresh makes only the facts the source observes errors", async () => {
+  const mock = createMockNetwork({
+    refresh: "held",
+    capabilities: {
+      ...MOCK_CAPABILITIES,
+      "cost.metered": { support: "unsupported" },
+    },
+  });
+
+  const reach = new Reach({ adapter: mock.adapter, clock: createTestClock() });
+
+  reach.start();
+
+  const refreshing = reach.refresh();
+
+  mock.rejectRefresh(new Error("read failed"));
+  await refreshing.catch(() => {});
+
+  expect(reach.condition({ metered: false }).get().reasons[0]?.code).not.toBe(
+    "source-error",
+  );
+});
+
+test("T025 T046 a source that fails while it opens leaves what it never observes unsupported", () => {
+  const reach = new Reach({
+    clock: createTestClock(),
+    adapter: {
+      name: "failing",
+      available: () => true,
+      open: (context) => {
+        context.reportError(new Error("read failed"));
+
+        return {
+          native: null,
+          capabilities: {
+            ...MOCK_CAPABILITIES,
+            "cost.metered": { support: "unsupported" },
+          },
+        };
+      },
+    },
+  });
+
+  reach.start();
+
+  expect(reach.state.get().evidence["internet.status"].status).toBe("error");
+  expect(reach.state.get().evidence["cost.metered"]).toMatchObject({
+    status: "unsupported",
+    reason: "unsupported",
+  });
+});
+
+test("T044 a refresh whose answer the source also told its listeners has updated the state, or left it unchanged", async () => {
+  let current = CONNECTED_WIFI;
+  const mock = createMockNetwork({ initial: CONNECTED_WIFI });
+
+  const reach = new Reach({
+    clock: createTestClock(),
+    adapter: {
+      ...mock.adapter,
+      open: (context) => ({
+        native: { session: 1 },
+        capabilities: MOCK_CAPABILITIES,
+        refresh: ({ emit }) => {
+          context.emit(createObservation(current));
+          emit(createObservation(current));
+        },
+      }),
+    },
+  });
+
+  reach.start();
+
+  expect((await reach.refresh()).status).toBe("updated");
+  expect((await reach.refresh()).status).toBe("unchanged");
+
+  current = CONNECTED_CELLULAR;
+
+  const { status, state } = await reach.refresh();
+
+  expect(status).toBe("updated");
+  expect(state.connection.type).toBe("cellular");
+});

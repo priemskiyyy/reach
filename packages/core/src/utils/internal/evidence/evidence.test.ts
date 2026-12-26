@@ -1,5 +1,6 @@
 import { createObservation } from "src/mock/createObservation";
 import { observed } from "src/mock/observed";
+import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
 import {
   NETWORK_FIELDS,
   UNKNOWN_NETWORK_STATE,
@@ -171,7 +172,7 @@ test("failed facts turn every observable fact into an error, never offline", () 
     1_000,
   );
 
-  const failed = getFailedFacts(facts, "source-error");
+  const failed = getFailedFacts(facts, "source-error", MOCK_CAPABILITIES);
 
   expect(failed.internet.status).toBe("unknown");
   expect(failed.evidence["internet.status"]).toMatchObject({

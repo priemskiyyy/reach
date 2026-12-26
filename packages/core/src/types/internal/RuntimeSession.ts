@@ -4,6 +4,8 @@ import type { ResourceScope } from "src/utils/internal/runtime/ResourceScope";
 
 export type RefreshFlight = {
   promise: Promise<RefreshResult>;
+  /** Asks the source once more for the same callers, who get that answer instead of the one under way. */
+  restart: () => void;
   /** Ends the refresh with the session: its signal aborts, its deadline goes, and its callers learn why. */
   cancel: (error: unknown) => void;
 };

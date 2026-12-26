@@ -5,7 +5,7 @@ disposes the Reach, and it starts no endpoint monitor.
 @example `<ReachProvider {network} start><Application /></ReachProvider>`
 -->
 <script lang="ts">
-  import { setContext } from "svelte";
+  import { setContext, untrack } from "svelte";
   import type { ReachNetwork } from "../types/ReachNetwork.js";
   import type { ReachProviderProps } from "../types/ReachProviderProps.js";
   import type { ReadableValue } from "../types/ReadableValue.js";
@@ -25,7 +25,10 @@ disposes the Reach, and it starts no endpoint monitor.
       return;
     }
 
-    return props.network.start().release;
+    const { network } = props;
+
+    // Starting reads the application's scope and activity, whose state is not what the lease depends on.
+    return untrack(() => network.start()).release;
   });
 </script>
 

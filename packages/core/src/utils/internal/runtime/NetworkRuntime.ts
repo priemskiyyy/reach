@@ -222,6 +222,17 @@ export class NetworkRuntime<TNative> {
     });
   };
 
+  /** Reads the source from now on: a read that is under way began before, and says nothing about now. */
+  reread = (): Promise<RefreshResult> => {
+    const ownership = this.#ownership;
+
+    if (ownership.state === "RUNNING") {
+      ownership.session.refresh?.restart();
+    }
+
+    return this.refresh();
+  };
+
   /** Starts a new network generation without a source report, such as on a return to the foreground. */
   advanceGeneration = () => {
     if (!this.isRunning()) {
@@ -556,7 +567,7 @@ export class NetworkRuntime<TNative> {
     this.#run(
       session,
       {
-        facts: this.#getAdoptedFacts(pending),
+        facts: this.#getAdoptedFacts(pending, capabilities),
         capabilities,
         native: source.native,
         refresh: source.refresh ?? null,
@@ -596,7 +607,10 @@ export class NetworkRuntime<TNative> {
     this.#hooks.onAdopt();
   }
 
-  #getAdoptedFacts(pending: SourceIntake | null): NetworkFacts {
+  #getAdoptedFacts(
+    pending: SourceIntake | null,
+    capabilities: NetworkCapabilities,
+  ): NetworkFacts {
     if (pending === null) {
       return UNKNOWN_NETWORK_STATE;
     }
@@ -606,7 +620,11 @@ export class NetworkRuntime<TNative> {
     }
 
     if (pending.kind === "error") {
-      return getFailedFacts(UNKNOWN_NETWORK_STATE, pending.reason);
+      return getFailedFacts(
+        UNKNOWN_NETWORK_STATE,
+        pending.reason,
+        capabilities,
+      );
     }
 
     if (pending.kind === "gap") {
@@ -810,7 +828,11 @@ export class NetworkRuntime<TNative> {
 
   // Recorded once published, so a listener of the event reads after the error.
   #applyError(session: RuntimeSession, state: NetworkState, reason: string) {
-    const facts = getFailedFacts(state, reason);
+    const facts = getFailedFacts(
+      state,
+      reason,
+      this.capabilities.get() ?? UNAVAILABLE_CAPABILITIES,
+    );
 
     if (!isSameFacts(state, facts)) {
       this.#publish(facts, state.generation + 1);
@@ -884,13 +906,27 @@ export class NetworkRuntime<TNative> {
   #startRefresh(
     session: RuntimeSession,
     refresh: (request: RefreshRequest) => void | Promise<void>,
+    result = createDeferred<RefreshResult>(),
   ): RefreshFlight {
-    const result = createDeferred<RefreshResult>();
     const controller = new AbortController();
     const sequence = this.#reserve(session);
 
+    const { revision } = this.state.get();
+
+    const readChange = () =>
+      this.state.get().revision === revision ? "unchanged" : "updated";
+
+    let isReplaced = false;
+
     const flight: RefreshFlight = {
       promise: result.promise,
+      restart: () => {
+        isReplaced = true;
+        session.refresh = null;
+        cancelDeadline();
+        this.#startRefresh(session, refresh, result);
+        controller.abort();
+      },
       cancel: (error) => {
         controller.abort();
         cancelDeadline();
@@ -947,19 +983,31 @@ export class NetworkRuntime<TNative> {
     };
 
     const emit = (observation: NetworkObservation) => {
-      const { revision } = this.state.get();
-
-      // The refresh's one place in the order keeps its first report; a second is discarded.
-      if (!this.#intakeObservation(session, sequence, observation)) {
-        if (outcome === "none") {
-          outcome = "superseded";
-        }
+      // Another read took over, and its answer is the one that counts.
+      if (isReplaced) {
+        this.#hooks.record("observation-discarded", { reason: "obsolete" });
 
         return;
       }
 
-      outcome =
-        this.state.get().revision === revision ? "unchanged" : "updated";
+      const facts = readObservation(observation, this.#clock.now());
+
+      // The refresh's one place in the order keeps its first report; a second is discarded.
+      if (this.#intake(session, { kind: "observation", sequence, facts })) {
+        outcome = readChange();
+
+        return;
+      }
+
+      if (outcome !== "none") {
+        return;
+      }
+
+      // NetInfo tells its listeners what a refresh read before the refresh itself answers. A newer
+      // report that says the same is that answer, and has overtaken nothing.
+      outcome = isSameFacts(this.state.get(), facts)
+        ? readChange()
+        : "superseded";
     };
 
     const cancelDeadline = this.#clock.setTimer(() => {

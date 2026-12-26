@@ -1,4 +1,10 @@
-import { createComponent, createEffect, createMemo, onCleanup } from "solid-js";
+import {
+  createComponent,
+  createEffect,
+  createMemo,
+  onCleanup,
+  untrack,
+} from "solid-js";
 import { ReachContext } from "src/context/ReachContext";
 import type { ReachProviderProps } from "src/types/ReachProviderProps";
 
@@ -17,19 +23,24 @@ import type { ReachProviderProps } from "src/types/ReachProviderProps";
  * ```
  */
 export const ReachProvider = (props: ReachProviderProps) => {
+  // Memos, so a prop that is computed again to the same value keeps the lease.
+  const network = createMemo(() => props.network);
+  const isStarting = createMemo(() => props.start === true);
+
   // Effects never run on the server, so only a mounted provider holds a lease.
   createEffect(() => {
-    if (!props.start) {
+    if (!isStarting()) {
       return;
     }
 
-    const lease = props.network.start();
+    const reach = network();
 
-    onCleanup(lease.release);
+    // Starting reads the application's scope and activity, whose signals are not what the lease depends on.
+    onCleanup(untrack(() => reach.start()).release);
   });
 
   return createComponent(ReachContext.Provider, {
-    value: createMemo(() => props.network),
+    value: network,
     get children() {
       return props.children;
     },

@@ -1,6 +1,7 @@
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
+import type { EndpointDefinition } from "src/types/EndpointDefinition";
 import type { MonitorTrigger } from "src/types/MonitorTrigger";
 import type { ReachDiagnosticEvent } from "src/types/ReachDiagnosticEvent";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
@@ -433,4 +434,201 @@ test("a check is never sent for a key a listener already replaced", async () => 
 
   await expect(checks[0]).rejects.toMatchObject({ code: "SUPERSEDED" });
   expect(probe.calls).toHaveLength(1);
+});
+
+test("T130 a result for the old key is never accepted, also from a scope that tells nobody", async () => {
+  let key = "ada";
+
+  // Reach rethrows the subscribe failure asynchronously, which is not this test's subject.
+  const rethrown = vi
+    .spyOn(globalThis, "queueMicrotask")
+    .mockImplementation(() => {});
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    // The runtime supports this source: it reports the failure and reads the key itself.
+    scope: {
+      get: () => key,
+      subscribe: () => {
+        throw new Error("no notifications");
+      },
+    },
+  });
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock: createTestClock(),
+    endpoints: { api: probe.definition },
+  });
+
+  reach.start();
+
+  const checking = reach.endpoint("api").check();
+
+  key = "bob";
+  probe.pass();
+
+  try {
+    await expect(checking).rejects.toMatchObject({ code: "SUPERSEDED" });
+  } finally {
+    rethrown.mockRestore();
+  }
+});
+
+test("T133 a new key is checked although a listener that heard it first gave its own check up", async () => {
+  const account = new ValueStore<string | null>("ada");
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: account.observable,
+    monitoring: { on: ["scope-change"] },
+  });
+
+  const clock = createTestClock();
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+  const screen = new AbortController();
+
+  // Subscribed before the runtime starts, so it hears a new key before the registry does.
+  api.state.subscribe(() => {
+    if (account.get() === "bob" && !screen.signal.aborted) {
+      api.check({ signal: screen.signal }).catch(() => {});
+    }
+  });
+  reach.start();
+  api.monitor();
+
+  // Ada's result, so that the new key changes the state at once.
+  api.check();
+  probe.pass();
+  await settle();
+  clock.advance(2_000);
+
+  account.update("bob");
+  screen.abort();
+  clock.advance(10_000);
+  await settle();
+
+  expect(api.state.get().lastAttempt?.status).not.toBe("aborted");
+});
+
+test("T130 T133 a scope that tells its new key late still triggers one check for it", async () => {
+  let key = "ada";
+
+  let tell = () => {};
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    monitoring: { on: ["scope-change"] },
+    scope: {
+      get: () => key,
+      subscribe: (listener) => {
+        tell = listener;
+
+        return () => {};
+      },
+    },
+  });
+
+  const clock = createTestClock();
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+
+  reach.start();
+  api.monitor();
+
+  const checking = api.check();
+
+  key = "bob";
+  probe.pass();
+  await expect(checking).rejects.toMatchObject({ code: "SUPERSEDED" });
+
+  tell();
+  tell();
+  clock.advance(10_000);
+
+  expect(probe.calls.map(({ context }) => context.scope)).toEqual([
+    "ada",
+    "bob",
+  ]);
+});
+
+test("T110 a scope cleanup that starts again keeps the start check of its new session", async () => {
+  let restart = () => {};
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: { get: () => "ada", subscribe: () => () => restart() },
+    monitoring: { interval: 5_000, allowWithoutActivity: true },
+  });
+
+  const clock = createTestClock();
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+
+  api.monitor();
+
+  const lease = reach.start();
+
+  probe.pass();
+  await settle();
+  clock.advance(2_000);
+
+  restart = () => {
+    restart = () => {};
+
+    reach.start();
+  };
+
+  lease.release();
+
+  expect(reach.status.get().state).toBe("running");
+  expect(probe.calls).toHaveLength(2);
+  expect(api.state.get().lastAttempt?.status).toBe("running");
+});
+
+test("T160 a source that ends everything while it is subscribed keeps no listener", () => {
+  const listeners = new Set<() => void>();
+
+  const endpoint: EndpointDefinition = {
+    check: () => ({ verdict: "pass", response: "received" }),
+    staleAfter: 30_000,
+    scope: {
+      get: () => "ada",
+      subscribe: (listener) => {
+        listeners.add(listener);
+        reach.dispose();
+
+        return () => listeners.delete(listener);
+      },
+    },
+  };
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock: createTestClock(),
+    endpoints: { first: endpoint, second: endpoint },
+  });
+
+  reach.start();
+
+  expect(listeners.size).toBe(0);
 });

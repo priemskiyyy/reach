@@ -212,7 +212,7 @@ export const confirmNetwork = async () => {
 - `refresh()` asks the source to read again, shared among concurrent callers. It never checks an endpoint.
 - It resolves with a status:
   - `updated` or `unchanged`;
-  - `superseded`, when a newer report won;
+  - `superseded`, when a newer report that says something else won;
   - `unsupported`, when the source cannot refresh.
 - It waits up to `timeouts.refresh`, and a caller can abort its own wait with `refresh({ signal })`. It rejects with `NOT_STARTED` while no lease holds the runtime.
 - A refresh that fails or times out marks every fact the source supports as `error` until the next good report, unless a newer report arrived while it ran.

@@ -1,4 +1,5 @@
 import type { ObservableValue } from "@priemskiyyy/reach";
+import { untrack } from "svelte";
 import type { ReadableValue } from "../../types/ReadableValue.js";
 import { createSelection } from "../../utils/createSelection.js";
 
@@ -27,10 +28,16 @@ export const useSelectedValue = <TValue, TSelected>(
   $effect(() => {
     const current = source;
 
-    snapshot = current.get();
+    // What the source reads while it is asked belongs to the source, and is no reason to subscribe again.
+    return untrack(() => {
+      // Subscribed before the read, so a change that the subscription brings is not missed.
+      const unsubscribe = current.subscribe(() => {
+        snapshot = current.get();
+      });
 
-    return current.subscribe(() => {
       snapshot = current.get();
+
+      return unsubscribe;
     });
   });
 

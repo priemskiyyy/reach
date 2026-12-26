@@ -5,6 +5,7 @@ import {
   createSignal,
   onCleanup,
   onMount,
+  untrack,
 } from "solid-js";
 import type { Accessor } from "solid-js";
 
@@ -30,11 +31,18 @@ export const useSelectedValue = <TValue, TSelected>(
 
   // Solid claims server markup as it is while hydrating, so the value reads the server snapshot until mounted.
   onMount(() => {
+    // Read here too, because the effect below runs after the mount hooks of the component.
+    setSnapshot(() => source().get());
+
     createEffect(() => {
       const current = source();
 
-      setSnapshot(() => current.get());
-      onCleanup(current.subscribe(() => setSnapshot(() => current.get())));
+      // What the source reads while it is asked belongs to the source, and is no reason to subscribe again.
+      untrack(() => {
+        // Subscribed before the read, so a change that the subscription brings is not missed.
+        onCleanup(current.subscribe(() => setSnapshot(() => current.get())));
+        setSnapshot(() => current.get());
+      });
     });
   });
 

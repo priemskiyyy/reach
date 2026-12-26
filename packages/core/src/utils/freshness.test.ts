@@ -2,7 +2,11 @@ import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import { Reach } from "src/utils/Reach";
-import { CONNECTED_WIFI, createEndpointReach } from "src/utils/Reach.fixture";
+import {
+  CONNECTED_WIFI,
+  createEndpointReach,
+  settle,
+} from "src/utils/Reach.fixture";
 import { expect, test, vi } from "vitest";
 
 test("T081 a pass expires on its own and observers hear about it", async () => {
@@ -175,4 +179,29 @@ test("releasing the runtime makes the endpoint's result stale and never checks a
   });
   expect(probe.calls).toHaveLength(1);
   expect(clock.pendingTimers()).toBe(0);
+});
+
+test("T082 a listener hears a result expire whatever the origin of the clock", async () => {
+  const probe = createMockEndpoint({ staleAfter: 30_000 });
+  const clock = createTestClock({ now: 1_000, monotonic: 59_246.9 });
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const heard: string[] = [];
+  const { available } = reach.endpoint("api");
+
+  available.subscribe(() => heard.push(available.get().status));
+  reach.start();
+  reach.endpoint("api").check();
+  probe.pass();
+  await settle();
+  clock.advance(30_000);
+  clock.advance(10_000);
+
+  expect(available.get().status).toBe("unknown");
+  expect(heard).toEqual(["met", "unknown"]);
 });
