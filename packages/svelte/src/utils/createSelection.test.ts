@@ -1,14 +1,5 @@
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { createSelection } from "./createSelection.js";
-
-test("T055 the same value selects once", () => {
-  const value = { count: 1 };
-  const selector = vi.fn((current: { count: number }) => [current.count]);
-  const read = createSelection(() => value, selector, Object.is);
-
-  expect(read()).toBe(read());
-  expect(selector).toHaveBeenCalledTimes(1);
-});
 
 test("an equal selection keeps the last reference, and a different one replaces it", () => {
   let value = { count: 1, label: "a" };

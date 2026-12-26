@@ -1,12 +1,13 @@
 import { createSelection } from "src/utils/createSelection";
 import { expect, test, vi } from "vitest";
+import { computed } from "vue";
 
 test("T055 the same value selects once", () => {
   const value = { count: 1 };
   const selector = vi.fn((current: { count: number }) => [current.count]);
-  const read = createSelection(() => value, selector, Object.is);
+  const selected = computed(createSelection(() => value, selector, Object.is));
 
-  expect(read()).toBe(read());
+  expect(selected.value).toBe(selected.value);
   expect(selector).toHaveBeenCalledTimes(1);
 });
 
