@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change. It builds every package, typechecks, lints, runs the lint rule probes, typechecks every documentation snippet, checks formatting and runs every test. `pnpm check:release` adds the documentation site, the release metadata, the packed consumer and the examples' builds, and is what a release must pass.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change. It builds every package, runs every test, and then side by side the type checks, the linters, the lint rule probes, the documentation snippets, the formatting, the skills, the bundle sizes and the release metadata. It ends with one line that says what failed. `pnpm check:release` adds the documentation site, the packed consumer and the examples' builds, and is what a release must pass.
 
 ## Layout
 
@@ -13,7 +13,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/tanstack-query`: the bridge to TanStack Query's online manager.
 - `examples/`: Darkroom, the example app. `shared` holds its domain, the simulated phone and API and the Tailwind recipes; `react` is the web tour, `expo` the React Native app, and `server` the fixture API the Expo app checks. `pnpm dev` starts the tour, and `pnpm test:examples` drives it in Chromium.
 - `docs/`: the documentation site, built with VitePress: the guides, the decision record and the internals. `pnpm dev:docs` serves it, and `pnpm build:docs` then `pnpm verify:docs` checks every page, link, anchor and description. A new page goes in the sidebar in `docs/.vitepress/config.ts`.
-- `scripts/`: the checks beyond the tests. `verify-lint-rules.mjs` proves each lint rule still rejects what it was written for, `verify-snippets.mjs` typechecks every `ts` and `tsx` example in the READMEs, docs and skills against the built packages, `verify-packages.mjs` installs the packed tarballs into a consumer with the framework peers and no native SDKs, and `measure-size.mjs` holds every entry to its gzipped budget. Each has been probed with a deliberately broken input, so keep that habit when changing one.
+- `tools/typescript-7`: the second compiler. `pnpm lint:typescript` checks everything on TypeScript 6 and 7.
+- `scripts/`: the checks beyond the tests. `check.mjs` runs them, `verify-no-any.mjs` finds an `any` that TypeScript inferred and nobody wrote, `verify-lint-rules.mjs` proves each lint rule still rejects what it was written for, `verify-snippets.mjs` typechecks every `ts` and `tsx` example in the READMEs, docs and skills against the built packages, `verify-packages.mjs` installs the packed tarballs into a consumer with the framework peers and no native SDKs, and compiles it on TypeScript 5.8, 6 and 7 with `exactOptionalPropertyTypes` on and off, and `measure-size.mjs` holds every entry to its gzipped budget. Each has been probed with a deliberately broken input, so keep that habit when changing one.
 
 Runtime owners and helpers live in `utils/`, constants in `utils/constants/`, and shared contracts in `types/`, one type per file. Internal code belongs in each folder's `internal/` directory, so `utils/internal/` holds the helpers no consumer may import. The mock adapter lives in `mock/` and the conformance suite in `testing/`. Package roots export the supported public API explicitly, and no other file is a barrel. An adapter keeps its factory in `src/<name>.ts`, its mapping in `utils/`, and the provider's names and declared capabilities in `utils/constants/`.
 
@@ -39,7 +40,7 @@ A network adapter maps one source's reports onto field observations and nothing 
 
 `pnpm test:unit` runs one vitest project per package, each with a `src` alias onto its own source. Tests sit beside their sources and are named after the specification case they prove, such as `T041`. The specification is a private design document, so a `T` number refers to a case in it that you cannot open, and it is kept for traceability: the test's name still says what it proves. A new test is watched failing once before it is trusted: when the implementation came first, break it on purpose and confirm the test goes red. Time is the test clock's, never a sleep; interleaving is tested with held reads and held checks.
 
-Every check in CI runs against fakes. The one real browser run is the example tour in Chromium, a local Playwright check that no workflow runs, and the one native run was by hand, on an Android emulator and an iOS simulator. What a device or a real browser still has to verify is listed in [the verification matrix](docs/verification.md) and [the decision record](docs/decisions.md).
+Every check in CI runs against fakes, but one: `pnpm test:examples` drives the example tour in a real Chromium. The one native run was by hand, on an Android emulator and an iOS simulator. What a device or a real browser still has to verify is listed in [the verification matrix](docs/verification.md) and [the decision record](docs/decisions.md).
 
 ## Documentation
 

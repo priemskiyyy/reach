@@ -31,7 +31,7 @@ jobs:
           - node: "22.18.0"
             react: "19.2.0"
           - node: "24"
-            react: "19.2.8"
+            react: "19.3.0"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +60,12 @@ jobs:
       - name: Lint rule probes
         run: pnpm test:lint
 
+      - name: No inferred any
+        run: pnpm test:any
+
+      - name: Skills
+        run: pnpm lint:skills
+
       # Every TypeScript example in the READMEs, docs and skills, against the built packages.
       - name: Documentation snippets
         run: pnpm verify:snippets
@@ -68,3 +74,22 @@ jobs:
       # suite runs here with no device, no network and no credentials.
       - name: Unit tests
         run: pnpm test:unit
+
+  # The example tour in a real browser, which goes offline and back.
+  examples:
+    name: examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Examples in Chromium
+        run: pnpm test:examples

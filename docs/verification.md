@@ -1,5 +1,5 @@
 ---
-description: "What is verified for Reach and how: the specification's cases in tests, the adapters against fakes, a local Chromium check, one run on an Android emulator and an iOS simulator, and the physical device and browser checks still to run."
+description: "What is verified for Reach and how: the specification's cases in tests, the adapters against fakes, a Chromium check, one run on an Android emulator and an iOS simulator, and the physical device and browser checks still to run."
 ---
 
 # Verification matrix
@@ -15,9 +15,9 @@ Reach claims only what has been verified, and says how. Most of it is verified i
 | Types and contracts | `*.contracts.ts` files prove what must fail to compile, such as an empty requirement or an undefined endpoint                                          |
 | Adapters            | Fakes modeled on each SDK's source, the shared conformance suite, and contracts against each SDK's real types                                          |
 | HTTP abort          | Node's `fetch` over a loopback server abandons the connection on a timeout and on a network change                                                     |
-| Browser adapter     | A local Playwright check, not run in CI: the tour takes Chromium offline and back                                                                      |
+| Browser adapter     | A Playwright check, which CI runs too: the tour takes Chromium offline and back                                                                        |
 | React               | React Testing Library in jsdom, and a hydrated server render                                                                                           |
-| Packed packages     | Every tarball installs into a consumer without native SDKs, imports in Node and typechecks                                                             |
+| Packed packages     | Every tarball installs into a consumer without native SDKs, imports in Node and typechecks on TypeScript 5.8, 6 and 7                                  |
 | Documentation       | Every TypeScript snippet here typechecks against the built packages                                                                                    |
 | Emulator, simulator | By hand on 2026-10-02, not in CI: the Expo example over NetInfo and the HTTP endpoint, see [the run](#run-on-an-android-emulator-and-an-ios-simulator) |
 
