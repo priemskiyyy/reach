@@ -75,6 +75,32 @@ jobs:
       - name: Unit tests
         run: pnpm test:unit
 
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    name: attack
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # Tear runs under Bun, which the Node jobs do not have.
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Attack Reach
+        run: pnpm attack
+        env:
+          REACH_DEPTH: "2"
+          REACH_RUNS: "300"
+          WORLD_RUNS: "3000"
+
   # The example tour in a real browser, which goes offline and back.
   examples:
     name: examples

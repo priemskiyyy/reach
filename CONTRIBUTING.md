@@ -40,6 +40,10 @@ A network adapter maps one source's reports onto field observations and nothing 
 
 `pnpm test:unit` runs one vitest project per package, each with a `src` alias onto its own source. Tests sit beside their sources and are named after the specification case they prove, such as `T041`. The specification is a private design document, so a `T` number refers to a case in it that you cannot open, and it is kept for traceability: the test's name still says what it proves. A new test is watched failing once before it is trusted: when the implementation came first, break it on purpose and confirm the test goes red. Time is the test clock's, never a sleep; interleaving is tested with held reads and held checks.
 
+What must be true whatever happens has two homes. `packages/core/src/world` plays long random stories of a fake operating system, and compares Reach with what that system did. `packages/core/src/laws` plays what an application does: every short order of its calls, also from inside of each callback (`orders.test.ts`), and long stories of late answers (`races.tear.ts`, which needs Bun). Its laws stand in `findBroken.fixture.ts`, each with the page that promises it. When one fails, play the shortest story by hand and read that page first, because the model can be wrong too.
+
+`pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs` one at a time, in what Vitest loads and never in a file, and fails when no fixed test notices one. A fix gets a mistake of its own there. `pnpm attack` runs all of that for minutes, one after the other, and the nightly workflow runs the same command. `pnpm attack races` runs only that one.
+
 Every check in CI runs against fakes, but one: `pnpm test:examples` drives the example tour in a real Chromium. The one native run was by hand, on an Android emulator and an iOS simulator. What a device or a real browser still has to verify is listed in [the verification matrix](docs/verification.md) and [the decision record](docs/decisions.md).
 
 ## Documentation

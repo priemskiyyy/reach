@@ -8,18 +8,20 @@ Reach claims only what has been verified, and says how. Most of it is verified i
 
 ## Verified in the repository
 
-| Area                | How                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Core runtime        | Unit tests named after the specification's cases, on a test clock, with the mock network and mock endpoint                                             |
-| Changing world      | A seeded fuzz of a fake operating system that changes between steps, judged by what it reported: not a device                                          |
-| Types and contracts | `*.contracts.ts` files prove what must fail to compile, such as an empty requirement or an undefined endpoint                                          |
-| Adapters            | Fakes modeled on each SDK's source, the shared conformance suite, and contracts against each SDK's real types                                          |
-| HTTP abort          | Node's `fetch` over a loopback server abandons the connection on a timeout and on a network change                                                     |
-| Browser adapter     | A Playwright check, which CI runs too: the tour takes Chromium offline and back                                                                        |
-| React               | React Testing Library in jsdom, and a hydrated server render                                                                                           |
-| Packed packages     | Every tarball installs into a consumer without native SDKs, imports in Node and typechecks on TypeScript 5.8, 6 and 7                                  |
-| Documentation       | Every TypeScript snippet here typechecks against the built packages                                                                                    |
-| Emulator, simulator | By hand on 2026-10-02, not in CI: the Expo example over NetInfo and the HTTP endpoint, see [the run](#run-on-an-android-emulator-and-an-ios-simulator) |
+| Area                     | How                                                                                                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core runtime             | Unit tests named after the specification's cases, on a test clock, with the mock network and mock endpoint                                                           |
+| Changing world           | A seeded fuzz of a fake operating system that changes between steps, judged by what it reported: not a device                                                        |
+| What an application does | Every order of two calls, with one more inside of each callback, and long random stories of late answers, against the promises of these docs. Three calls each night |
+| Planted mistakes         | A fixed test notices each of 89 mistakes that somebody could make in the core, the adapters and the bindings, also in CI                                             |
+| Types and contracts      | `*.contracts.ts` files prove what must fail to compile, such as an empty requirement or an undefined endpoint                                                        |
+| Adapters                 | Fakes modeled on each SDK's source, the shared conformance suite, and contracts against each SDK's real types                                                        |
+| HTTP abort               | Node's `fetch` over a loopback server abandons the connection on a timeout and on a network change                                                                   |
+| Browser adapter          | A Playwright check, which CI runs too: the tour takes Chromium offline and back                                                                                      |
+| React                    | React Testing Library in jsdom, and a hydrated server render                                                                                                         |
+| Packed packages          | Every tarball installs into a consumer without native SDKs, imports in Node and typechecks on TypeScript 5.8, 6 and 7                                                |
+| Documentation            | Every TypeScript snippet here typechecks against the built packages                                                                                                  |
+| Emulator, simulator      | By hand on 2026-10-02, not in CI: the Expo example over NetInfo and the HTTP endpoint, see [the run](#run-on-an-android-emulator-and-an-ios-simulator)               |
 
 ## Not yet verified
 
