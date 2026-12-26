@@ -434,3 +434,131 @@ test("a check is never sent for a key a listener already replaced", async () => 
   await expect(checks[0]).rejects.toMatchObject({ code: "SUPERSEDED" });
   expect(probe.calls).toHaveLength(1);
 });
+
+test("T130 a result for the old key is never accepted, also from a scope that tells nobody", async () => {
+  let key = "ada";
+
+  // Reach rethrows the subscribe failure asynchronously, which is not this test's subject.
+  const rethrown = vi
+    .spyOn(globalThis, "queueMicrotask")
+    .mockImplementation(() => {});
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    // The runtime supports this source: it reports the failure and reads the key itself.
+    scope: {
+      get: () => key,
+      subscribe: () => {
+        throw new Error("no notifications");
+      },
+    },
+  });
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock: createTestClock(),
+    endpoints: { api: probe.definition },
+  });
+
+  reach.start();
+
+  const checking = reach.endpoint("api").check();
+
+  key = "bob";
+  probe.pass();
+
+  try {
+    await expect(checking).rejects.toMatchObject({ code: "SUPERSEDED" });
+  } finally {
+    rethrown.mockRestore();
+  }
+});
+
+test("T133 a new key is checked although a listener that heard it first gave its own check up", async () => {
+  const account = new ValueStore<string | null>("ada");
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: account.observable,
+    monitoring: { on: ["scope-change"] },
+  });
+
+  const clock = createTestClock();
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+  const screen = new AbortController();
+
+  // Subscribed before the runtime starts, so it hears a new key before the registry does.
+  api.state.subscribe(() => {
+    if (account.get() === "bob" && !screen.signal.aborted) {
+      api.check({ signal: screen.signal }).catch(() => {});
+    }
+  });
+  reach.start();
+  api.monitor();
+
+  // Ada's result, so that the new key changes the state at once.
+  api.check();
+  probe.pass();
+  await settle();
+  clock.advance(2_000);
+
+  account.update("bob");
+  screen.abort();
+  clock.advance(10_000);
+  await settle();
+
+  expect(api.state.get().lastAttempt?.status).not.toBe("aborted");
+});
+
+test("T130 T133 a scope that tells its new key late still triggers one check for it", async () => {
+  let key = "ada";
+  let tell = () => {};
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    monitoring: { on: ["scope-change"] },
+    scope: {
+      get: () => key,
+      subscribe: (listener) => {
+        tell = listener;
+
+        return () => {};
+      },
+    },
+  });
+
+  const clock = createTestClock();
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+
+  reach.start();
+  api.monitor();
+
+  const checking = api.check();
+
+  key = "bob";
+  probe.pass();
+  await expect(checking).rejects.toMatchObject({ code: "SUPERSEDED" });
+
+  tell();
+  tell();
+  clock.advance(10_000);
+
+  expect(probe.calls.map(({ context }) => context.scope)).toEqual([
+    "ada",
+    "bob",
+  ]);
+});

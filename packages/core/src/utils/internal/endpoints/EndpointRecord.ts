@@ -193,15 +193,15 @@ export class EndpointRecord {
   };
 
   /** Applies a changed scope key: the old key's check ends and its history is cleared. */
-  reconcileScope = () => {
+  reconcileScope = (): ScopeReading => {
     const reading = readScope(this.#definition.scope);
 
     if (reading.scope === "unscoped") {
-      return { reading, changed: false };
+      return reading;
     }
 
     if (reading.key === this.#record.get().scopeKey) {
-      return { reading, changed: false };
+      return reading;
     }
 
     const transaction = new Transaction();
@@ -214,7 +214,7 @@ export class EndpointRecord {
     );
     transaction.commit();
 
-    return { reading, changed: true };
+    return reading;
   };
 
   /** Drops the current result and check without checking again. */
@@ -270,7 +270,7 @@ export class EndpointRecord {
   // The scope as a check about to start reads it. Reconciling runs listeners,
   // which may stop the runtime or change the key again; no check starts then.
   #reconcileForCheck(): ScopeReading | "stopped" | "moved" {
-    const { reading } = this.reconcileScope();
+    const reading = this.reconcileScope();
 
     if (!this.#environment.network.isRunning()) {
       return "stopped";
@@ -508,6 +508,7 @@ export class EndpointRecord {
 
   #complete(flight: ProbeFlight, { verdict, response, reason }: ProbeResult) {
     this.#release(flight);
+    this.#endForeign(flight);
 
     if (flight.settled) {
       return;
@@ -522,8 +523,19 @@ export class EndpointRecord {
     this.#observe(flight, { verdict, response, reason: reason ?? null });
   }
 
+  // The key can have moved without a word, from a source that tells late or not at all.
+  #endForeign(flight: ProbeFlight) {
+    if (flight.settled) {
+      return;
+    }
+
+    this.reconcileScope();
+  }
+
   // The timeout is committed before the abort, whose listeners may call back into Reach.
   #timeOut(flight: ProbeFlight) {
+    this.#endForeign(flight);
+
     if (flight.settled) {
       return;
     }
@@ -599,6 +611,7 @@ export class EndpointRecord {
 
   #fail(flight: ProbeFlight, cause: unknown) {
     this.#release(flight);
+    this.#endForeign(flight);
 
     if (flight.settled) {
       return;

@@ -176,12 +176,17 @@ export class EndpointRegistry {
         continue;
       }
 
-      this.#subscribe(scope, () => {
-        const { reading, changed } = record.reconcileScope();
+      let { key } = record.reconcileScope();
 
-        if (!changed) {
+      this.#subscribe(scope, () => {
+        const reading = record.reconcileScope();
+
+        // Compared with the last key told here: a read or a check may have applied the new one already.
+        if (reading.key === key) {
           return;
         }
+
+        key = reading.key;
 
         // Losing the key ends checks; only a new key is something to check.
         if (reading.key === null) {
