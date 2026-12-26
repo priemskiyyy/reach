@@ -16,6 +16,7 @@ import {
   createEndpointReach,
   settle,
 } from "src/utils/Reach.fixture";
+import { ReachError } from "src/utils/ReachError";
 import { expect, test, vi } from "vitest";
 
 test("T109 a monitor while idle is dormant demand: nothing opens and nothing is checked", () => {
@@ -1092,7 +1093,8 @@ test("T044 T117 five returns to the foreground while the source hangs are one an
   const ask = () => {
     reach.refresh().then(
       ({ status }) => answers.push(status),
-      ({ code }: { code: string }) => answers.push(code),
+      (error: unknown) =>
+        answers.push(error instanceof ReachError ? error.code : "unexpected"),
     );
   };
 
