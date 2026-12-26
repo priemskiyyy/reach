@@ -5,7 +5,7 @@
 1. Creating and probing the adapter subscribes to nothing.
 2. Opening declares a capability for every fact, and subscribes to something.
 3. Every report is complete and within the declared capabilities.
-4. A change is reported.
+4. A change is reported as an observation. An error or a gap in its place fails.
 5. Releasing removes every subscription without a cleanup throwing, and nothing reports afterwards.
 6. A second session observes again.
 7. A refresh reports what it read.

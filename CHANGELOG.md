@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Core: `refresh()` answers `updated` or `unchanged` when a newer report says the same as the refresh, and `superseded` only when it says something else. With NetInfo, which tells its listeners what a refresh read, it was always `superseded`.
+- Core: a return to the foreground reads the source again although a refresh from before is still unanswered. Who waits for that one gets the new read.
+- Core: after a network change every monitored endpoint is checked, also when aborted checks have not given their slots back yet.
+- Core: a source that fails before its first report leaves a fact it never observes `unsupported`, and not `error`.
+- Core: when a listener disposes, the listeners behind it still hear the last value. A listener hears a result expire whatever the origin of the clock.
+- Core: a check never answers for a scope key that has changed without a notification, each new key triggers `scope-change` once, no automatic check starts on the activity of the session before, and the cleanups of a scope run after its session ended.
+- Conformance suite: catches an adapter that answers a change of its host with an error or a gap, so an adapter of your own can fail where it passed. It takes an adapter whose methods use `this`.
+- Solid, Svelte: a provider with `start` keeps its lease when a signal changes that the scope or the activity reads.
+- Vue, Svelte: a selection follows the refs and the state that its selector reads.
+- Solid, Vue, Svelte: a change that the subscription itself brings is read. In Solid, a mount hook of the component reads the real value.
+- React: a condition or an observable whose methods use `this` works.
+
 ## @priemskiyyy/reach 0.1.0 - 2026-12-14
 
 - First release. `Reach` keeps one model of network evidence over one adapter: connection status, type and transports, internet status, cost and data preferences, each with the basis it rests on and when it was received.

@@ -1,14 +1,14 @@
-import type { ProbeContext } from "src/types/ProbeContext";
-import type { ProbeResult } from "src/types/ProbeResult";
-import { createObservation } from "src/mock/createObservation";
-import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
-import type { Activity } from "src/types/Activity";
-import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
+import { createObservation } from "src/mock/createObservation";
 import { createTestClock } from "src/mock/createTestClock";
 import { observed } from "src/mock/observed";
 import type { ObservationInput } from "src/mock/types/ObservationInput";
+import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
+import type { Activity } from "src/types/Activity";
+import type { ProbeContext } from "src/types/ProbeContext";
+import type { ProbeResult } from "src/types/ProbeResult";
+import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_CELLULAR,
@@ -901,7 +901,6 @@ test("T044 T117 who waits for a refresh across the background gets the read of t
 
 test("T117 the answer of a read from before the background is dropped, also after the read of the return", async () => {
   const contexts: ((type: "wifi" | "cellular") => void)[] = [];
-  const mock = createMockNetwork({ initial: CONNECTED_WIFI });
   const activity = new ValueStore<Activity>("foreground");
 
   const reach = new Reach({
@@ -910,8 +909,7 @@ test("T117 the answer of a read from before the background is dropped, also afte
     adapter: {
       name: "slow",
       available: () => true,
-      open: (context) => ({
-        ...mock.adapter.open(context),
+      open: () => ({
         native: null,
         capabilities: MOCK_CAPABILITIES,
         refresh: ({ emit }) =>

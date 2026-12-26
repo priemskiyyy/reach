@@ -4,8 +4,8 @@ import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
 import { testNetworkAdapter } from "src/testing/testNetworkAdapter";
 import type { NetworkAdapterHarness } from "src/testing/types/NetworkAdapterHarness";
 import type { FieldObservation } from "src/types/FieldObservation";
-import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
 import type { NetworkAdapterContext } from "src/types/NetworkAdapterContext";
+import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
 import { expect, test, vi } from "vitest";
 
 // A host that toggles between Wi-Fi and cellular and counts its listeners.
@@ -44,21 +44,14 @@ const createHarness = ({
       name: "host",
       available: () => available,
       open: (context) => {
-        const listener = () => {
-          if (onChange === "emit") {
-            context.emit(report());
-
-            return;
-          }
-
-          if (onChange === "invalidate") {
-            context.invalidate();
-
-            return;
-          }
-
-          context.reportError(new Error("a payload that it cannot read"));
+        const answers = {
+          emit: () => context.emit(report()),
+          invalidate: () => context.invalidate(),
+          reportError: () =>
+            context.reportError(new Error("a payload that it cannot read")),
         };
+
+        const listener = answers[onChange];
 
         listeners.add(listener);
 

@@ -520,6 +520,7 @@ test("T133 a new key is checked although a listener that heard it first gave its
 
 test("T130 T133 a scope that tells its new key late still triggers one check for it", async () => {
   let key = "ada";
+
   let tell = () => {};
 
   const probe = createMockEndpoint({
@@ -590,10 +591,13 @@ test("T110 a scope cleanup that starts again keeps the start check of its new se
   probe.pass();
   await settle();
   clock.advance(2_000);
+
   restart = () => {
     restart = () => {};
+
     reach.start();
   };
+
   lease.release();
 
   expect(reach.status.get().state).toBe("running");
