@@ -1,6 +1,7 @@
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
+import type { EndpointDefinition } from "src/types/EndpointDefinition";
 import type { MonitorTrigger } from "src/types/MonitorTrigger";
 import type { ReachDiagnosticEvent } from "src/types/ReachDiagnosticEvent";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
@@ -561,4 +562,69 @@ test("T130 T133 a scope that tells its new key late still triggers one check for
     "ada",
     "bob",
   ]);
+});
+
+test("T110 a scope cleanup that starts again keeps the start check of its new session", async () => {
+  let restart = () => {};
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: { get: () => "ada", subscribe: () => () => restart() },
+    monitoring: { interval: 5_000, allowWithoutActivity: true },
+  });
+
+  const clock = createTestClock();
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+
+  api.monitor();
+
+  const lease = reach.start();
+
+  probe.pass();
+  await settle();
+  clock.advance(2_000);
+  restart = () => {
+    restart = () => {};
+    reach.start();
+  };
+  lease.release();
+
+  expect(reach.status.get().state).toBe("running");
+  expect(probe.calls).toHaveLength(2);
+  expect(api.state.get().lastAttempt?.status).toBe("running");
+});
+
+test("T160 a source that ends everything while it is subscribed keeps no listener", () => {
+  const listeners = new Set<() => void>();
+
+  const endpoint: EndpointDefinition = {
+    check: () => ({ verdict: "pass", response: "received" }),
+    staleAfter: 30_000,
+    scope: {
+      get: () => "ada",
+      subscribe: (listener) => {
+        listeners.add(listener);
+        reach.dispose();
+
+        return () => listeners.delete(listener);
+      },
+    },
+  };
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock: createTestClock(),
+    endpoints: { first: endpoint, second: endpoint },
+  });
+
+  reach.start();
+
+  expect(listeners.size).toBe(0);
 });
