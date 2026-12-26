@@ -203,3 +203,22 @@ test("T082 a listener hears a result expire whatever the origin of the clock", a
   expect(available.get().status).toBe("unknown");
   expect(heard).toEqual(["met", "unknown"]);
 });
+
+test("T082 a result ends by the wall clock too, when a short sleep held only the monotonic one", async () => {
+  const { reach, probe, api, clock } = createEndpointReach();
+
+  reach.start();
+
+  const checking = api.check();
+
+  probe.pass();
+  await checking;
+  clock.advance(29_500);
+  clock.setNow(clock.now() + 499);
+
+  expect(api.state.get().freshness).toBe("fresh");
+
+  clock.setNow(clock.now() + 1);
+
+  expect(api.state.get().freshness).toBe("stale");
+});

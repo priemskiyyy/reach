@@ -643,3 +643,26 @@ test("T160 a source that ends everything while it is subscribed keeps no listene
 
   expect(listeners.size).toBe(0);
 });
+
+test("T128 signing out offers monitoring nothing to check", async () => {
+  const account = new ValueStore<string | null>("ada");
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: account.observable,
+    monitoring: { on: ["scope-change"] },
+  });
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock: createTestClock(),
+    endpoints: { api: probe.definition },
+  });
+
+  reach.start();
+  reach.endpoint("api").monitor();
+  account.update(null);
+
+  expect(probe.calls).toHaveLength(0);
+  expect(reach.diagnostics.get().counters.skippedChecks).toBe(0);
+});

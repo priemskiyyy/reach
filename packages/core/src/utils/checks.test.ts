@@ -779,3 +779,26 @@ test("a check whose answer cannot be awaited fails as its own error and frees it
     detached: 0,
   });
 });
+
+test("T088 a pass at the very moment of the deadline is a timeout, and one a moment before counts", async () => {
+  const { reach, probe, api, clock } = createEndpointReach({
+    endpoint: { timeout: 1_000 },
+  });
+
+  reach.start();
+
+  const inTime = api.check();
+
+  clock.skip(999);
+  probe.pass();
+  expect((await inTime).observation.verdict).toBe("pass");
+
+  const late = api.check();
+
+  clock.skip(1_000);
+  probe.pass();
+  expect((await late).observation).toMatchObject({
+    verdict: "fail",
+    reason: "timeout",
+  });
+});

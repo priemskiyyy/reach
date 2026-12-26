@@ -1061,3 +1061,61 @@ test("T115 T123 a trigger that waits for a slot is dropped in the background", a
   expect(probe.calls).toHaveLength(1);
   expect(reach.diagnostics.get().counters.skippedChecks).toBe(1);
 });
+
+test("T111 a monitor that is released twice leaves the demand of the others", async () => {
+  const { reach, mock, probe, api, clock } = createEndpointReach();
+
+  reach.start();
+
+  const release = api.monitor();
+
+  api.monitor();
+  probe.pass();
+  await settle();
+  release();
+  release();
+  clock.advance(5_000);
+  mock.emit(CONNECTED_CELLULAR);
+
+  expect(probe.calls).toHaveLength(2);
+});
+
+test("T044 T117 five returns to the foreground while the source hangs are one answer, the deadline of the last read and no timer", async () => {
+  const { reach, mock, clock, setActivity } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  const lease = reach.start();
+  const answers: string[] = [];
+
+  const ask = () => {
+    reach.refresh().then(
+      ({ status }) => answers.push(status),
+      ({ code }: { code: string }) => answers.push(code),
+    );
+  };
+
+  ask();
+
+  for (let time = 0; time < 5; time += 1) {
+    clock.advance(9_000);
+    setActivity("background");
+    setActivity("foreground");
+    ask();
+  }
+
+  expect(mock.stats().refreshes).toBe(6);
+
+  clock.advance(9_999);
+  await settle();
+  expect(answers).toEqual([]);
+
+  clock.advance(1);
+  await settle();
+  expect(answers).toEqual(answers.map(() => "SOURCE_TIMEOUT"));
+  expect(answers).toHaveLength(6);
+
+  lease.release();
+  expect(clock.pendingTimers()).toBe(0);
+});
