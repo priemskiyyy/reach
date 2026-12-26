@@ -559,6 +559,7 @@ test("T130 T133 a scope that tells its new key late still triggers one check for
   await expect(checking).rejects.toMatchObject({ code: "SUPERSEDED" });
 
   tell();
+  clock.advance(1_000);
   probe.pass();
   await settle();
   clock.advance(10_000);
