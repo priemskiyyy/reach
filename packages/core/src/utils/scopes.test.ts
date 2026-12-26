@@ -494,24 +494,27 @@ test("T133 a new key is checked although a listener that heard it first gave its
 
   const api = reach.endpoint("api");
   const screen = new AbortController();
+  const given: Promise<unknown>[] = [];
 
   // Subscribed before the runtime starts, so it hears a new key before the registry does.
   api.state.subscribe(() => {
     if (account.get() === "bob" && !screen.signal.aborted) {
-      api.check({ signal: screen.signal }).catch(() => {});
+      given.push(api.check({ signal: screen.signal }));
     }
   });
   reach.start();
   api.monitor();
 
   // Ada's result, so that the new key changes the state at once.
-  api.check();
+  const first = api.check();
+
   probe.pass();
-  await settle();
+  await first;
   clock.advance(2_000);
 
   account.update("bob");
   screen.abort();
+  await expect(Promise.all(given)).rejects.toMatchObject({ code: "ABORTED" });
   clock.advance(10_000);
   await settle();
 
@@ -556,12 +559,20 @@ test("T130 T133 a scope that tells its new key late still triggers one check for
   await expect(checking).rejects.toMatchObject({ code: "SUPERSEDED" });
 
   tell();
-  tell();
+  clock.advance(1_000);
+  probe.pass();
+  await settle();
   clock.advance(10_000);
+
+  // The same key again is nothing new, and an earlier one is.
+  tell();
+  key = "ada";
+  tell();
 
   expect(probe.calls.map(({ context }) => context.scope)).toEqual([
     "ada",
     "bob",
+    "ada",
   ]);
 });
 
@@ -631,4 +642,27 @@ test("T160 a source that ends everything while it is subscribed keeps no listene
   reach.start();
 
   expect(listeners.size).toBe(0);
+});
+
+test("T128 signing out offers monitoring nothing to check", async () => {
+  const account = new ValueStore<string | null>("ada");
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: account.observable,
+    monitoring: { on: ["scope-change"] },
+  });
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock: createTestClock(),
+    endpoints: { api: probe.definition },
+  });
+
+  reach.start();
+  reach.endpoint("api").monitor();
+  account.update(null);
+
+  expect(probe.calls).toHaveLength(0);
+  expect(reach.diagnostics.get().counters.skippedChecks).toBe(0);
 });

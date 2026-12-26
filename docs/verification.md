@@ -8,18 +8,20 @@ Reach claims only what has been verified, and says how. Most of it is verified i
 
 ## Verified in the repository
 
-| Area                | How                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Core runtime        | Unit tests named after the specification's cases, on a test clock, with the mock network and mock endpoint                                             |
-| Changing world      | A seeded fuzz of a fake operating system that changes between steps, judged by what it reported: not a device                                          |
-| Types and contracts | `*.contracts.ts` files prove what must fail to compile, such as an empty requirement or an undefined endpoint                                          |
-| Adapters            | Fakes modeled on each SDK's source, the shared conformance suite, and contracts against each SDK's real types                                          |
-| HTTP abort          | Node's `fetch` over a loopback server abandons the connection on a timeout and on a network change                                                     |
-| Browser adapter     | A Playwright check, which CI runs too: the tour takes Chromium offline and back                                                                        |
-| React               | React Testing Library in jsdom, and a hydrated server render                                                                                           |
-| Packed packages     | Every tarball installs into a consumer without native SDKs, imports in Node and typechecks on TypeScript 5.8, 6 and 7                                  |
-| Documentation       | Every TypeScript snippet here typechecks against the built packages                                                                                    |
-| Emulator, simulator | By hand on 2026-10-02, not in CI: the Expo example over NetInfo and the HTTP endpoint, see [the run](#run-on-an-android-emulator-and-an-ios-simulator) |
+| Area                     | How                                                                                                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core runtime             | Unit tests named after the specification's cases, on a test clock, with the mock network and mock endpoint                                                           |
+| Changing world           | A seeded fuzz of a fake operating system that changes between steps, judged by what it reported: not a device                                                        |
+| What an application does | Every order of two calls, with one more inside of each callback, and long random stories of late answers, against the promises of these docs. Three calls each night |
+| Planted mistakes         | A fixed test notices each of 89 mistakes that somebody could make in the core, the adapters and the bindings, also in CI                                             |
+| Types and contracts      | `*.contracts.ts` files prove what must fail to compile, such as an empty requirement or an undefined endpoint                                                        |
+| Adapters                 | Fakes modeled on each SDK's source, the shared conformance suite, and contracts against each SDK's real types                                                        |
+| HTTP abort               | Node's `fetch` over a loopback server abandons the connection on a timeout and on a network change                                                                   |
+| Browser adapter          | A Playwright check, which CI runs too: the tour takes Chromium offline and back                                                                                      |
+| React                    | React Testing Library in jsdom, and a hydrated server render                                                                                                         |
+| Packed packages          | Every tarball installs into a consumer without native SDKs, imports in Node and typechecks on TypeScript 5.8, 6 and 7                                                |
+| Documentation            | Every TypeScript snippet here typechecks against the built packages                                                                                                  |
+| Emulator, simulator      | By hand on 2026-10-02, not in CI: the Expo example over NetInfo and the HTTP endpoint, see [the run](#run-on-an-android-emulator-and-an-ios-simulator)               |
 
 ## Not yet verified
 
@@ -27,7 +29,7 @@ The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-
 
 - Any physical device, real cellular, captive portals, a VPN and OEM battery managers.
 - Network transitions on iOS, Low Data Mode, and whether events still arrive after a restart on iOS.
-- `@priemskiyyy/reach-expo-network`, on either platform.
+- `@priemskiyyy/reach-expo-network`, on either platform. By reading its iOS source, its events may not come back once the last lease was released.
 - Real browser `pagehide`, `freeze` and Network Information events, and the browser adapter on a device.
 - React Native HTTP clients other than `fetch` honoring abort. `fetch` aborted a request at the deadline in the run.
 - The Solid, Vue and Svelte bindings on a device.
@@ -111,6 +113,23 @@ Physical devices, real cellular, captive portals, VPN, OEM battery managers, net
 `@priemskiyyy/reach-expo-network` was not run. The example is on Expo SDK 57, and the adapter's peer is `expo-network` 58.0.1 or later. On 2026-10-02, `npm view expo-network dist-tags` showed `latest` at 57.0.2 and 58.x on the `next` tag only, at 58.0.3.
 
 One emulator, one simulator and one build do not make a timing guarantee. A time in the tables is what one run showed.
+
+## Ten minutes with a real phone
+
+Everything else on this page waits until somebody has done this once, on an iPhone and on an Android phone with a SIM card. Take the [Expo example](https://github.com/priemskiyyy/reach/tree/main/examples/expo#readme) as a Release build, with the fixture server on a computer in the same Wi-Fi. Write down the phone, the OS version and what each step showed.
+
+1. Open the app on Wi-Fi. It says connected, Wi-Fi, and online as a provider report.
+2. Turn Wi-Fi off. It says cellular within seconds. On Android, metered says yes.
+3. Turn airplane mode on. It says disconnected and offline, and the API is unknown. Turn it off again. Everything comes back by itself.
+4. Turn airplane mode on, and Wi-Fi back on. It says connected and Wi-Fi.
+5. Send the app to the background, turn Wi-Fi off and on, and come back after a minute. The facts are right within seconds, and the server saw one check and none in between.
+6. Send it to the background and come back without any change. The API is checked once, and the facts stay.
+7. Stop the server and wait for the next check. The API is unavailable, and the network is still online. Start it again. The API is available after the next interval.
+8. Turn a VPN on and off. Write down what the type says.
+9. On iOS, turn Low Data Mode on. Nothing may change, because NetInfo does not report it.
+10. Close the app, open it without any network, and then turn Wi-Fi on. It recovers by itself.
+
+With `@priemskiyyy/reach-expo-network`, on iOS, do one more: release the last lease, start again, and turn Wi-Fi off. If nothing changes, the events have not come back, see [its README](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/expo-network#readme).
 
 ## The native checklist
 

@@ -2,11 +2,7 @@ import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import { Reach } from "src/utils/Reach";
-import {
-  CONNECTED_WIFI,
-  createEndpointReach,
-  settle,
-} from "src/utils/Reach.fixture";
+import { CONNECTED_WIFI, createEndpointReach } from "src/utils/Reach.fixture";
 import { expect, test, vi } from "vitest";
 
 test("T081 a pass expires on its own and observers hear about it", async () => {
@@ -196,12 +192,33 @@ test("T082 a listener hears a result expire whatever the origin of the clock", a
 
   available.subscribe(() => heard.push(available.get().status));
   reach.start();
-  reach.endpoint("api").check();
+
+  const checking = reach.endpoint("api").check();
+
   probe.pass();
-  await settle();
+  await checking;
   clock.advance(30_000);
   clock.advance(10_000);
 
   expect(available.get().status).toBe("unknown");
   expect(heard).toEqual(["met", "unknown"]);
+});
+
+test("T082 a result ends by the wall clock too, when a short sleep held only the monotonic one", async () => {
+  const { reach, probe, api, clock } = createEndpointReach();
+
+  reach.start();
+
+  const checking = api.check();
+
+  probe.pass();
+  await checking;
+  clock.advance(29_500);
+  clock.setNow(clock.now() + 499);
+
+  expect(api.state.get().freshness).toBe("fresh");
+
+  clock.setNow(clock.now() + 1);
+
+  expect(api.state.get().freshness).toBe("stale");
 });

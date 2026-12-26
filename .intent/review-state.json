@@ -21,11 +21,11 @@
       ]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "624b85df25c8b72969cf2a33724818badab740251ce5c9c6b4a0a59e376523b8",
+      "fingerprint": "0716e3d2aa4cc8e3cc9c46e15809e3e55492dba361174ce19eeaa10a0d5bb5ec",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
-        "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
+        "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
@@ -33,11 +33,11 @@
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: packages/adapters/expo-network/src/expoNetwork.ts, packages/adapters/expo-network/src/utils/getExpoCapabilities.ts, packages/adapters/expo-network/src/utils/readExpoInternet.ts, packages/adapters/expo-network/src/utils/readExpoStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/adapters/expo-network/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
@@ -281,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "21075852d08ab4d5048752abff329233d351a519c002462cd99917cb2e825f4a",
+      "fingerprint": "3c5980f0ab75da4d04fd9938cb536a9a6fb974506e02075a7aaa6029b565f330",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -312,7 +312,7 @@
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
-        "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
+        "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
@@ -400,23 +400,23 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: docs/lifecycle.md, docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/write-adapter/references/conformance.md, packages/core/src/testing/testNetworkAdapter.ts, packages/core/src/utils/Reach.ts, packages/react/src/hooks/internal/useSelectedValue.ts, packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/internal/useSelectedValue.ts, packages/svelte/src/context/ReachProvider.svelte, packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts, packages/vue/src/composables/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/adapters/expo-network/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "870f111e3a341c4578b9c31651fca78196b2c8b68488517708718a3cecb042f6",
+      "fingerprint": "5efdc56015aa6c7ab56fbb242ced71d37da72ac579d47c62fc37770828db2c76",
       "snapshot": {
-        "CONTRIBUTING.md": "6557421791425b801933c963a4459bee389a595a5b9936a88282ca6047fb26bd"
+        "CONTRIBUTING.md": "a52910f6322321616c634cf6b725a4095607b4f965d2e0aa2311f3ad6e87fd3b"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: CONTRIBUTING.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -432,15 +432,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "94082367d67304628d7e462b87c097a1fc497615453cab73d5828fefc97e05b2",
+      "fingerprint": "6436747828ebeb92f44b4c7b70f79f899b98ce89ebf3f717afde677e33aaf1f0",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "e29b830978b8bdf09edbe5a34d38f221dd7aa5fec925397a845088dd8c909c77"
+        ".github/workflows/packages.test.yml": "d091e434b3dd1fb907cb352a8dd05ac317feb11efa74552b370fda76b0c79239"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: .github/workflows/packages.test.yml at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:scripts/snippets.app/appActivity.d.ts": {
@@ -552,15 +552,15 @@
       ]
     },
     "source:.github/REPOSITORY_SETUP.md": {
-      "fingerprint": "efe1c457dd432fb9b04f9dc4dd39b07eddf961f9d29d5d31f195726d1d698299",
+      "fingerprint": "8560ea699fea921f08b0863e08c32b033af815f6f33cfd93aaa1bf37ea1ebef6",
       "snapshot": {
-        ".github/REPOSITORY_SETUP.md": "f1ef100b44136da5f7116f460023733ed6e6bb15f4360bdf511dc08f9dabc69b"
+        ".github/REPOSITORY_SETUP.md": "facf876241b378ac7c01102f0b27f85f022511485a604365473dc6869d855599"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: .github/REPOSITORY_SETUP.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: .github/REPOSITORY_SETUP.md at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:.gitignore": {
@@ -636,27 +636,27 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "eb9cfb39e5624cea3d0dec9987613a9a201733ca9db196017c1d59d98263ee2a",
+      "fingerprint": "7e84fed758336ebe9faa1f69db67da4d709d3992bed1db7d33138b3238ce8bd5",
       "snapshot": {
-        "docs/verification.md": "9fe257516cd8aa3458466bc55f3f2fadccd3e941503f7e409b9ba01cbafbc67e"
+        "docs/verification.md": "22258b68ec46d6e125171bf49e38cd77e0d7fcb06642ff34d23d05ed7c91a3ff"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: docs/verification.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: docs/verification.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:eslint.config.js": {
-      "fingerprint": "f1879176e01c15c965abf5d15569d097607a2f17359ae223a4d87a95c82e2193",
+      "fingerprint": "bb9f2f2b6bc5194d445085f87acf0da6555cfb95dc1aea1e0caf59ca195e1ea1",
       "snapshot": {
-        "eslint.config.js": "9bf6ff9703fc52cb3efe27fbbaaedc673fbadc5518b785c4acfb62e1619e0a65"
+        "eslint.config.js": "9c89b8bc21c54f670330938dec3ae04fbc7aec8ef4a08dac8ea5013a54655ef1"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: eslint.config.js at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: eslint.config.js at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -2484,15 +2484,15 @@
       ]
     },
     "source:packages/core/src/testing/testNetworkAdapter.test.ts": {
-      "fingerprint": "2e7394de1c7234f9acd05ff7339d0d67b4786c3c0effdfec9acc6785a72da49f",
+      "fingerprint": "faad395d350c0a0e7354779a219fdab0721d9a8fc30fd4e05d7256c386bf22c9",
       "snapshot": {
-        "packages/core/src/testing/testNetworkAdapter.test.ts": "fc1a0430aeb1fc5f8cb10e8a4006fbde6cce8548b078f7d89e0c0b8b03131e43"
+        "packages/core/src/testing/testNetworkAdapter.test.ts": "33ba890029c1cd5e21636eebf92804e038fa3331ab93bcf1699147bb959c51ca"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "0a786740590b323da48ce213f181079923a51441",
+      "outcome": "no-change",
+      "reason": "Tests, and a comment that moved",
       "evidence": [
-        "Changed: packages/core/src/testing/testNetworkAdapter.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/testing/testNetworkAdapter.test.ts at 0a786740590b323da48ce213f181079923a51441"
       ]
     },
     "source:packages/core/src/types/ReachDiagnosticSnapshot.ts": {
@@ -2556,15 +2556,15 @@
       ]
     },
     "source:packages/core/src/utils/checks.test.ts": {
-      "fingerprint": "42a2267aec873fbf28a44b49e0490736aed616c7b35773a1d3a724cae9ef7393",
+      "fingerprint": "e8939edd2fffa21a6568a540686825ce3b4562d374c7eb05c85c22c156b0809a",
       "snapshot": {
-        "packages/core/src/utils/checks.test.ts": "6b5ebd220705ba1e85c228d017af5f9123a9b22d66bab253894be18d9b6af0f2"
+        "packages/core/src/utils/checks.test.ts": "e7a27d9d93d47561a56a2283b8066969c828fca83d06bb35570271ca3f487bd9"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/checks.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/checks.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/combinators.test.ts": {
@@ -2604,15 +2604,15 @@
       ]
     },
     "source:packages/core/src/utils/freshness.test.ts": {
-      "fingerprint": "07bb200ebf45b1f99af3711e48a9215f872fd9ca5e710875759bb1d12354c6ac",
+      "fingerprint": "9e4ec1f4f97d8a12d93005fa0ca676e35defe021b681513af3ae91c9e8a76874",
       "snapshot": {
-        "packages/core/src/utils/freshness.test.ts": "9f45498cfc2b594f42667ab20799bd09b32790296bf55f4e998372a0e267c082"
+        "packages/core/src/utils/freshness.test.ts": "482dc226f19839747995df9b709d95520d975d6c946e21be3444587f4f52b1d3"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/freshness.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/freshness.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/internal/clock/createSystemClock.test.ts": {
@@ -2664,15 +2664,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
-      "fingerprint": "8b0b2375f8f047907350f63199e55a419670e1d88d75494dbc2d870ee92b4304",
+      "fingerprint": "05e4f2f568d88853af2f510a319ab2d7847189b2744bce100a2168afccb1bfed",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "e97068309498b618077f87f22e21f32db5e311780fdae65faf3f422ef2929d0c"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "9b47976cd850fbf266fb14df023258813afffffb38fac0fc62c87e49fff9d004"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "outcome": "no-change",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
@@ -2856,15 +2856,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/observable/ValueStore.test.ts": {
-      "fingerprint": "ddd1755891d8a2f1137f9e4e32a2b892774c7832286075c233ee919ce26b9431",
+      "fingerprint": "b550ed6dacc8e5ae9e4b310527b0dfeac727cc3aea1f2fe62f78d86c790da94c",
       "snapshot": {
-        "packages/core/src/utils/internal/observable/ValueStore.test.ts": "afd28454ea4f6c0281725e43e6248ccd34a4067960c4fb69bd313db5e5676d1e"
+        "packages/core/src/utils/internal/observable/ValueStore.test.ts": "c274be6f736a7d4f29ed0c16622669ce34863d64c04049a931685ef21bd9766c"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/observable/ValueStore.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/internal/observable/ValueStore.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/internal/options/resolveCount.test.ts": {
@@ -2928,15 +2928,15 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "f5c4f72853975912a9f1070aa80648546cf69c451d76917cdaedefa6d1a01e46",
+      "fingerprint": "23aa071124f9c3b42636f23a87a62c6c6839f0dd35751bedb058020aa2a1f33e",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "8f8a230d810408cc25ef9e1767cccd97b871bda0564d26bb7e5994a6a6848f19"
+        "packages/core/src/utils/monitoring.test.ts": "fbb1bbddb017e232c19f21c3f0d2a6dffdf91507b0168b7942e503b4bee90fec"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/monitoring.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
@@ -2952,27 +2952,27 @@
       ]
     },
     "source:packages/core/src/utils/runtime.test.ts": {
-      "fingerprint": "5297c35f98bdea810cb0a3690a55ef500929c7924dd13ceb108aabe059b3004f",
+      "fingerprint": "4a353c3715d3a06d1751d381b718b404f751f3b1a3cd0fe82952c7d36725cb6c",
       "snapshot": {
-        "packages/core/src/utils/runtime.test.ts": "d9a07056395dc866d3c7a2f6cbe211ce936dabe2278f71fdc060f06817c3cbc4"
+        "packages/core/src/utils/runtime.test.ts": "87ca2a923e17ef2ed43e695a30471e3723a1407a06219f5f54b23d5bed9092a0"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/runtime.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/runtime.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/scopes.test.ts": {
-      "fingerprint": "e0a84445474247585ded9c1769d02634dddd357ee0b3ad1909c5b0f4e6a4a9bf",
+      "fingerprint": "08c00996a818c5fe0c9f0aa5aaf3e15936e27508aa97749e6d9fa21a505a4e2f",
       "snapshot": {
-        "packages/core/src/utils/scopes.test.ts": "e427fa72e929ae6904ec8ee980ee647887ae81992dad947a99215d314ac0e199"
+        "packages/core/src/utils/scopes.test.ts": "30ce2a8a63204a4de6c03dd5aa3306819f96e5672d20ea865cd78c534281bc41"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/scopes.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/scopes.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/world/createRandom.fixture.ts": {
@@ -3480,15 +3480,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "a8184677a1f59f918d8968913efd5f31bc625ab2c9ead586b39652ee2b7df688",
+      "fingerprint": "7b0a16b2e6f127a7f90dec13444ff5504eacc2b06442d214beec1888a749ce13",
       "snapshot": {
-        "scripts/lint-canon.mjs": "478ec182a9f14d035726f1457233da6d3ddf2e30c6be89f1b120cdd16bbb2bcc"
+        "scripts/lint-canon.mjs": "5e79679cf9ae9db06dc2e6d0d5c20499f2edecf0f49ba302b25b664974ce2ac8"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: scripts/lint-canon.mjs at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:scripts/verify-docs.mjs": {
@@ -3528,15 +3528,15 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "54ea8e6d3c7a38595511bd748226d0fd4afe817d55769fd8a9f5177d5cb7b294",
+      "fingerprint": "bffc39c9971c2f79015984bbc8984ba9898141f4c1d7e0f4bad1453fbc8884aa",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "f5753381945e9183e93e0c864fdee7f4bbb60e872a6e8621034ba6606e157cf8"
+        "packages/core/src/laws/createApp.fixture.ts": "0034cb996e771391440c6e1c145a76f7eca1a4f6698db4a0964369b846365fa5"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
@@ -3564,15 +3564,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "2d7a0761fc278daf64b079aac2fa8f772258ac5b59f88cba5d6ba6126f8f7870",
+      "fingerprint": "c0b96929f877428acae1cb2ec6917ce9e28f12089c62a1a554c9445ba07ccfad",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "40a99fbad6decd35164efdca68b447cc9bc737f7ac789d0ab4d75beeb34bf963"
+        "packages/core/src/laws/orders.test.ts": "582e7f657b40516be22dc270e33760f16e1eea5f8baa8e987f5e2ad2cd5a5609"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/laws/orders.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
@@ -3648,15 +3648,15 @@
       ]
     },
     "source:packages/core/src/types/internal/EndpointEnvironment.ts": {
-      "fingerprint": "e415caf486596b1000bb66ea911a78b7c128e9ebeac3c1e34d2785043e7c48fa",
+      "fingerprint": "db650da73b30e0ab04076f82d8ce92504a2d7b0ada9bad3780c78ca1f03b66bb",
       "snapshot": {
-        "packages/core/src/types/internal/EndpointEnvironment.ts": "790ba5f807c28f58bea80e33ed664c91960e97cfeee3f8c32597eaf5417dd7ce"
+        "packages/core/src/types/internal/EndpointEnvironment.ts": "633feedc2bdb17804796f2bcf36c9a7331999dd59d27800e40097b8060ffd61f"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "outcome": "no-change",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/core/src/utils/constants/network.ts": {
@@ -3744,15 +3744,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/NetworkRuntime.ts": {
-      "fingerprint": "8319b7746e4928b347d376d2600602170047f780bdbb0d2c954db74bab943265",
+      "fingerprint": "1b39d89424cadf311a2a9d5c5efc79d5037474683d4d02ba99ca5282434afcbd",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "660a33bb156bb5366bcb54112fce16d743a77f3223765bd3f87b047a8c732994"
+        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "7e48fc4e6a0215229c97a33774af671388452867b94b89442e5c6d28845899fa"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "outcome": "no-change",
+      "reason": "The same behavior without a promise inside, and tests",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
       ]
     },
     "source:packages/solid/src/primitives/edges.test.ts": {
@@ -3768,15 +3768,15 @@
       ]
     },
     "source:packages/svelte/src/utilities/edges.svelte.test.ts": {
-      "fingerprint": "0fde8d1fb591751ca128c093b0c160c279e024cdc306c359ee4249bb37d1143c",
+      "fingerprint": "d711714fa5f770da98c84c0210c215db16e85fd0c379a43ca526bf2f715a5a29",
       "snapshot": {
-        "packages/svelte/src/utilities/edges.svelte.test.ts": "47cfe5c5260f1559acedf8c84086cf13108393ff8b82020f77569811fa29bc1a"
+        "packages/svelte/src/utilities/edges.svelte.test.ts": "65afff33719716d405d88a00a395024db59de7661ac8d5c7377b71c1d79c5d26"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "0a786740590b323da48ce213f181079923a51441",
+      "outcome": "no-change",
+      "reason": "Tests, and a comment that moved",
       "evidence": [
-        "Changed: packages/svelte/src/utilities/edges.svelte.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/svelte/src/utilities/edges.svelte.test.ts at 0a786740590b323da48ce213f181079923a51441"
       ]
     },
     "source:packages/svelte/src/utils/createSelection.ts": {
@@ -3816,15 +3816,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "7862b96fb9186acc8901d729340651c5c1f5be221937f32c140ff380a0af2f9f",
+      "fingerprint": "4f94b85085215ce3cd24f997c7b25264779200eb5bc179d77a3519479cf260c8",
       "snapshot": {
-        "scripts/mutants.mjs": "f2403c9fb49a3c2c882f8c260732b4d27e030804e578b48820873568a5c9b006"
+        "scripts/mutants.mjs": "e127126ff72f56228d86ebb10f725c867ea51e9c71b8209c12717728ed7d84ab"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: scripts/mutants.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: scripts/mutants.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3849,6 +3849,198 @@
       "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
         "Changed: scripts/mutate.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "b5a44bb3554ad4f8a5b7c2fd7bbb15d27e1e05b7056398cc592fb5f9c4e929de",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "10406eabd9e2cf6431dfb94e2d2c940357af3ead3937ca13802b00e4474ad04b"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:packages/core/src/laws/listActs.fixture.ts": {
+      "fingerprint": "638ff3761a246eda6c4d53233ebb4f2a9f7934830761c1fcd7b746308fcb77d2",
+      "snapshot": {
+        "packages/core/src/laws/listActs.fixture.ts": "17494bb7c26f9a6d97b639e996291cbdb64b576e851bf80ed9dbf774c6eb0306"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: packages/core/src/laws/listActs.fixture.ts at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:packages/core/src/laws/races.tear.ts": {
+      "fingerprint": "f2dbe3f7120058e8b5909d406a06ccc659e0b9a82c461c72c74ba6f4df15fd9d",
+      "snapshot": {
+        "packages/core/src/laws/races.tear.ts": "9ff2ab92047370d5aa25cd1012f706b609a09e92ec4dc4d771baf8aca759d306"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: packages/core/src/laws/races.tear.ts at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "f81d67e2466610b5127b9807cc06ed015ca5320d13adc17b26cd5cb8a233013e",
+      "snapshot": {
+        "scripts/attack.mjs": "28956d4e80a4cf9dc1debc84ed5482f61e42e3386bd2b68ddc6bac33ff73df11"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "0cce88963ee4da5a8d065216b015ac212b2de82b8786ec048d308c6713bd256d",
+      "snapshot": {
+        "scripts/tear.mjs": "d146d0ee29e0e41039a8ca278491fe3f8219d10d7da71d37b3efc7ee5a0d5481"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: scripts/tear.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "a525357a7fd3fec0e35b01fe28fda6ff83d8425a507720ab44641058dbaaf3c8",
+      "snapshot": {
+        "evals/README.md": "ead5b0fab4c870f8ae258be1b6722b79acccb1b840261d66268d575d3e381b5e"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/AGENTS.md": {
+      "fingerprint": "2c994fa215a6a4124d59ff2b4709db9d9364c4cfc7c3c835c2427ced471c629e",
+      "snapshot": {
+        "evals/notes/app/AGENTS.md": "32c1d34711732a88e84888c32c965c7ea5c93eb985061c2e0bf865c8ec82d681"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/AGENTS.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/TICKET.md": {
+      "fingerprint": "028ecb8564565d354e3efd794f7f0640916bbe492396eabf98d5ed081cd52313",
+      "snapshot": {
+        "evals/notes/app/TICKET.md": "45ff03bdc2ac512a3863ff2f8025cd27d2512aace7e7a4e3fab33ad1fd31d3e7"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/TICKET.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/src/notes.test.ts": {
+      "fingerprint": "984ea7af803bbb2fe78d8290d2693753d235d1bd77326ac9f4da5058f17ccd65",
+      "snapshot": {
+        "evals/notes/app/src/notes.test.ts": "86a9a87365126e983febeb7dbcaf9b17c9a4f063bdb63ade8803e47837a0ad4e"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/src/notes.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/src/notes.ts": {
+      "fingerprint": "ef843f7da62be881435e8c2e8d4e3f66e5710d153c11fee7a8db28c2b23b4d1b",
+      "snapshot": {
+        "evals/notes/app/src/notes.ts": "a927d80084d7d11dac0ca62780b30fb8288c0c114cf20c1c3f0fbbf88c4d4dd3"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/src/notes.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/tsconfig.json": {
+      "fingerprint": "984503f3012ddf6031fb0c9b68a4d495fb1e855b4c630fe2358b218722a37679",
+      "snapshot": {
+        "evals/notes/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/tsconfig.json at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/vitest.config.ts": {
+      "fingerprint": "9e67b4430e8ca6ad3a57b24bbe3124a45632f5ddaff750d2636c1688e3e76741",
+      "snapshot": {
+        "evals/notes/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/vitest.config.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/hidden/createPage.ts": {
+      "fingerprint": "ff80a4465ec41db945086befbae0f234d9f30e607bec52903d163f461611a817",
+      "snapshot": {
+        "evals/notes/hidden/createPage.ts": "ec20ee8931ce0e9b17d996e7e09e5eccb0ba38df52ba74d16c45e6ddc7c873ff"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/hidden/createPage.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/hidden/createSync.test.ts": {
+      "fingerprint": "9d85e1eb999c0411f25d1c13a1da529f7d441ff96e86fb147758904788642b42",
+      "snapshot": {
+        "evals/notes/hidden/createSync.test.ts": "17eee1278af30bf125093de4838f2fe597c490a551d2476a3133a12dec91c62e"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/hidden/createSync.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/solution/src/createSync.ts": {
+      "fingerprint": "fe41d6fc91d699c0868373bb86fb7bfb80463368c678c4e265de524387561c3f",
+      "snapshot": {
+        "evals/notes/solution/src/createSync.ts": "7abe27e0f9e9fe7250b063c7e97f410eb525ea2c0da4ba59c8bd5692b4ffce0a"
+      },
+      "head": "db17a8ba6e72906149804eac2863063e48c55d97",
+      "outcome": "no-change",
+      "reason": "Only the solution of the eval",
+      "evidence": [
+        "Changed: evals/notes/solution/src/createSync.ts at db17a8ba6e72906149804eac2863063e48c55d97"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "002147643a0acfd90d1b687e14693beca3d42fea13d2ae145afc3e18f4984c00",
+      "snapshot": {
+        "evals/run.mjs": "a676e4d332852ef1700616a6602d45493c8197c980478afd90fbe03e8c256414"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/run.mjs at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     }
   }

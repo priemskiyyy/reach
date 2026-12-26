@@ -923,7 +923,7 @@ test("T025 T046 a failed refresh makes only the facts the source observes errors
   const refreshing = reach.refresh();
 
   mock.rejectRefresh(new Error("read failed"));
-  await refreshing.catch(() => {});
+  await expect(refreshing).rejects.toMatchObject({ code: "SOURCE_ERROR" });
 
   expect(reach.condition({ metered: false }).get().reasons[0]?.code).not.toBe(
     "source-error",
@@ -989,4 +989,38 @@ test("T044 a refresh whose answer the source also told its listeners has updated
 
   expect(status).toBe("updated");
   expect(state.connection.type).toBe("cellular");
+});
+
+test("T041 a read that began before an event loses to it, also when it answers after the source opened", async () => {
+  const { reach, mock } = createReach({ open: "held" });
+
+  const lease = reach.start();
+  const slowRead = mock.reserve();
+
+  mock.emit(CONNECTED_CELLULAR);
+  mock.resolveOpen();
+  await lease.ready;
+  slowRead.emit(CONNECTED_WIFI);
+
+  expect(reach.state.get().connection.type).toBe("cellular");
+});
+
+test("T034 a lease that is released twice is released once", () => {
+  const { reach } = createReach({ initial: CONNECTED_WIFI });
+  const released: string[] = [];
+
+  reach.diagnostics.events.subscribe(({ type }) => {
+    if (type === "lease-released") {
+      released.push(type);
+    }
+  });
+
+  const lease = reach.start();
+
+  reach.start();
+  lease.release();
+  lease.release();
+
+  expect(released).toHaveLength(1);
+  expect(reach.diagnostics.get().leases).toBe(1);
 });
