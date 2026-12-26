@@ -5,6 +5,7 @@ import { testNetworkAdapter } from "src/testing/testNetworkAdapter";
 import type { NetworkAdapterHarness } from "src/testing/types/NetworkAdapterHarness";
 import type { FieldObservation } from "src/types/FieldObservation";
 import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
+import type { NetworkAdapterContext } from "src/types/NetworkAdapterContext";
 import { expect, test, vi } from "vitest";
 
 // A host that toggles between Wi-Fi and cellular and counts its listeners.
@@ -14,6 +15,7 @@ const createHarness = ({
   keepListener = false,
   refreshReports = true,
   cleanupThrows = false,
+  onChange = "emit",
   saveData = { status: "unknown" },
 }: {
   available?: boolean;
@@ -21,6 +23,7 @@ const createHarness = ({
   keepListener?: boolean;
   refreshReports?: boolean;
   cleanupThrows?: boolean;
+  onChange?: "emit" | "reportError" | "invalidate";
   saveData?: FieldObservation<boolean>;
 } = {}): NetworkAdapterHarness => {
   const listeners = new Set<() => void>();
@@ -41,7 +44,21 @@ const createHarness = ({
       name: "host",
       available: () => available,
       open: (context) => {
-        const listener = () => context.emit(report());
+        const listener = () => {
+          if (onChange === "emit") {
+            context.emit(report());
+
+            return;
+          }
+
+          if (onChange === "invalidate") {
+            context.invalidate();
+
+            return;
+          }
+
+          context.reportError(new Error("a payload that it cannot read"));
+        };
 
         listeners.add(listener);
 
@@ -192,4 +209,36 @@ test("a failing check leaves no session of its own behind", async () => {
   expect(harnesses.map((harness) => harness.subscriptionCount())).toEqual(
     harnesses.map(() => 0),
   );
+});
+
+test.each(["reportError", "invalidate"] satisfies (
+  "reportError" | "invalidate"
+)[])(
+  "an adapter that answers each change of its host with %s fails the suite",
+  async (onChange) => {
+    await expect(
+      testNetworkAdapter(() => createHarness({ onChange })),
+    ).rejects.toThrow("a change of the host is reported");
+  },
+);
+
+test("an adapter whose methods read their own object passes the suite", async () => {
+  await expect(
+    testNetworkAdapter(() => {
+      const harness = createHarness();
+
+      const adapter = {
+        name: "own",
+        host: harness.adapter,
+        available() {
+          return this.host.available();
+        },
+        open(context: NetworkAdapterContext) {
+          return this.host.open(context);
+        },
+      };
+
+      return { ...harness, adapter };
+    }),
+  ).resolves.toBeDefined();
 });

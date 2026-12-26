@@ -1,5 +1,6 @@
 import type { NetworkAdapterConformanceReport } from "src/testing/types/NetworkAdapterConformanceReport";
 import type { NetworkAdapterHarness } from "src/testing/types/NetworkAdapterHarness";
+import type { EvidenceStatus } from "src/types/EvidenceStatus";
 import type { FieldObservation } from "src/types/FieldObservation";
 import type { NetworkAdapter } from "src/types/NetworkAdapter";
 import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
@@ -86,7 +87,7 @@ const inspect = (adapter: NetworkAdapter<unknown>) => {
 
   const inspected: NetworkAdapter<unknown> = {
     name: adapter.name,
-    available: adapter.available,
+    available: () => adapter.available(),
     open: async (context) => {
       const record = (observation: NetworkObservation) => {
         observations.push(observation);
@@ -146,6 +147,28 @@ const inspect = (adapter: NetworkAdapter<unknown>) => {
   };
 
   return { adapter: inspected, observations, getContradictions };
+};
+
+const CONNECTION_FIELDS: NetworkField[] = [
+  "connection.status",
+  "connection.type",
+];
+
+const LOST: EvidenceStatus[] = ["error", "stale"];
+
+// The host reports a different connection, so an adapter that answers with an error or a gap has lost it.
+const assertObserved = (
+  reach: Reach<unknown>,
+  revision: number,
+  message: string,
+) => {
+  const state = reach.state.get();
+
+  const isLost = CONNECTION_FIELDS.every((field) =>
+    LOST.includes(state.evidence[field].status),
+  );
+
+  assert(state.revision > revision && !isLost, message);
 };
 
 type Started = {
@@ -235,8 +258,9 @@ const CHECKS: Check[] = [
         await harness.change();
         await harness.settle();
 
-        assert(
-          reach.state.get().revision > revision,
+        assertObserved(
+          reach,
+          revision,
           "The adapter did not report the host's change.",
         );
       }),
@@ -280,8 +304,9 @@ const CHECKS: Check[] = [
         await harness.change();
         await harness.settle();
 
-        assert(
-          reach.state.get().revision > revision,
+        assertObserved(
+          reach,
+          revision,
           "The second session did not report the host's change.",
         );
         reach.dispose();
