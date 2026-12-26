@@ -14,6 +14,7 @@ export class EndpointMonitor {
   #owners = 0;
   #cancelPending: (() => void) | null = null;
   #cancelInterval: (() => void) | null = null;
+  #cancelWaiting: (() => void) | null = null;
   #isConfirming = false;
 
   constructor(
@@ -201,6 +202,31 @@ export class EndpointMonitor {
 
     this.#skip(outcome);
     this.#scheduleInterval();
+
+    // The interval comes again by itself, and a change does not.
+    if (outcome === "capacity" && trigger !== "interval") {
+      this.#waitForSlot(trigger);
+    }
+  }
+
+  // An aborted check needs a moment until its client has let go. Its slot is not free yet when the change
+  // that ended it offers its trigger, so the trigger is offered once more when such a slot comes back.
+  #waitForSlot(trigger: MonitorTrigger) {
+    const { capacity, freed } = this.#environment;
+
+    if (capacity.detached === 0 || this.#cancelWaiting !== null) {
+      return;
+    }
+
+    this.#cancelWaiting = freed.add(() => {
+      this.#cancelWaitingStart();
+      this.offer(trigger);
+    });
+  }
+
+  #cancelWaitingStart() {
+    this.#cancelWaiting?.();
+    this.#cancelWaiting = null;
   }
 
   // A no-path report is only as new as the last event: a path that returned while
@@ -275,6 +301,7 @@ export class EndpointMonitor {
 
   #cancelTimers() {
     this.#cancelPendingStart();
+    this.#cancelWaitingStart();
     this.#cancelInterval?.();
     this.#cancelInterval = null;
   }

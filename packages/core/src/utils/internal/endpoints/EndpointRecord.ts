@@ -480,11 +480,14 @@ export class EndpointRecord {
 
     capacity.outstanding -= 1;
 
-    if (flight.settled) {
-      capacity.detached -= 1;
+    this.#environment.changed();
+
+    if (!flight.settled) {
+      return;
     }
 
-    this.#environment.changed();
+    capacity.detached -= 1;
+    this.#environment.freed.notify();
   }
 
   // Reach stops waiting; a check that still runs keeps its slot as detached work.

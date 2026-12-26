@@ -1,3 +1,5 @@
+import type { ProbeContext } from "src/types/ProbeContext";
+import type { ProbeResult } from "src/types/ProbeResult";
 import { createObservation } from "src/mock/createObservation";
 import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
 import type { Activity } from "src/types/Activity";
@@ -955,4 +957,84 @@ test("T115 a monitor that begins as the runtime runs again in the background wai
   reach.start();
 
   expect(probe.calls).toHaveLength(0);
+});
+
+// A well-behaved client: it rejects as soon as its signal aborts, as fetch does.
+const createClient = () => {
+  const calls: ProbeContext[] = [];
+
+  return {
+    calls,
+    check: (context: ProbeContext) => {
+      calls.push(context);
+
+      return new Promise<ProbeResult>((_, reject) => {
+        context.signal.addEventListener("abort", () =>
+          reject(new Error("aborted")),
+        );
+      });
+    },
+  };
+};
+
+test("T112 a network change checks every monitored endpoint again whose client honors abort", async () => {
+  const mock = createMockNetwork({ initial: CONNECTED_WIFI });
+  const clock = createTestClock();
+  const [a, b, c] = [createClient(), createClient(), createClient()];
+
+  const reach = new Reach({
+    adapter: mock.adapter,
+    clock,
+    endpoints: {
+      a: { check: a.check, staleAfter: 30_000 },
+      b: { check: b.check, staleAfter: 30_000 },
+      c: { check: c.check, staleAfter: 30_000 },
+    },
+  });
+
+  reach.start();
+  reach.endpoint("a").monitor();
+  reach.endpoint("b").monitor();
+  reach.endpoint("c").monitor();
+  clock.advance(1_500);
+  mock.emit(CONNECTED_CELLULAR);
+  await settle();
+  clock.advance(1_400);
+  await settle();
+
+  expect(reach.diagnostics.get().checks).toEqual({
+    outstanding: 3,
+    detached: 0,
+  });
+  expect([a, b, c].map(({ calls }) => calls.length)).toEqual([2, 2, 2]);
+});
+
+test("T123 a slot that comes back after the last monitor left starts nothing, and each skip starts one check at most", async () => {
+  const { reach, probe, api, clock } = createEndpointReach({
+    endpoint: { timeout: 1_000 },
+    maxOutstandingChecks: 1,
+  });
+
+  reach.start();
+
+  const stop = api.monitor();
+
+  clock.advance(1_000);
+  stop();
+
+  const again = api.monitor();
+
+  again();
+  probe.pass();
+  await settle();
+
+  expect(probe.calls).toHaveLength(1);
+
+  api.monitor();
+  clock.advance(1_000);
+  probe.pass();
+  await settle();
+  clock.advance(60_000);
+
+  expect(probe.calls).toHaveLength(2);
 });

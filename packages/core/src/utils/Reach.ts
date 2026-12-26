@@ -181,6 +181,7 @@ export class Reach<TNative, TName extends string = never> {
           reread: () => this.#runtime.reread(),
         },
         capacity: this.#capacity,
+        freed: createListeners(),
         nextCheckId: () => {
           checks += 1;
 
