@@ -1,5 +1,4 @@
 import type { NetworkCapabilities } from "@priemskiyyy/reach";
-
 import type { NetInfoProfile } from "src/types/internal/NetInfoProfile";
 import {
   METERING_FIELD,

@@ -1,7 +1,6 @@
 import type { FieldObservation } from "@priemskiyyy/reach";
-
-import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 import type { NetInfoProfile } from "src/types/internal/NetInfoProfile";
+import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 
 /**
  * Android reads the system's metering answer. iOS derives its flag from the

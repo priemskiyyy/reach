@@ -1,8 +1,7 @@
 import { testNetworkAdapter } from "@priemskiyyy/reach/testing";
-import { expect, test } from "vitest";
-
 import { browser } from "src/browser";
 import { createFakeWindow } from "src/fakeWindow.fixture";
+import { expect, test } from "vitest";
 
 test("the browser adapter keeps the adapter contract", async () => {
   const { passed } = await testNetworkAdapter(() => {

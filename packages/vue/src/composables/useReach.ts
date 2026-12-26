@@ -1,9 +1,8 @@
 import { ReachError } from "@priemskiyyy/reach";
-import { inject } from "vue";
-import type { ComputedRef } from "vue";
-
 import { REACH_CONTEXT } from "src/context/ReachContext";
 import type { ReachNetwork } from "src/types/ReachNetwork";
+import { inject } from "vue";
+import type { ComputedRef } from "vue";
 
 /**
  * Follows the nearest provider's Reach as a computed ref and throws when the

@@ -5,7 +5,6 @@ import type {
   ReachDiagnosticEventType,
   RuntimeStatus,
 } from "@priemskiyyy/reach";
-
 import type { RequestOutcome } from "example-shared/backend/types/RequestOutcome";
 import type { AutomaticDecision } from "example-shared/darkroom/backup/types/AutomaticDecision";
 import type { BackupResult } from "example-shared/darkroom/backup/types/BackupResult";

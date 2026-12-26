@@ -1,6 +1,5 @@
 import type { ConditionState } from "@priemskiyyy/reach";
 import { match } from "ts-pattern";
-
 import { AUTOMATIC_DECISIONS } from "example-shared/darkroom/backup/constants/decisions";
 import { formatReasons } from "example-shared/formatting/formatReasons";
 

@@ -1,7 +1,6 @@
+import { startDarkroom } from "example-shared/darkroom/runtime/startDarkroom";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import { startDarkroom } from "example-shared/darkroom/runtime/startDarkroom";
 import { Application } from "src/Application";
 import "src/styles.css";
 

@@ -1,5 +1,4 @@
 import { createComponent, createEffect, createMemo, onCleanup } from "solid-js";
-
 import { ReachContext } from "src/context/ReachContext";
 import type { ReachProviderProps } from "src/types/ReachProviderProps";
 

@@ -1,7 +1,5 @@
 import { Reach } from "@priemskiyyy/reach";
 import { createTestClock } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-
 import { expoNetwork } from "src/expoNetwork";
 import {
   CELLULAR_STATE,
@@ -12,6 +10,7 @@ import {
 } from "src/fakeExpoNetwork.fixture";
 import type { ExpoNetworkStateLike } from "src/types/ExpoNetworkStateLike";
 import type { ExpoPlatform } from "src/types/internal/ExpoPlatform";
+import { expect, test } from "vitest";
 
 const PLATFORMS: ExpoPlatform[] = ["ios", "android"];
 

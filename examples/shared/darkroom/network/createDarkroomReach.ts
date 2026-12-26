@@ -6,7 +6,6 @@ import type {
 } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 import { http } from "@priemskiyyy/reach-http";
-
 import type { PhotosBackend } from "example-shared/backend/types/PhotosBackend";
 import {
   API_INTERVAL,

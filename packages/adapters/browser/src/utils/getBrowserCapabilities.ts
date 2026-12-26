@@ -1,5 +1,4 @@
 import type { FieldCapability, NetworkCapabilities } from "@priemskiyyy/reach";
-
 import type { NetworkInformationLike } from "src/types/NetworkInformationLike";
 import {
   ONLINE_HINT_FIELD,

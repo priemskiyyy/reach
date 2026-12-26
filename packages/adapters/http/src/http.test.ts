@@ -6,12 +6,11 @@ import {
   observed,
 } from "@priemskiyyy/reach/mock";
 import type { ObservationInput } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-
 import { createFakeClient } from "src/fakeClient.fixture";
 import type { Health } from "src/fakeClient.fixture";
 import { http } from "src/http";
 import type { HttpEndpointOptions } from "src/types/HttpEndpointOptions";
+import { expect, test } from "vitest";
 
 const CONNECTED_WIFI: ObservationInput = {
   connection: {

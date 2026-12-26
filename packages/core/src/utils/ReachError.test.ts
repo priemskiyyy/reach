@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { ReachError } from "src/utils/ReachError";
+import { expect, test } from "vitest";
 
 test("a reach error keeps its code, message and cause", () => {
   const cause = new Error("The provider threw.");

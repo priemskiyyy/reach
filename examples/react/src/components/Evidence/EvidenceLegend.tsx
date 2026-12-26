@@ -1,11 +1,10 @@
-import type React from "react";
-
 import {
   EVIDENCE_LABELS,
   EVIDENCE_MEANINGS,
   EVIDENCE_ORDER,
 } from "example-shared/darkroom/network/constants/labels";
 import { EVIDENCE_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 export const EvidenceLegend: React.FunctionComponent = () => (

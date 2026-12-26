@@ -1,5 +1,4 @@
 import type { NetworkAdapter } from "@priemskiyyy/reach";
-
 import type { ExpoNetworkAdapterOptions } from "src/types/ExpoNetworkAdapterOptions";
 import type { ExpoNetworkLike } from "src/types/ExpoNetworkLike";
 import { getExpoCapabilities } from "src/utils/getExpoCapabilities";

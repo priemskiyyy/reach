@@ -1,7 +1,5 @@
 import { Reach } from "@priemskiyyy/reach";
 import { createTestClock } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-
 import {
   CELLULAR_STATE,
   createFakeNetInfo,
@@ -10,6 +8,7 @@ import {
 import { netInfo } from "src/netInfo";
 import type { NetInfoAdapterOptions } from "src/types/NetInfoAdapterOptions";
 import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
+import { expect, test } from "vitest";
 
 const flush = () =>
   new Promise<void>((resolve) => {

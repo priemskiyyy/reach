@@ -1,5 +1,4 @@
 import type { Transport } from "@priemskiyyy/reach";
-
 import { EXPO_CONNECTION_TYPES } from "src/utils/constants/connectionTypes";
 
 /** The transport an Expo type names; `NONE`, `UNKNOWN` and a missing type name none. */

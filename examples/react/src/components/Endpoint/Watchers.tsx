@@ -1,6 +1,5 @@
-import type React from "react";
-
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
+import type React from "react";
 import { Watcher } from "src/components/Endpoint/Watcher";
 
 type WatchersProps = { runtime: DarkroomRuntime; count: number };

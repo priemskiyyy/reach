@@ -1,5 +1,4 @@
 import type { ProbeContext } from "@priemskiyyy/reach";
-
 import type { HttpEndpointOptions } from "src/types/HttpEndpointOptions";
 import type { HttpAttempt } from "src/types/internal/HttpAttempt";
 

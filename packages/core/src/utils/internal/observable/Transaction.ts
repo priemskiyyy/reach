@@ -4,7 +4,7 @@ import type { ValueStore } from "src/utils/internal/observable/ValueStore";
 // of one store never reads another store's previous value.
 export class Transaction {
   #notifications = new Set<() => void>();
-  #effects: Array<() => void> = [];
+  #effects: (() => void)[] = [];
 
   set = <TValue>(store: ValueStore<TValue>, value: TValue) => {
     if (!store.set(value)) {

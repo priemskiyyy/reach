@@ -1,15 +1,14 @@
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import type { ReachDiagnosticEvent } from "src/types/ReachDiagnosticEvent";
+import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_CELLULAR,
   createEndpointReach,
   createReach,
   settle,
 } from "src/utils/Reach.fixture";
-import { Reach } from "src/utils/Reach";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -230,7 +229,7 @@ test("a state listener reads the snapshot of the generation it hears", () => {
     activity: "foreground",
   });
 
-  const generations: Array<[number, number]> = [];
+  const generations: [number, number][] = [];
 
   reach.start();
   reach.state.subscribe(() => {

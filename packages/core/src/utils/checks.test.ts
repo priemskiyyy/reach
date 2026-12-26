@@ -1,20 +1,18 @@
 import { runInNewContext } from "node:vm";
-
-import { expect, test, vi } from "vitest";
-
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import { observed } from "src/mock/observed";
 import type { ProbeResult } from "src/types/ProbeResult";
 import { createDeferred } from "src/utils/internal/common/createDeferred";
+import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_CELLULAR,
   CONNECTED_WIFI,
   createEndpointReach,
   settle,
 } from "src/utils/Reach.fixture";
-import { Reach } from "src/utils/Reach";
+import { expect, test, vi } from "vitest";
 
 test("T065 T066 handles are stable and observing them checks nothing", () => {
   const { reach, probe, api } = createEndpointReach();
@@ -207,7 +205,7 @@ test("T088 a result that arrives after the deadline, before its timer runs, stil
 });
 
 test("T077 T078 a recheck never hides the result it may replace", async () => {
-  const verdicts: Array<"pass" | "fail"> = ["pass", "fail"];
+  const verdicts: ("pass" | "fail")[] = ["pass", "fail"];
 
   for (const verdict of verdicts) {
     const { reach, probe, api } = createEndpointReach();
@@ -301,7 +299,7 @@ test("T098 two endpoints never share a check, whatever they call", async () => {
 });
 
 test("T099 a check that calls check again joins itself", async () => {
-  const reentered: Array<Promise<unknown>> = [];
+  const reentered: Promise<unknown>[] = [];
 
   const holder: { check: () => Promise<unknown> } = {
     check: () => Promise.resolve(),
@@ -733,7 +731,7 @@ test("a check started when another endpoint's check is superseded belongs to the
     endpoints: { first: first.definition, second: second.definition },
   });
 
-  const started: Array<Promise<unknown>> = [];
+  const started: Promise<unknown>[] = [];
 
   reach.start();
   reach

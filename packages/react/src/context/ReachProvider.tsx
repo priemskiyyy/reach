@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-
 import { ReachContext } from "src/context/ReachContext";
 import type { ReachProviderProps } from "src/types/ReachProviderProps";
 

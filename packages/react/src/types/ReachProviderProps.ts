@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import type { ReachNetwork } from "src/types/ReachNetwork";
 
 /**

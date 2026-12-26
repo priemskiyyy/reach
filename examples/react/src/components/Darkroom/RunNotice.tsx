@@ -1,9 +1,8 @@
-import type React from "react";
-
 import { TRIGGER_LABELS } from "example-shared/darkroom/backup/constants/labels";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { formatBackupRun } from "example-shared/formatting/formatBackupRun";
 import { BACKUP_RESULT_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { useObservable } from "src/hooks/useObservable";
 

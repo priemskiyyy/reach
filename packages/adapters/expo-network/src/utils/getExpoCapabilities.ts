@@ -1,5 +1,4 @@
 import type { NetworkCapabilities } from "@priemskiyyy/reach";
-
 import type { ExpoPlatform } from "src/types/internal/ExpoPlatform";
 import {
   NATIVE_PATH_FIELD,

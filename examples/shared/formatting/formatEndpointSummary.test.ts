@@ -1,6 +1,5 @@
 import type { EndpointObservation, EndpointState } from "@priemskiyyy/reach";
 import { expect, test } from "vitest";
-
 import { formatCheckRequest } from "example-shared/formatting/formatCheckRequest";
 import { formatEndpointSummary } from "example-shared/formatting/formatEndpointSummary";
 

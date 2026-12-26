@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { ExpoNetworkStateLike } from "src/types/ExpoNetworkStateLike";
 import { readExpoObservation } from "src/utils/readExpoObservation";
+import { expect, test } from "vitest";
 
 // Every state Expo Network can hand over, judged by Expo's contract as documented in the
 // adapter: Android answers NONE with no active network, and iOS's one-shot read answers
@@ -18,8 +17,8 @@ test("no Expo state turns an ambiguous or negative report into offline, or iOS i
   ];
 
   const flags = [true, false, undefined];
-  const platforms: Array<"ios" | "android"> = ["ios", "android"];
-  const reports: Array<"event" | "read"> = ["event", "read"];
+  const platforms: ("ios" | "android")[] = ["ios", "android"];
+  const reports: ("event" | "read")[] = ["event", "read"];
 
   for (const platform of platforms) {
     for (const report of reports) {

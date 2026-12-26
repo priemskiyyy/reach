@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { EndpointDefinition } from "src/types/EndpointDefinition";
 import { resolveEndpoint } from "src/utils/internal/endpoints/resolveEndpoint";
+import { expect, test } from "vitest";
 
 const check: EndpointDefinition["check"] = () => ({
   verdict: "pass",

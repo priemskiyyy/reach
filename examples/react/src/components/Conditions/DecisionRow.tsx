@@ -1,13 +1,11 @@
-import type { Condition } from "@priemskiyyy/reach";
-import type { ConditionStatus } from "@priemskiyyy/reach";
+import type { Condition, ConditionStatus } from "@priemskiyyy/reach";
 import { useCondition } from "@priemskiyyy/reach-react";
-
 import {
   CONDITION_LABELS,
   CONDITION_STATUS_ORDER,
 } from "example-shared/darkroom/network/constants/labels";
-import type { Tone } from "example-shared/ui/types/Tone";
 import { decisionStyles } from "example-shared/ui/styles/decisionStyles";
+import type { Tone } from "example-shared/ui/types/Tone";
 import { Badge } from "src/components/Badge/Badge";
 
 type DecisionRowProps<TDecision extends string> = {

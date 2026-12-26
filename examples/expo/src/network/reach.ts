@@ -2,16 +2,15 @@ import { Reach } from "@priemskiyyy/reach";
 import { http } from "@priemskiyyy/reach-http";
 import { netInfo } from "@priemskiyyy/reach-netinfo";
 import NetInfo from "@react-native-community/netinfo";
-import { Platform } from "react-native";
-
-import { createDarkroomConditions } from "example-shared/darkroom/network/createDarkroomConditions";
 import {
   API_INTERVAL,
   API_STALE_AFTER,
   API_TIMEOUT,
 } from "example-shared/darkroom/network/constants/endpoint";
+import { createDarkroomConditions } from "example-shared/darkroom/network/createDarkroomConditions";
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
 import { createValueStore } from "example-shared/utils/createValueStore";
+import { Platform } from "react-native";
 import { appActivity } from "src/network/appActivity";
 import { readHealth } from "src/network/readHealth";
 

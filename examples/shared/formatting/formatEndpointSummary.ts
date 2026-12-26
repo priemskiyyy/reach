@@ -1,5 +1,4 @@
 import type { EndpointObservation, EndpointState } from "@priemskiyyy/reach";
-
 import { API_STALE_AFTER } from "example-shared/darkroom/network/constants/endpoint";
 import { formatObservation } from "example-shared/formatting/formatObservation";
 import { formatSeconds } from "example-shared/formatting/formatSeconds";

@@ -1,9 +1,8 @@
 import type { ProbeContext } from "@priemskiyyy/reach";
-import { z } from "zod";
-
 import { ACCOUNT_HEADER } from "example-shared/backend/constants/headers";
 import type { Health } from "example-shared/backend/types/Health";
 import { API_URL } from "src/utils/constants/apiUrl";
+import { z } from "zod";
 
 const healthSchema = z.object({ status: z.enum(["ready", "degraded"]) });
 

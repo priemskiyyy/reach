@@ -1,5 +1,4 @@
 import type { ConnectionType } from "@priemskiyyy/reach";
-
 import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 
 /** NetInfo's explicit `none` with a disconnected state: the one report trusted as no path. */

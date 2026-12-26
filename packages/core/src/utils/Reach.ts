@@ -28,8 +28,8 @@ import { resolveCount } from "src/utils/internal/options/resolveCount";
 import { resolveDuration } from "src/utils/internal/options/resolveDuration";
 import { reportUnhandledError } from "src/utils/internal/reporting/reportUnhandledError";
 import { NetworkRuntime } from "src/utils/internal/runtime/NetworkRuntime";
-import { ReachError } from "src/utils/ReachError";
 import { DeadlineScheduler } from "src/utils/internal/scheduling/DeadlineScheduler";
+import { ReachError } from "src/utils/ReachError";
 
 /**
  * One application-owned model of network evidence over one connectivity

@@ -1,7 +1,4 @@
 import { ReachProvider } from "@priemskiyyy/reach-react";
-import type React from "react";
-import { useState } from "react";
-
 import { refreshNetwork } from "example-shared/darkroom/network/refreshNetwork";
 import { requestChecks } from "example-shared/darkroom/network/requestChecks";
 import type { CheckRequest } from "example-shared/darkroom/network/types/CheckRequest";
@@ -11,6 +8,8 @@ import { createDarkroomRuntime } from "example-shared/darkroom/runtime/createDar
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import type { DarkroomServices } from "example-shared/darkroom/runtime/types/DarkroomServices";
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
+import { useState } from "react";
+import type React from "react";
 import { LatestCheckPanel } from "src/components/Check/LatestCheckPanel";
 import { ConditionsPanel } from "src/components/Conditions/ConditionsPanel";
 import { DecisionsPanel } from "src/components/Conditions/DecisionsPanel";

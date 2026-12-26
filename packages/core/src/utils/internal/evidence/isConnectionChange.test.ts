@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
 import { createObservation } from "src/mock/createObservation";
 import { observed } from "src/mock/observed";
 import type { ObservationInput } from "src/mock/types/ObservationInput";
 import { isConnectionChange } from "src/utils/internal/evidence/isConnectionChange";
 import { readObservation } from "src/utils/internal/evidence/readObservation";
+import { expect, test } from "vitest";
 
 const factsOf = (input: ObservationInput) =>
   readObservation(createObservation(input), 0);

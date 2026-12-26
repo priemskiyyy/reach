@@ -1,9 +1,8 @@
-import type React from "react";
-
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { formatRuntimeStatus } from "example-shared/formatting/formatRuntimeStatus";
 import { RUNTIME_TONES } from "example-shared/ui/constants/tones";
 import { dotStyles } from "example-shared/ui/styles/dotStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { useObservable } from "src/hooks/useObservable";
 

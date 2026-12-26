@@ -1,5 +1,4 @@
 import { expect, test, vi } from "vitest";
-
 import { createSelection } from "./createSelection.js";
 
 test("T055 the same value selects once", () => {

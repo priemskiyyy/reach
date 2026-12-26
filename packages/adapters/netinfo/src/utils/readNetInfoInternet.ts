@@ -1,7 +1,6 @@
 import type { ConnectionType, FieldObservation } from "@priemskiyyy/reach";
-
-import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 import type { NetInfoProfile } from "src/types/internal/NetInfoProfile";
+import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 import { isNoPath } from "src/utils/isNoPath";
 
 /**

@@ -1,14 +1,12 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-
 import { Reach } from "@priemskiyyy/reach";
 import type { ProbeContext } from "@priemskiyyy/reach";
 import { createMockNetwork, observed } from "@priemskiyyy/reach/mock";
 import type { ObservationInput } from "@priemskiyyy/reach/mock";
-import { afterAll, beforeAll, expect, test } from "vitest";
-
 import { http } from "src/http";
 import type { HttpEndpointOptions } from "src/types/HttpEndpointOptions";
+import { afterAll, beforeAll, expect, test } from "vitest";
 
 type Health = { status: "ready" | "degraded" };
 
@@ -27,7 +25,7 @@ const CELLULAR: ObservationInput = {
 };
 
 // Every request the server saw, and whether its client went away before an answer.
-const seen: Array<{ path: string; abandoned: boolean }> = [];
+const seen: { path: string; abandoned: boolean }[] = [];
 
 // A health endpoint on loopback: ready, degraded, failing, or never answering.
 const server = createServer((request, response) => {

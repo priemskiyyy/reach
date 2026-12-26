@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
 import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
 import { copyCapabilities } from "src/utils/internal/evidence/copyCapabilities";
+import { expect, test } from "vitest";
 
 test("published capabilities are a frozen copy the adapter cannot change later", () => {
-  const bases: Array<"native-metering" | "custom"> = ["native-metering"];
+  const bases: ("native-metering" | "custom")[] = ["native-metering"];
 
   const declared: NetworkCapabilities = {
     ...MOCK_CAPABILITIES,

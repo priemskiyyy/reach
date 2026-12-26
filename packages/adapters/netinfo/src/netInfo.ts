@@ -1,8 +1,7 @@
 import type { NetworkAdapter } from "@priemskiyyy/reach";
-
+import type { NetInfoProfile } from "src/types/internal/NetInfoProfile";
 import type { NetInfoAdapterOptions } from "src/types/NetInfoAdapterOptions";
 import type { NetInfoLike } from "src/types/NetInfoLike";
-import type { NetInfoProfile } from "src/types/internal/NetInfoProfile";
 import { getNetInfoCapabilities } from "src/utils/getNetInfoCapabilities";
 import { isNativePlatform } from "src/utils/isNativePlatform";
 import { readNetInfoObservation } from "src/utils/readNetInfoObservation";

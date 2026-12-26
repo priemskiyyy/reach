@@ -7,13 +7,12 @@ import {
   WarningCircle,
 } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import type { NetworkSource } from "example-shared/darkroom/network/types/NetworkSource";
 import type { DarkroomServices } from "example-shared/darkroom/runtime/types/DarkroomServices";
 import { LATENCY_OPTIONS } from "example-shared/lab/constants/latencyOptions";
 import { LINK_OPTIONS } from "example-shared/lab/constants/linkOptions";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { LabControl } from "src/components/Lab/LabControl";
 import { LabField } from "src/components/Lab/LabField";

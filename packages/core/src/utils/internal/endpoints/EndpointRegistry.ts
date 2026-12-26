@@ -36,7 +36,7 @@ export class EndpointRegistry {
   #environment: EndpointEnvironment;
   #activity: ObservableValue<Activity> | null;
   #lastActivity: Activity = "unknown";
-  #subscriptions: Array<() => void> = [];
+  #subscriptions: (() => void)[] = [];
 
   constructor(
     definitions: Record<string, EndpointDefinition>,

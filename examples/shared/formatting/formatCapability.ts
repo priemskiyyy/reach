@@ -1,5 +1,4 @@
 import type { FieldCapability } from "@priemskiyyy/reach";
-
 import {
   BASIS_LABELS,
   NOTIFICATION_LABELS,

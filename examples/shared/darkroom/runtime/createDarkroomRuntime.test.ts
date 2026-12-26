@@ -1,9 +1,8 @@
 import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { afterEach, expect, test, vi } from "vitest";
-
+import { startDarkroom } from "example-shared/darkroom/runtime/startDarkroom";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import type { DarkroomServices } from "example-shared/darkroom/runtime/types/DarkroomServices";
-import { startDarkroom } from "example-shared/darkroom/runtime/startDarkroom";
 
 const FOREGROUND: ObservableValue<Activity> = {
   get: () => "foreground",

@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { createSelection } from "src/utils/createSelection";
+import { expect, test, vi } from "vitest";
 
 test("T055 the same value selects once", () => {
   const value = { count: 1 };

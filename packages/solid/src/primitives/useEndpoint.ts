@@ -1,6 +1,5 @@
 import type { EndpointHandle, EndpointState } from "@priemskiyyy/reach";
 import type { Accessor } from "solid-js";
-
 import { SERVER_ENDPOINT_STATE } from "src/constants/serverSnapshots";
 import { useSelectedValue } from "src/primitives/internal/useSelectedValue";
 import type { SelectorOptions } from "src/types/SelectorOptions";

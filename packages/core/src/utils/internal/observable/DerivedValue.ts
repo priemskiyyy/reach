@@ -47,7 +47,7 @@ export class DerivedValue<TValue> {
   #reading = false;
   #listeners: Listeners;
   #announced: { value: TValue } | null = null;
-  #unsubscribes: Array<() => void> = [];
+  #unsubscribes: (() => void)[] = [];
 
   constructor({
     sources,
@@ -121,7 +121,7 @@ export class DerivedValue<TValue> {
   }
 
   #attach() {
-    const unsubscribes: Array<() => void> = [];
+    const unsubscribes: (() => void)[] = [];
 
     try {
       for (const source of this.#sources) {

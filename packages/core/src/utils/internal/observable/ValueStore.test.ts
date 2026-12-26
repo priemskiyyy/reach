@@ -1,6 +1,5 @@
-import { expect, test, vi } from "vitest";
-
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
+import { expect, test, vi } from "vitest";
 
 test("setting installs without notifying and answers whether the value changed", () => {
   const store = new ValueStore(1);

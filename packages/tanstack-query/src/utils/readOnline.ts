@@ -1,5 +1,4 @@
 import type { ConditionStatus } from "@priemskiyyy/reach";
-
 import type { OnlineEventListenerOptions } from "src/types/OnlineEventListenerOptions";
 
 /** `met` is online and `unmet` offline; `unknown` follows the policy, and `null` publishes nothing. */

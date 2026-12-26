@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createObservation } from "src/mock/createObservation";
 import { observed } from "src/mock/observed";
 import {
@@ -10,6 +8,7 @@ import { getFailedFacts } from "src/utils/internal/evidence/getFailedFacts";
 import { getStaleFacts } from "src/utils/internal/evidence/getStaleFacts";
 import { isSameFacts } from "src/utils/internal/evidence/isSameFacts";
 import { readObservation } from "src/utils/internal/evidence/readObservation";
+import { expect, test } from "vitest";
 
 test("T001 the unknown state is deterministic and frozen", () => {
   expect(UNKNOWN_NETWORK_STATE).toMatchObject({

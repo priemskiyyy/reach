@@ -1,6 +1,5 @@
 import type { ObservableValue } from "@priemskiyyy/reach";
 import { useMemo, useSyncExternalStore } from "react";
-
 import { createSelection } from "src/utils/createSelection";
 
 /**

@@ -1,5 +1,4 @@
 import type { FieldObservation } from "@priemskiyyy/reach";
-
 import type { ExpoPath } from "src/types/internal/ExpoPath";
 
 /** The path itself: connected, disconnected for a trusted no path, or unknown. */

@@ -1,9 +1,8 @@
 import { useEndpoint } from "@priemskiyyy/reach-react";
-import type React from "react";
-
 import { ENDPOINT_STATUS_LABELS } from "example-shared/darkroom/network/constants/labels";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { ENDPOINT_STATUS_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type WatcherProps = { runtime: DarkroomRuntime; number: number };

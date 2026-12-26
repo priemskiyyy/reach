@@ -1,10 +1,9 @@
 import type { EndpointState } from "@priemskiyyy/reach";
-import type React from "react";
-
 import { API_STALE_AFTER } from "example-shared/darkroom/network/constants/endpoint";
 import { FRESHNESS_LABELS } from "example-shared/darkroom/network/constants/labels";
 import { formatSeconds } from "example-shared/formatting/formatSeconds";
 import { meterStyles } from "example-shared/ui/styles/meterStyles";
+import type React from "react";
 
 type FreshnessMeterProps = { state: EndpointState; now: number };
 

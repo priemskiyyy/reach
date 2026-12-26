@@ -1,10 +1,9 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
-import { CONNECTED_WIFI, createEndpointReach } from "src/utils/Reach.fixture";
 import { Reach } from "src/utils/Reach";
+import { CONNECTED_WIFI, createEndpointReach } from "src/utils/Reach.fixture";
+import { expect, test, vi } from "vitest";
 
 test("T081 a pass expires on its own and observers hear about it", async () => {
   const { reach, probe, api, clock } = createEndpointReach();

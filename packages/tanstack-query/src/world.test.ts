@@ -5,10 +5,9 @@ import {
   createTestClock,
   observed,
 } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-
 import { createFakeOnlineManager } from "src/fakes.fixture";
 import { toOnlineEventListener } from "src/toOnlineEventListener";
+import { expect, test } from "vitest";
 
 // The world is what the fake source reported and whether a session was open to
 // hear it. The expectation comes from that log, never from Reach's own model.
@@ -176,7 +175,7 @@ test("the online manager follows what the world said, whatever the unknown polic
       }
     }
 
-    const policies: Array<"online" | "offline"> = ["online", "offline"];
+    const policies: ("online" | "offline")[] = ["online", "offline"];
 
     for (const unknown of policies) {
       await play(steps, unknown);

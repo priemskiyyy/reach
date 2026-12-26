@@ -5,12 +5,11 @@ import {
   createTestClock,
   observed,
 } from "@priemskiyyy/reach/mock";
-import { createSSRApp, defineComponent, h } from "vue";
-
 import { useCondition } from "src/composables/useCondition";
 import { useEndpoint } from "src/composables/useEndpoint";
 import { useNetwork } from "src/composables/useNetwork";
 import { ReachProvider } from "src/context/ReachProvider";
+import { createSSRApp, defineComponent, h } from "vue";
 
 // A connected, online Reach whose view reads a fact, a condition and an endpoint below a starting provider.
 export const createView = () => {

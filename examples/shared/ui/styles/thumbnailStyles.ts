@@ -1,5 +1,4 @@
 import { cva } from "class-variance-authority";
-
 import type { PhotoHue } from "example-shared/darkroom/photos/types/PhotoHue";
 
 export const thumbnailStyles = cva(

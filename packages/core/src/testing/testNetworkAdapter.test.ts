@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import { createObservation } from "src/mock/createObservation";
 import { observed } from "src/mock/observed";
 import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
@@ -7,6 +5,7 @@ import { testNetworkAdapter } from "src/testing/testNetworkAdapter";
 import type { NetworkAdapterHarness } from "src/testing/types/NetworkAdapterHarness";
 import type { FieldObservation } from "src/types/FieldObservation";
 import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
+import { expect, test, vi } from "vitest";
 
 // A host that toggles between Wi-Fi and cellular and counts its listeners.
 const createHarness = ({

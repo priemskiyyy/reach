@@ -1,5 +1,4 @@
 import type { ConditionStatus } from "@priemskiyyy/reach";
-
 import type { AutomaticDecision } from "example-shared/darkroom/backup/types/AutomaticDecision";
 import type { ManualDecision } from "example-shared/darkroom/backup/types/ManualDecision";
 

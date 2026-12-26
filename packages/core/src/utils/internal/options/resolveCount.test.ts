@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { resolveCount } from "src/utils/internal/options/resolveCount";
+import { expect, test } from "vitest";
 
 test("a left-out count is its default and a given one is kept", () => {
   expect(resolveCount("maxOutstandingChecks", undefined, 4)).toBe(4);

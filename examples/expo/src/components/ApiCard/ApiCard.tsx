@@ -1,7 +1,4 @@
 import { useEndpoint, useNetwork } from "@priemskiyyy/reach-react";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import {
   ENDPOINT_STATUS_LABELS,
   FRESHNESS_LABELS,
@@ -13,6 +10,8 @@ import {
   ENDPOINT_STATUS_TONES,
   FRESHNESS_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Button } from "src/components/Button/Button";
 import { Card } from "src/components/Card/Card";

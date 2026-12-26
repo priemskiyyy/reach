@@ -1,6 +1,5 @@
 import type { Condition, ConditionState } from "@priemskiyyy/reach";
 import type { Accessor } from "solid-js";
-
 import { SERVER_CONDITION_STATE } from "src/constants/serverSnapshots";
 import { useSelectedValue } from "src/primitives/internal/useSelectedValue";
 import type { SelectorOptions } from "src/types/SelectorOptions";

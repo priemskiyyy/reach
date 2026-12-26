@@ -1,10 +1,9 @@
 import { Camera, CloudArrowUp } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { Photo } from "example-shared/darkroom/photos/types/Photo";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { formatPhotoCount } from "example-shared/formatting/formatPhotoCount";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { RunNotice } from "src/components/Darkroom/RunNotice";
 
 type BackupBarProps = {

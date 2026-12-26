@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import type { Activity } from "src/types/Activity";
 import type { MonitorTrigger } from "src/types/MonitorTrigger";
@@ -8,6 +6,7 @@ import { Reach } from "src/utils/Reach";
 import { settle } from "src/utils/Reach.fixture";
 import { createWorld } from "src/world/createWorld.fixture";
 import type { Truth } from "src/world/types/Truth";
+import { expect, test } from "vitest";
 
 // What the fuzz found and Reach fixed, each as a short script against the fake
 // world. The expectation comes from what the world held, never from Reach's model.

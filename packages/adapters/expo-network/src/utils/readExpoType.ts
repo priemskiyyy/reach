@@ -1,5 +1,4 @@
 import type { FieldObservation, Transport } from "@priemskiyyy/reach";
-
 import type { ExpoPath } from "src/types/internal/ExpoPath";
 
 /** A transport while connected, `none` for a trusted no path; an ambiguous `NONE` is no type at all. */

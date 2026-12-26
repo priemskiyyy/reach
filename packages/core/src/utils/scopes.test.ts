@@ -1,13 +1,12 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import type { MonitorTrigger } from "src/types/MonitorTrigger";
 import type { ReachDiagnosticEvent } from "src/types/ReachDiagnosticEvent";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
-import { CONNECTED_WIFI, settle } from "src/utils/Reach.fixture";
 import { Reach } from "src/utils/Reach";
+import { CONNECTED_WIFI, settle } from "src/utils/Reach.fixture";
+import { expect, test, vi } from "vitest";
 
 const createScopedReach = (initial: string | null, on?: MonitorTrigger[]) => {
   const scope = new ValueStore<string | null>(initial);
@@ -404,7 +403,7 @@ test("a check is never sent for a key a listener already replaced", async () => 
   });
 
   const api = reach.endpoint("api");
-  const checks: Array<Promise<unknown>> = [];
+  const checks: Promise<unknown>[] = [];
 
   // Subscribed before the Reach, so it asks for the new key first.
   scope.observable.subscribe(() => {

@@ -1,5 +1,4 @@
 import type { EndpointObservation } from "@priemskiyyy/reach";
-
 import { VERDICT_PHRASES } from "example-shared/darkroom/network/constants/labels";
 import { formatCheckReason } from "example-shared/formatting/formatCheckReason";
 

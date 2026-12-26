@@ -1,5 +1,4 @@
 import type { NetworkObservation } from "@priemskiyyy/reach";
-
 import type { ExpoNetworkStateLike } from "src/types/ExpoNetworkStateLike";
 import type { ExpoPlatform } from "src/types/internal/ExpoPlatform";
 import type { ExpoReport } from "src/types/internal/ExpoReport";

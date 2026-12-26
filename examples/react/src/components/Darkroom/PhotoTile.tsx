@@ -1,10 +1,9 @@
-import type React from "react";
-
 import { PHOTO_BACKUP_LABELS } from "example-shared/darkroom/backup/constants/labels";
 import type { Photo } from "example-shared/darkroom/photos/types/Photo";
 import { formatPhotoBackup } from "example-shared/formatting/formatPhotoBackup";
 import { PHOTO_BACKUP_TONES } from "example-shared/ui/constants/tones";
 import { thumbnailStyles } from "example-shared/ui/styles/thumbnailStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type PhotoTileProps = { photo: Photo };

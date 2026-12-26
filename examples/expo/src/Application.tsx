@@ -1,10 +1,9 @@
-import type React from "react";
-import { useState } from "react";
-import { ScrollView, StyleSheet } from "react-native";
-
 import { requestChecks } from "example-shared/darkroom/network/requestChecks";
 import type { CheckRequest } from "example-shared/darkroom/network/types/CheckRequest";
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
+import type React from "react";
+import { useState } from "react";
+import { ScrollView, StyleSheet } from "react-native";
 import { AccountSwitcher } from "src/components/AccountSwitcher/AccountSwitcher";
 import { ApiCard } from "src/components/ApiCard/ApiCard";
 import { ConditionList } from "src/components/ConditionList/ConditionList";

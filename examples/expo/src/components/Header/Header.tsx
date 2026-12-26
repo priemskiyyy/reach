@@ -1,8 +1,7 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatRuntimeStatus } from "example-shared/formatting/formatRuntimeStatus";
 import { RUNTIME_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { useObservable } from "src/hooks/useObservable";
 import { reach } from "src/network/reach";

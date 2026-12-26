@@ -1,7 +1,6 @@
-import { expect, test, vi } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import { DeadlineScheduler } from "src/utils/internal/scheduling/DeadlineScheduler";
+import { expect, test, vi } from "vitest";
 
 test("T089 many deadlines share one armed timer and run in order", () => {
   const clock = createTestClock();

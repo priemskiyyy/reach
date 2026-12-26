@@ -1,7 +1,6 @@
-import type { z } from "zod";
-
 import type { PhotosBackend } from "example-shared/backend/types/PhotosBackend";
 import type { backendChange } from "src/requests";
+import type { z } from "zod";
 
 export const applyBackendChange = (
   backend: PhotosBackend,

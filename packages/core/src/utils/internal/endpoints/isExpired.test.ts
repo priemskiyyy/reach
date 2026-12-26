@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createTestClock } from "src/mock/createTestClock";
 import { isExpired } from "src/utils/internal/endpoints/isExpired";
+import { expect, test } from "vitest";
 
 const STALE_AFTER = 30_000;
 

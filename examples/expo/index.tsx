@@ -1,6 +1,5 @@
 import { ReachProvider } from "@priemskiyyy/reach-react";
 import { registerRootComponent } from "expo";
-
 import { Application } from "src/Application";
 import { api, reach } from "src/network/reach";
 

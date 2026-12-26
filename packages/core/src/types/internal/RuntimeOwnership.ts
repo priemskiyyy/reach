@@ -1,5 +1,5 @@
-import type { NetworkSession } from "src/types/NetworkSession";
 import type { RuntimeSession } from "src/types/internal/RuntimeSession";
+import type { NetworkSession } from "src/types/NetworkSession";
 import type { ReachError } from "src/utils/ReachError";
 
 export type RuntimeOwnership =

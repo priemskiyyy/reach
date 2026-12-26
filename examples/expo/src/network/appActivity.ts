@@ -12,7 +12,7 @@ const ACTIVITIES: Record<AppStateStatus, Activity> = {
 
 // React Native types the current state as a plain string from 0.87, and a later release can add a status.
 const isStatus = (state: string): state is AppStateStatus =>
-  Object.prototype.hasOwnProperty.call(ACTIVITIES, state);
+  Object.hasOwn(ACTIVITIES, state);
 
 const readActivity = (state: string | null | undefined): Activity => {
   if (state === null || state === undefined || !isStatus(state)) {

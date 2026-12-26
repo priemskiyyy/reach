@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { ACCOUNT_HEADER } from "example-shared/backend/constants/headers";
 import { createDarkroomServer } from "src/createDarkroomServer";
+import { expect, test } from "vitest";
 
 const listen = async () => {
   const host = createDarkroomServer();

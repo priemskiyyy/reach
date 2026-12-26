@@ -1,8 +1,7 @@
-import { expect, test, vi } from "vitest";
-
 import type { ObservableValue } from "src/types/ObservableValue";
 import { DerivedValue } from "src/utils/internal/observable/DerivedValue";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
+import { expect, test, vi } from "vitest";
 
 const countSubscriptions = <TValue>(source: ObservableValue<TValue>) => {
   const counter = { active: 0, total: 0 };

@@ -1,5 +1,4 @@
 import type { Condition, ConditionStatus } from "@priemskiyyy/reach";
-
 import type { OnlineEventListener } from "src/types/OnlineEventListener";
 
 /**

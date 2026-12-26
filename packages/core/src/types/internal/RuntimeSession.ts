@@ -1,5 +1,5 @@
-import type { RefreshResult } from "src/types/RefreshResult";
 import type { SourceIntake } from "src/types/internal/SourceIntake";
+import type { RefreshResult } from "src/types/RefreshResult";
 import type { ResourceScope } from "src/utils/internal/runtime/ResourceScope";
 
 export type RefreshFlight = {
