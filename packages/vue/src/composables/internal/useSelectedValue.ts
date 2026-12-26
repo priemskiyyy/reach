@@ -26,12 +26,13 @@ export const useSelectedValue = <TValue, TSelected>(
     watch(
       observable,
       (current) => {
-        snapshot.value = current.get();
+        // Subscribed before the read, so a change that the subscription brings is not missed.
         onWatcherCleanup(
           current.subscribe(() => {
             snapshot.value = current.get();
           }),
         );
+        snapshot.value = current.get();
       },
       { immediate: true, flush: "sync" },
     );
