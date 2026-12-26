@@ -408,15 +408,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "870f111e3a341c4578b9c31651fca78196b2c8b68488517708718a3cecb042f6",
+      "fingerprint": "6d96c33f0e021cf596c8a994f285c919480dabf3db2dfe620b1ee746627efa67",
       "snapshot": {
-        "CONTRIBUTING.md": "6557421791425b801933c963a4459bee389a595a5b9936a88282ca6047fb26bd"
+        "CONTRIBUTING.md": "a9e9a16302beb25c40d6730f1c92e42db6a4dce27b778177bae261b41623fcb1"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: CONTRIBUTING.md at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -432,15 +432,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "94082367d67304628d7e462b87c097a1fc497615453cab73d5828fefc97e05b2",
+      "fingerprint": "6436747828ebeb92f44b4c7b70f79f899b98ce89ebf3f717afde677e33aaf1f0",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "e29b830978b8bdf09edbe5a34d38f221dd7aa5fec925397a845088dd8c909c77"
+        ".github/workflows/packages.test.yml": "d091e434b3dd1fb907cb352a8dd05ac317feb11efa74552b370fda76b0c79239"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: .github/workflows/packages.test.yml at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:scripts/snippets.app/appActivity.d.ts": {
@@ -552,15 +552,15 @@
       ]
     },
     "source:.github/REPOSITORY_SETUP.md": {
-      "fingerprint": "efe1c457dd432fb9b04f9dc4dd39b07eddf961f9d29d5d31f195726d1d698299",
+      "fingerprint": "8560ea699fea921f08b0863e08c32b033af815f6f33cfd93aaa1bf37ea1ebef6",
       "snapshot": {
-        ".github/REPOSITORY_SETUP.md": "f1ef100b44136da5f7116f460023733ed6e6bb15f4360bdf511dc08f9dabc69b"
+        ".github/REPOSITORY_SETUP.md": "facf876241b378ac7c01102f0b27f85f022511485a604365473dc6869d855599"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: .github/REPOSITORY_SETUP.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: .github/REPOSITORY_SETUP.md at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:.gitignore": {
@@ -636,15 +636,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "eb9cfb39e5624cea3d0dec9987613a9a201733ca9db196017c1d59d98263ee2a",
+      "fingerprint": "3086f0042814151b18022b5a434b2052b5b01b2391aab26e5dbe8dec6e06b723",
       "snapshot": {
-        "docs/verification.md": "9fe257516cd8aa3458466bc55f3f2fadccd3e941503f7e409b9ba01cbafbc67e"
+        "docs/verification.md": "a633a66431a7833efb30cfd1c95ab2a3fdc3c16147b86cbfd160ebccc3c43963"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: docs/verification.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: docs/verification.md at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:eslint.config.js": {
@@ -2556,15 +2556,15 @@
       ]
     },
     "source:packages/core/src/utils/checks.test.ts": {
-      "fingerprint": "42a2267aec873fbf28a44b49e0490736aed616c7b35773a1d3a724cae9ef7393",
+      "fingerprint": "e8939edd2fffa21a6568a540686825ce3b4562d374c7eb05c85c22c156b0809a",
       "snapshot": {
-        "packages/core/src/utils/checks.test.ts": "6b5ebd220705ba1e85c228d017af5f9123a9b22d66bab253894be18d9b6af0f2"
+        "packages/core/src/utils/checks.test.ts": "e7a27d9d93d47561a56a2283b8066969c828fca83d06bb35570271ca3f487bd9"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/checks.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/checks.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/combinators.test.ts": {
@@ -2604,15 +2604,15 @@
       ]
     },
     "source:packages/core/src/utils/freshness.test.ts": {
-      "fingerprint": "27143444583d0caf1cfe125f29909e4100aafd2b96e9957455c50134891fc132",
+      "fingerprint": "9e4ec1f4f97d8a12d93005fa0ca676e35defe021b681513af3ae91c9e8a76874",
       "snapshot": {
-        "packages/core/src/utils/freshness.test.ts": "d70db28d514853222297116ef642c473e8da3f0387ec78451dc08099ba5928d5"
+        "packages/core/src/utils/freshness.test.ts": "482dc226f19839747995df9b709d95520d975d6c946e21be3444587f4f52b1d3"
       },
-      "head": "0a786740590b323da48ce213f181079923a51441",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Tests, and a comment that moved",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/freshness.test.ts at 0a786740590b323da48ce213f181079923a51441"
+        "Changed: packages/core/src/utils/freshness.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/internal/clock/createSystemClock.test.ts": {
@@ -2856,15 +2856,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/observable/ValueStore.test.ts": {
-      "fingerprint": "ddd1755891d8a2f1137f9e4e32a2b892774c7832286075c233ee919ce26b9431",
+      "fingerprint": "b550ed6dacc8e5ae9e4b310527b0dfeac727cc3aea1f2fe62f78d86c790da94c",
       "snapshot": {
-        "packages/core/src/utils/internal/observable/ValueStore.test.ts": "afd28454ea4f6c0281725e43e6248ccd34a4067960c4fb69bd313db5e5676d1e"
+        "packages/core/src/utils/internal/observable/ValueStore.test.ts": "c274be6f736a7d4f29ed0c16622669ce34863d64c04049a931685ef21bd9766c"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/observable/ValueStore.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/internal/observable/ValueStore.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/internal/options/resolveCount.test.ts": {
@@ -2928,15 +2928,15 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "d49d12e621f33fcd767c4132edde6df95fbb494118981b8d8ea63cd1ae4dd0ab",
+      "fingerprint": "506b2f5651e5aa848c6b60221edc5e6d07ddb483b3d1343f9fb6a230da00d61c",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "2049787ce63ac1fb318c2c694e42c3b330ec2800ca63f8f4fb05449969e58749"
+        "packages/core/src/utils/monitoring.test.ts": "63971cbe3ebd6fc1bc023b27c292f0571e476cc8f55a737dd1d29c07eb9278fc"
       },
-      "head": "0a786740590b323da48ce213f181079923a51441",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Tests, and a comment that moved",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at 0a786740590b323da48ce213f181079923a51441"
+        "Changed: packages/core/src/utils/monitoring.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
@@ -2952,27 +2952,27 @@
       ]
     },
     "source:packages/core/src/utils/runtime.test.ts": {
-      "fingerprint": "c4fdcdcd0afc1b268518a3b93ac6d4cffabcdea5f79d3c37df14059acb46f3aa",
+      "fingerprint": "4a353c3715d3a06d1751d381b718b404f751f3b1a3cd0fe82952c7d36725cb6c",
       "snapshot": {
-        "packages/core/src/utils/runtime.test.ts": "4d42ebde21326ee7e25ef9938b0478912475a49e81eb93b78c1d180c3850ed69"
+        "packages/core/src/utils/runtime.test.ts": "87ca2a923e17ef2ed43e695a30471e3723a1407a06219f5f54b23d5bed9092a0"
       },
-      "head": "0a786740590b323da48ce213f181079923a51441",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "Tests, and a comment that moved",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/runtime.test.ts at 0a786740590b323da48ce213f181079923a51441"
+        "Changed: packages/core/src/utils/runtime.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/utils/scopes.test.ts": {
-      "fingerprint": "e1205927e74f2a6805eb86d2e51a123a16727173482ffecad11e0b43da6fd157",
+      "fingerprint": "08c00996a818c5fe0c9f0aa5aaf3e15936e27508aa97749e6d9fa21a505a4e2f",
       "snapshot": {
-        "packages/core/src/utils/scopes.test.ts": "040e5b42fc82ca24504b0dd8fb588d992b74de5ff45e4987595b14706db560c6"
+        "packages/core/src/utils/scopes.test.ts": "30ce2a8a63204a4de6c03dd5aa3306819f96e5672d20ea865cd78c534281bc41"
       },
-      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
       "outcome": "no-change",
-      "reason": "The same behavior without a promise inside, and tests",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/utils/scopes.test.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
+        "Changed: packages/core/src/utils/scopes.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/world/createRandom.fixture.ts": {
@@ -3528,15 +3528,15 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "54ea8e6d3c7a38595511bd748226d0fd4afe817d55769fd8a9f5177d5cb7b294",
+      "fingerprint": "bffc39c9971c2f79015984bbc8984ba9898141f4c1d7e0f4bad1453fbc8884aa",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "f5753381945e9183e93e0c864fdee7f4bbb60e872a6e8621034ba6606e157cf8"
+        "packages/core/src/laws/createApp.fixture.ts": "0034cb996e771391440c6e1c145a76f7eca1a4f6698db4a0964369b846365fa5"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
@@ -3564,15 +3564,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "2d7a0761fc278daf64b079aac2fa8f772258ac5b59f88cba5d6ba6126f8f7870",
+      "fingerprint": "c0b96929f877428acae1cb2ec6917ce9e28f12089c62a1a554c9445ba07ccfad",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "40a99fbad6decd35164efdca68b447cc9bc737f7ac789d0ab4d75beeb34bf963"
+        "packages/core/src/laws/orders.test.ts": "582e7f657b40516be22dc270e33760f16e1eea5f8baa8e987f5e2ad2cd5a5609"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/laws/orders.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
@@ -3816,15 +3816,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "7862b96fb9186acc8901d729340651c5c1f5be221937f32c140ff380a0af2f9f",
+      "fingerprint": "4f94b85085215ce3cd24f997c7b25264779200eb5bc179d77a3519479cf260c8",
       "snapshot": {
-        "scripts/mutants.mjs": "f2403c9fb49a3c2c882f8c260732b4d27e030804e578b48820873568a5c9b006"
+        "scripts/mutants.mjs": "e127126ff72f56228d86ebb10f725c867ea51e9c71b8209c12717728ed7d84ab"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
-        "Changed: scripts/mutants.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: scripts/mutants.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3849,6 +3849,66 @@
       "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
       "evidence": [
         "Changed: scripts/mutate.mjs at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "b5a44bb3554ad4f8a5b7c2fd7bbb15d27e1e05b7056398cc592fb5f9c4e929de",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "10406eabd9e2cf6431dfb94e2d2c940357af3ead3937ca13802b00e4474ad04b"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:packages/core/src/laws/listActs.fixture.ts": {
+      "fingerprint": "638ff3761a246eda6c4d53233ebb4f2a9f7934830761c1fcd7b746308fcb77d2",
+      "snapshot": {
+        "packages/core/src/laws/listActs.fixture.ts": "17494bb7c26f9a6d97b639e996291cbdb64b576e851bf80ed9dbf774c6eb0306"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: packages/core/src/laws/listActs.fixture.ts at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:packages/core/src/laws/races.tear.ts": {
+      "fingerprint": "f2dbe3f7120058e8b5909d406a06ccc659e0b9a82c461c72c74ba6f4df15fd9d",
+      "snapshot": {
+        "packages/core/src/laws/races.tear.ts": "9ff2ab92047370d5aa25cd1012f706b609a09e92ec4dc4d771baf8aca759d306"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: packages/core/src/laws/races.tear.ts at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "f81d67e2466610b5127b9807cc06ed015ca5320d13adc17b26cd5cb8a233013e",
+      "snapshot": {
+        "scripts/attack.mjs": "28956d4e80a4cf9dc1debc84ed5482f61e42e3386bd2b68ddc6bac33ff73df11"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "0cce88963ee4da5a8d065216b015ac212b2de82b8786ec048d308c6713bd256d",
+      "snapshot": {
+        "scripts/tear.mjs": "d146d0ee29e0e41039a8ca278491fe3f8219d10d7da71d37b3efc7ee5a0d5481"
+      },
+      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "outcome": "no-change",
+      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "evidence": [
+        "Changed: scripts/tear.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
       ]
     }
   }
