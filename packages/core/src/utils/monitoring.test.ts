@@ -1,3 +1,7 @@
+import { createObservation } from "src/mock/createObservation";
+import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
+import type { Activity } from "src/types/Activity";
+import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
@@ -827,4 +831,111 @@ test("a change of internet status alone neither revokes a fresh result nor trigg
     freshness: "fresh",
   });
   expect(probe.calls).toHaveLength(1);
+});
+
+test("T117 a return to the foreground reads the source again although an older refresh is unanswered", async () => {
+  const { reach, mock, setActivity } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  reach.start();
+
+  const before = reach.refresh();
+
+  setActivity("background");
+  setActivity("foreground");
+
+  expect(mock.stats().refreshes).toBe(2);
+
+  mock.resolveRefresh(CONNECTED_WIFI);
+  mock.resolveRefresh(CONNECTED_WIFI);
+  await before;
+});
+
+test("T117 a refresh whose deadline passed during the suspension does not stand in for the read of the return", async () => {
+  const { reach, mock, setActivity, clock } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  reach.start();
+  reach.refresh().catch(() => {});
+  setActivity("background");
+  clock.skip(60_000);
+  setActivity("foreground");
+  clock.runDue();
+  await settle();
+
+  expect(mock.stats().refreshes).toBe(2);
+  expect(reach.state.get().evidence["connection.status"].status).toBe(
+    "current",
+  );
+});
+
+test("T044 T117 who waits for a refresh across the background gets the read of the return, and not the one before", async () => {
+  const { reach, mock, setActivity } = createEndpointReach({
+    activity: "foreground",
+    network: { refresh: "held" },
+  });
+
+  reach.start();
+
+  const before = reach.refresh();
+
+  setActivity("background");
+  setActivity("foreground");
+  mock.resolveRefresh(CONNECTED_CELLULAR);
+  await settle();
+
+  expect(reach.state.get().connection.type).toBe("wifi");
+  expect(reach.status.get()).toEqual({ state: "running", refreshing: true });
+
+  mock.resolveRefresh(CONNECTED_WIFI);
+
+  expect((await before).state.connection.type).toBe("wifi");
+  expect(reach.status.get()).toEqual({ state: "running", refreshing: false });
+});
+
+test("T117 the answer of a read from before the background is dropped, also after the read of the return", async () => {
+  const contexts: ((type: "wifi" | "cellular") => void)[] = [];
+  const mock = createMockNetwork({ initial: CONNECTED_WIFI });
+  const activity = new ValueStore<Activity>("foreground");
+
+  const reach = new Reach({
+    clock: createTestClock(),
+    activity: activity.observable,
+    adapter: {
+      name: "slow",
+      available: () => true,
+      open: (context) => ({
+        ...mock.adapter.open(context),
+        native: null,
+        capabilities: MOCK_CAPABILITIES,
+        refresh: ({ emit }) =>
+          new Promise((resolve) => {
+            contexts.push((type) => {
+              emit(
+                createObservation({
+                  connection: { type: observed(type, "native-path") },
+                }),
+              );
+              resolve();
+            });
+          }),
+      }),
+    },
+  });
+
+  reach.start();
+
+  const refreshing = reach.refresh();
+
+  activity.update("background");
+  activity.update("foreground");
+  contexts[1]?.("cellular");
+  await refreshing;
+  contexts[0]?.("wifi");
+
+  expect(reach.state.get().connection.type).toBe("cellular");
 });

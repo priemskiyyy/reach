@@ -17,6 +17,8 @@ export type EndpointEnvironment = {
     whenRunning: (signal?: AbortSignal) => Promise<void>;
     advanceGeneration: () => void;
     refresh: () => Promise<RefreshResult>;
+    /** Like `refresh`, but never satisfied by a read that began before this call. */
+    reread: () => Promise<RefreshResult>;
   };
   /** Checks physically running, abandoned ones included, and the most allowed. */
   capacity: { outstanding: number; detached: number; max: number };

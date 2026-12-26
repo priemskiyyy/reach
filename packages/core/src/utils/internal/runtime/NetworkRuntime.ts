@@ -222,6 +222,17 @@ export class NetworkRuntime<TNative> {
     });
   };
 
+  /** Reads the source from now on: a read that is under way began before, and says nothing about now. */
+  reread = (): Promise<RefreshResult> => {
+    const ownership = this.#ownership;
+
+    if (ownership.state === "RUNNING") {
+      ownership.session.refresh?.restart();
+    }
+
+    return this.refresh();
+  };
+
   /** Starts a new network generation without a source report, such as on a return to the foreground. */
   advanceGeneration = () => {
     if (!this.isRunning()) {
@@ -895,13 +906,22 @@ export class NetworkRuntime<TNative> {
   #startRefresh(
     session: RuntimeSession,
     refresh: (request: RefreshRequest) => void | Promise<void>,
+    result = createDeferred<RefreshResult>(),
   ): RefreshFlight {
-    const result = createDeferred<RefreshResult>();
     const controller = new AbortController();
     const sequence = this.#reserve(session);
 
+    let isReplaced = false;
+
     const flight: RefreshFlight = {
       promise: result.promise,
+      restart: () => {
+        isReplaced = true;
+        session.refresh = null;
+        cancelDeadline();
+        this.#startRefresh(session, refresh, result);
+        controller.abort();
+      },
       cancel: (error) => {
         controller.abort();
         cancelDeadline();
@@ -958,6 +978,13 @@ export class NetworkRuntime<TNative> {
     };
 
     const emit = (observation: NetworkObservation) => {
+      // Another read took over, and its answer is the one that counts.
+      if (isReplaced) {
+        this.#hooks.record("observation-discarded", { reason: "obsolete" });
+
+        return;
+      }
+
       const { revision } = this.state.get();
 
       // The refresh's one place in the order keeps its first report; a second is discarded.

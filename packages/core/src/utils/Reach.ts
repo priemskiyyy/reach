@@ -178,6 +178,7 @@ export class Reach<TNative, TName extends string = never> {
           whenRunning: (signal) => this.#runtime.whenRunning(signal),
           advanceGeneration: () => this.#runtime.advanceGeneration(),
           refresh: () => this.#runtime.refresh(),
+          reread: () => this.#runtime.reread(),
         },
         capacity: this.#capacity,
         nextCheckId: () => {
