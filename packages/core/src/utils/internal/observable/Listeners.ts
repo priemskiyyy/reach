@@ -6,7 +6,8 @@ type Registration = { listener: () => void };
 
 export class Listeners {
   #registrations = new Set<Registration>();
-  #pass = 0;
+  // Who the pass under way has not reached yet.
+  #waiting: Registration[] = [];
   #report: (error: unknown) => void;
 
   constructor(report: (error: unknown) => void = reportUnhandledError) {
@@ -25,27 +26,27 @@ export class Listeners {
     };
   };
 
+  // A nested pass starts over and reaches everyone after a newer change, so the outer one has nobody left.
   notify = () => {
-    this.#pass += 1;
+    this.#waiting = [...this.#registrations];
+    this.finish();
+  };
 
-    const pass = this.#pass;
+  /** Reaches the rest of a pass under way, before the listener that is inside of it goes on. */
+  finish = () => {
+    let registration = this.#waiting.shift();
 
-    for (const registration of [...this.#registrations]) {
-      // A nested pass has already reached every listener after a newer change.
-      if (pass !== this.#pass) {
-        return;
+    while (registration !== undefined) {
+      if (this.#registrations.has(registration)) {
+        isolate(registration.listener, this.#report);
       }
 
-      if (!this.#registrations.has(registration)) {
-        continue;
-      }
-
-      isolate(registration.listener, this.#report);
+      registration = this.#waiting.shift();
     }
   };
 
   clear = () => {
-    this.#pass += 1;
+    this.#waiting = [];
     this.#registrations.clear();
   };
 }

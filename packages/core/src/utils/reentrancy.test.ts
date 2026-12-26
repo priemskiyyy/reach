@@ -434,3 +434,40 @@ test("a state listener that disposes while a new key is reconciled at adoption l
   expect(reach.status.get()).toEqual({ state: "disposed" });
   expect(subscribers()).toBe(0);
 });
+
+test("T054 a listener that disposes while the last release is told leaves nobody on the old facts", () => {
+  const { reach } = createReach({ initial: CONNECTED_WIFI });
+  const online = reach.condition({ internet: "online" });
+  const heard: string[] = [];
+
+  reach.status.subscribe(() => {
+    if (reach.status.get().state === "idle") {
+      reach.dispose();
+    }
+  });
+  online.subscribe(() => heard.push(online.get().status));
+
+  reach.start().release();
+
+  // "Every current fact stale": a screen that heard only `met` would say online for good.
+  expect(online.get().status).toBe("unknown");
+  expect(heard).toEqual(["met", "unknown"]);
+});
+
+test("T054 the listeners behind one that disposes still hear the final state, once", () => {
+  const { reach } = createReach({ initial: CONNECTED_WIFI });
+  const heard: (string | null)[] = [];
+
+  reach.state.subscribe(() => {
+    if (reach.status.get().state === "idle") {
+      reach.dispose();
+    }
+  });
+  reach.state.subscribe(() =>
+    heard.push(reach.state.get().evidence["internet.status"].reason),
+  );
+
+  reach.start().release();
+
+  expect(heard).toEqual([null, "runtime-idle"]);
+});

@@ -52,8 +52,13 @@ export class ValueStore<TValue> {
     this.notify();
   };
 
-  /** Stops every pass and refuses new listeners; the last value stays readable. */
+  /**
+   * Refuses new listeners once everyone has heard the last value, which stays readable: a listener
+   * that closes the store may be inside of the pass, or of the transaction, that brings it.
+   */
   close = () => {
+    this.notify();
+    this.#listeners.finish();
     this.#closed = true;
     this.#listeners.clear();
   };
