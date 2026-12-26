@@ -923,7 +923,7 @@ test("T025 T046 a failed refresh makes only the facts the source observes errors
   const refreshing = reach.refresh();
 
   mock.rejectRefresh(new Error("read failed"));
-  await refreshing.catch(() => {});
+  await expect(refreshing).rejects.toMatchObject({ code: "SOURCE_ERROR" });
 
   expect(reach.condition({ metered: false }).get().reasons[0]?.code).not.toBe(
     "source-error",

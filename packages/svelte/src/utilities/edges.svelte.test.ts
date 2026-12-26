@@ -56,7 +56,7 @@ const read = <TValue>(utility: () => ReadableValue<TValue>) => {
   return value;
 };
 
-test("T148 a starting provider keeps its lease when state the scope reads changes", () => {
+test("T148 a starting provider keeps its lease when state the scope reads changes", async () => {
   let account = $state<string | null>("ada");
 
   // A scope over the application's own state.
@@ -96,7 +96,7 @@ test("T148 a starting provider keeps its lease when state the scope reads change
   flushSync();
   expect(network.diagnostics.get().leases).toBe(1);
   expect(network.diagnostics.get().session).toBe(session);
-  unmount(component);
+  await unmount(component);
 });
 
 test("a selector that reads state follows it", () => {
@@ -158,7 +158,7 @@ test("a component's own effect reads the real state", () => {
   expect(seen).toEqual(["connected"]);
 });
 
-test("T055 a selection is made once for the same state, however often it is read", () => {
+test("T055 the same value selects once", () => {
   const { network } = create();
   let selections = 0;
 

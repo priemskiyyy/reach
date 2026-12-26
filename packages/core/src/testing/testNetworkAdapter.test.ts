@@ -233,5 +233,5 @@ test("an adapter whose methods read their own object passes the suite", async ()
 
       return { ...harness, adapter };
     }),
-  ).resolves.toBeDefined();
+  ).resolves.toHaveProperty("passed.length", 7);
 });

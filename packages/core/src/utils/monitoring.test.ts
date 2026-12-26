@@ -862,12 +862,17 @@ test("T117 a refresh whose deadline passed during the suspension does not stand 
   });
 
   reach.start();
-  reach.refresh().catch(() => {});
+
+  const before = reach.refresh();
+
   setActivity("background");
   clock.skip(60_000);
   setActivity("foreground");
   clock.runDue();
-  await settle();
+  mock.resolveRefresh(CONNECTED_WIFI);
+  mock.resolveRefresh(CONNECTED_WIFI);
+
+  await expect(before).resolves.toMatchObject({ status: "unchanged" });
 
   expect(mock.stats().refreshes).toBe(2);
   expect(reach.state.get().evidence["connection.status"].status).toBe(
@@ -1035,4 +1040,24 @@ test("T123 a slot that comes back after the last monitor left starts nothing, an
   clock.advance(60_000);
 
   expect(probe.calls).toHaveLength(2);
+});
+
+test("T115 T123 a trigger that waits for a slot is dropped in the background", async () => {
+  const { reach, mock, probe, api, clock, setActivity } = createEndpointReach({
+    activity: "foreground",
+    maxOutstandingChecks: 1,
+  });
+
+  reach.start();
+  api.monitor();
+  clock.advance(1_000);
+  mock.emit(CONNECTED_CELLULAR);
+  expect(reach.diagnostics.get().counters.skippedChecks).toBe(1);
+
+  setActivity("background");
+  probe.pass();
+  await settle();
+
+  expect(probe.calls).toHaveLength(1);
+  expect(reach.diagnostics.get().counters.skippedChecks).toBe(1);
 });

@@ -272,8 +272,9 @@ export class EndpointRegistry {
 
     network.advanceGeneration();
 
-    // A refresh that fails has already put its failure into the state.
-    network.reread().catch(() => {});
+    network.reread().catch(() => {
+      // A refresh that fails has already put its failure into the state.
+    });
 
     for (const { monitor } of this.#entries.values()) {
       monitor.offer("foreground");

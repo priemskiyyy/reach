@@ -2,11 +2,7 @@ import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import { Reach } from "src/utils/Reach";
-import {
-  CONNECTED_WIFI,
-  createEndpointReach,
-  settle,
-} from "src/utils/Reach.fixture";
+import { CONNECTED_WIFI, createEndpointReach } from "src/utils/Reach.fixture";
 import { expect, test, vi } from "vitest";
 
 test("T081 a pass expires on its own and observers hear about it", async () => {
@@ -196,9 +192,11 @@ test("T082 a listener hears a result expire whatever the origin of the clock", a
 
   available.subscribe(() => heard.push(available.get().status));
   reach.start();
-  reach.endpoint("api").check();
+
+  const checking = reach.endpoint("api").check();
+
   probe.pass();
-  await settle();
+  await checking;
   clock.advance(30_000);
   clock.advance(10_000);
 
