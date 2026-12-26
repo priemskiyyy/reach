@@ -21,11 +21,11 @@
       ]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "624b85df25c8b72969cf2a33724818badab740251ce5c9c6b4a0a59e376523b8",
+      "fingerprint": "0716e3d2aa4cc8e3cc9c46e15809e3e55492dba361174ce19eeaa10a0d5bb5ec",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
-        "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
+        "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
@@ -33,11 +33,11 @@
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: packages/adapters/expo-network/src/expoNetwork.ts, packages/adapters/expo-network/src/utils/getExpoCapabilities.ts, packages/adapters/expo-network/src/utils/readExpoInternet.ts, packages/adapters/expo-network/src/utils/readExpoStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/adapters/expo-network/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
@@ -281,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "21075852d08ab4d5048752abff329233d351a519c002462cd99917cb2e825f4a",
+      "fingerprint": "3c5980f0ab75da4d04fd9938cb536a9a6fb974506e02075a7aaa6029b565f330",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -312,7 +312,7 @@
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
-        "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
+        "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
@@ -400,23 +400,23 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: docs/lifecycle.md, docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/write-adapter/references/conformance.md, packages/core/src/testing/testNetworkAdapter.ts, packages/core/src/utils/Reach.ts, packages/react/src/hooks/internal/useSelectedValue.ts, packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/internal/useSelectedValue.ts, packages/svelte/src/context/ReachProvider.svelte, packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts, packages/vue/src/composables/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/adapters/expo-network/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "6d96c33f0e021cf596c8a994f285c919480dabf3db2dfe620b1ee746627efa67",
+      "fingerprint": "5efdc56015aa6c7ab56fbb242ced71d37da72ac579d47c62fc37770828db2c76",
       "snapshot": {
-        "CONTRIBUTING.md": "a9e9a16302beb25c40d6730f1c92e42db6a4dce27b778177bae261b41623fcb1"
+        "CONTRIBUTING.md": "a52910f6322321616c634cf6b725a4095607b4f965d2e0aa2311f3ad6e87fd3b"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 3482778b0d67019652ee7ca35834684b5197d508"
+        "Changed: CONTRIBUTING.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -636,27 +636,27 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "3086f0042814151b18022b5a434b2052b5b01b2391aab26e5dbe8dec6e06b723",
+      "fingerprint": "7e84fed758336ebe9faa1f69db67da4d709d3992bed1db7d33138b3238ce8bd5",
       "snapshot": {
-        "docs/verification.md": "a633a66431a7833efb30cfd1c95ab2a3fdc3c16147b86cbfd160ebccc3c43963"
+        "docs/verification.md": "22258b68ec46d6e125171bf49e38cd77e0d7fcb06642ff34d23d05ed7c91a3ff"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: docs/verification.md at 3482778b0d67019652ee7ca35834684b5197d508"
+        "Changed: docs/verification.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:eslint.config.js": {
-      "fingerprint": "f1879176e01c15c965abf5d15569d097607a2f17359ae223a4d87a95c82e2193",
+      "fingerprint": "bb9f2f2b6bc5194d445085f87acf0da6555cfb95dc1aea1e0caf59ca195e1ea1",
       "snapshot": {
-        "eslint.config.js": "9bf6ff9703fc52cb3efe27fbbaaedc673fbadc5518b785c4acfb62e1619e0a65"
+        "eslint.config.js": "9c89b8bc21c54f670330938dec3ae04fbc7aec8ef4a08dac8ea5013a54655ef1"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: eslint.config.js at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: eslint.config.js at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:examples/expo/tsconfig.json": {
@@ -2928,15 +2928,15 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "506b2f5651e5aa848c6b60221edc5e6d07ddb483b3d1343f9fb6a230da00d61c",
+      "fingerprint": "23aa071124f9c3b42636f23a87a62c6c6839f0dd35751bedb058020aa2a1f33e",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "63971cbe3ebd6fc1bc023b27c292f0571e476cc8f55a737dd1d29c07eb9278fc"
+        "packages/core/src/utils/monitoring.test.ts": "fbb1bbddb017e232c19f21c3f0d2a6dffdf91507b0168b7942e503b4bee90fec"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
+        "Changed: packages/core/src/utils/monitoring.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
@@ -3480,15 +3480,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "a8184677a1f59f918d8968913efd5f31bc625ab2c9ead586b39652ee2b7df688",
+      "fingerprint": "7b0a16b2e6f127a7f90dec13444ff5504eacc2b06442d214beec1888a749ce13",
       "snapshot": {
-        "scripts/lint-canon.mjs": "478ec182a9f14d035726f1457233da6d3ddf2e30c6be89f1b120cdd16bbb2bcc"
+        "scripts/lint-canon.mjs": "5e79679cf9ae9db06dc2e6d0d5c20499f2edecf0f49ba302b25b664974ce2ac8"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: scripts/lint-canon.mjs at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     },
     "source:scripts/verify-docs.mjs": {
@@ -3909,6 +3909,138 @@
       "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
       "evidence": [
         "Changed: scripts/tear.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "a525357a7fd3fec0e35b01fe28fda6ff83d8425a507720ab44641058dbaaf3c8",
+      "snapshot": {
+        "evals/README.md": "ead5b0fab4c870f8ae258be1b6722b79acccb1b840261d66268d575d3e381b5e"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/AGENTS.md": {
+      "fingerprint": "2c994fa215a6a4124d59ff2b4709db9d9364c4cfc7c3c835c2427ced471c629e",
+      "snapshot": {
+        "evals/notes/app/AGENTS.md": "32c1d34711732a88e84888c32c965c7ea5c93eb985061c2e0bf865c8ec82d681"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/AGENTS.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/TICKET.md": {
+      "fingerprint": "028ecb8564565d354e3efd794f7f0640916bbe492396eabf98d5ed081cd52313",
+      "snapshot": {
+        "evals/notes/app/TICKET.md": "45ff03bdc2ac512a3863ff2f8025cd27d2512aace7e7a4e3fab33ad1fd31d3e7"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/TICKET.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/src/notes.test.ts": {
+      "fingerprint": "984ea7af803bbb2fe78d8290d2693753d235d1bd77326ac9f4da5058f17ccd65",
+      "snapshot": {
+        "evals/notes/app/src/notes.test.ts": "86a9a87365126e983febeb7dbcaf9b17c9a4f063bdb63ade8803e47837a0ad4e"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/src/notes.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/src/notes.ts": {
+      "fingerprint": "ef843f7da62be881435e8c2e8d4e3f66e5710d153c11fee7a8db28c2b23b4d1b",
+      "snapshot": {
+        "evals/notes/app/src/notes.ts": "a927d80084d7d11dac0ca62780b30fb8288c0c114cf20c1c3f0fbbf88c4d4dd3"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/src/notes.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/tsconfig.json": {
+      "fingerprint": "984503f3012ddf6031fb0c9b68a4d495fb1e855b4c630fe2358b218722a37679",
+      "snapshot": {
+        "evals/notes/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/tsconfig.json at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/app/vitest.config.ts": {
+      "fingerprint": "9e67b4430e8ca6ad3a57b24bbe3124a45632f5ddaff750d2636c1688e3e76741",
+      "snapshot": {
+        "evals/notes/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/app/vitest.config.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/hidden/createPage.ts": {
+      "fingerprint": "ff80a4465ec41db945086befbae0f234d9f30e607bec52903d163f461611a817",
+      "snapshot": {
+        "evals/notes/hidden/createPage.ts": "ec20ee8931ce0e9b17d996e7e09e5eccb0ba38df52ba74d16c45e6ddc7c873ff"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/hidden/createPage.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/hidden/createSync.test.ts": {
+      "fingerprint": "9d85e1eb999c0411f25d1c13a1da529f7d441ff96e86fb147758904788642b42",
+      "snapshot": {
+        "evals/notes/hidden/createSync.test.ts": "17eee1278af30bf125093de4838f2fe597c490a551d2476a3133a12dec91c62e"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/hidden/createSync.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/notes/solution/src/createSync.ts": {
+      "fingerprint": "64fe2b1a8912f0962a6f7c2ea23afeddacd9f8e8ea6110353c1188597bd1385e",
+      "snapshot": {
+        "evals/notes/solution/src/createSync.ts": "74221028eb23cee86fb1b55aaaaa2a1bb44b5f19a3b801432c3b91c0d0d7857b"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/notes/solution/src/createSync.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "002147643a0acfd90d1b687e14693beca3d42fea13d2ae145afc3e18f4984c00",
+      "snapshot": {
+        "evals/run.mjs": "a676e4d332852ef1700616a6602d45493c8197c980478afd90fbe03e8c256414"
+      },
+      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "outcome": "no-change",
+      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "evidence": [
+        "Changed: evals/run.mjs at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
       ]
     }
   }
