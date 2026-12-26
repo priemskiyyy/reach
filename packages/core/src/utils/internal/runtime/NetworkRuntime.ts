@@ -911,6 +911,11 @@ export class NetworkRuntime<TNative> {
     const controller = new AbortController();
     const sequence = this.#reserve(session);
 
+    const { revision } = this.state.get();
+
+    const readChange = () =>
+      this.state.get().revision === revision ? "unchanged" : "updated";
+
     let isReplaced = false;
 
     const flight: RefreshFlight = {
@@ -985,19 +990,24 @@ export class NetworkRuntime<TNative> {
         return;
       }
 
-      const { revision } = this.state.get();
+      const facts = readObservation(observation, this.#clock.now());
 
       // The refresh's one place in the order keeps its first report; a second is discarded.
-      if (!this.#intakeObservation(session, sequence, observation)) {
-        if (outcome === "none") {
-          outcome = "superseded";
-        }
+      if (this.#intake(session, { kind: "observation", sequence, facts })) {
+        outcome = readChange();
 
         return;
       }
 
-      outcome =
-        this.state.get().revision === revision ? "unchanged" : "updated";
+      if (outcome !== "none") {
+        return;
+      }
+
+      // NetInfo tells its listeners what a refresh read before the refresh itself answers. A newer
+      // report that says the same is that answer, and has overtaken nothing.
+      outcome = isSameFacts(this.state.get(), facts)
+        ? readChange()
+        : "superseded";
     };
 
     const cancelDeadline = this.#clock.setTimer(() => {

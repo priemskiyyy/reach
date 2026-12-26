@@ -958,3 +958,35 @@ test("T025 T046 a source that fails while it opens leaves what it never observes
     reason: "unsupported",
   });
 });
+
+test("T044 a refresh whose answer the source also told its listeners has updated the state, or left it unchanged", async () => {
+  let current = CONNECTED_WIFI;
+  const mock = createMockNetwork({ initial: CONNECTED_WIFI });
+
+  const reach = new Reach({
+    clock: createTestClock(),
+    adapter: {
+      ...mock.adapter,
+      open: (context) => ({
+        native: { session: 1 },
+        capabilities: MOCK_CAPABILITIES,
+        refresh: ({ emit }) => {
+          context.emit(createObservation(current));
+          emit(createObservation(current));
+        },
+      }),
+    },
+  });
+
+  reach.start();
+
+  expect((await reach.refresh()).status).toBe("updated");
+  expect((await reach.refresh()).status).toBe("unchanged");
+
+  current = CONNECTED_CELLULAR;
+
+  const { status, state } = await reach.refresh();
+
+  expect(status).toBe("updated");
+  expect(state.connection.type).toBe("cellular");
+});
