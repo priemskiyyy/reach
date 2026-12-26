@@ -12,6 +12,6 @@
   const props: Props = $props();
 </script>
 
-<ReachProvider network={props.network} start={props.start}
-  ><View read={props.read} /></ReachProvider
->
+<ReachProvider network={props.network} start={props.start}>
+  <View read={props.read} />
+</ReachProvider>

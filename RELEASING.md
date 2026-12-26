@@ -29,7 +29,7 @@ Do not reuse a published version. Prepare a new patch version and changelog entr
 
 ## What the release checks do not cover
 
-No release check runs an adapter on a device, an emulator or a simulator. The example tour drives Chromium offline and back with `pnpm test:examples`, a local Playwright check that no workflow runs, so run it by hand before a release. [The decision record](docs/decisions.md) lists what that leaves unverified. Before a stable release of an adapter, run it once by hand in a real application on each platform it maps, and say in the release notes what you ran.
+No release check runs an adapter on a device, an emulator or a simulator. The example tour drives Chromium offline and back with `pnpm test:examples`, a Playwright check that `packages.test.yml` runs, and `pnpm check:release` does not. [The decision record](docs/decisions.md) lists what that leaves unverified. Before a stable release of an adapter, run it once by hand in a real application on each platform it maps, and say in the release notes what you ran.
 
 ### What was run for 0.1.0
 

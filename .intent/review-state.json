@@ -3,21 +3,21 @@
   "baseline": "f8a4973d9dee91f1989b16bbe5d49b841dacd35a",
   "items": {
     "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "02fae200bdd370974da9528a729064f2d9fb7cdff67edcc2f24db2f1613f89a2",
+      "fingerprint": "c34bc656784a8b9764cca1b3014646827944e29037672acaabfa52f748a9b7f0",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "packages/adapters/browser/README.md": "7472e7882f222bfd99332f2b3e39874d42d84916ffb616bf14e60135ea666d23",
+        "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
         "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
         "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
       "evidence": [
-        "Changed: packages/adapters/browser/skills/browser-adapter/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/adapters/browser/README.md at 3db081b7b6abbfc031264176069fc60532aee64b"
       ]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
@@ -281,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fe118a2b563f08ec44ec6306825c0735b6e5f7263aa997026c83e182fce6df1e",
+      "fingerprint": "2e13612926abd14edd1d377e2eece0e952209d2489d15a089bfd13682c40b024",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -306,7 +306,7 @@
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
-        "packages/adapters/browser/README.md": "7472e7882f222bfd99332f2b3e39874d42d84916ffb616bf14e60135ea666d23",
+        "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
         "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
         "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
@@ -400,23 +400,23 @@
         "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
       "evidence": [
-        "Changed: packages/adapters/browser/skills/browser-adapter/SKILL.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md, packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md, packages/core/skills/network-conditions/SKILL.md, packages/core/skills/reach-runtime/references/diagnostics.md, packages/react/skills/react-reach/SKILL.md, packages/solid/skills/solid-reach/SKILL.md, packages/svelte/skills/svelte-reach/SKILL.md, packages/tanstack-query/skills/tanstack-query-online/SKILL.md, packages/vue/skills/vue-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/adapters/browser/README.md at 3db081b7b6abbfc031264176069fc60532aee64b"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "4b1c13af32f0faea670103c5ac0c7724833d3df814a1f5de8be8419f5b40d5ec",
+      "fingerprint": "3d0060ece5feca3594d4674cf361a0d1c15b82ac184420ae0f190fd007e52d2b",
       "snapshot": {
-        "CONTRIBUTING.md": "ad9b92e698e43324ce4142e391dea0c51e70160a14c915a1bf2cd3582c003c5f"
+        "CONTRIBUTING.md": "125f774e601504ba3638618292387acd336432636eb2ac1ecd192bae2d283f44"
       },
-      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
+      "head": "104fd61320251d2763c4c70d46d98f0a7a60ea7f",
       "outcome": "no-change",
-      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "reason": "Only the wording of CONTRIBUTING.md changed",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+        "Changed: CONTRIBUTING.md at 104fd61320251d2763c4c70d46d98f0a7a60ea7f"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -432,15 +432,15 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "50db95c3ee37acee57ea24b4e0ec97f3424e77b83e6ea70d4b5c6011d5d7aba6",
+      "fingerprint": "94082367d67304628d7e462b87c097a1fc497615453cab73d5828fefc97e05b2",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "049e2f910855ca05d8231a89cb8ea15a0b915eb0fe63a37f2af3dcc8a17e24d4"
+        ".github/workflows/packages.test.yml": "e29b830978b8bdf09edbe5a34d38f221dd7aa5fec925397a845088dd8c909c77"
       },
-      "head": "7d59ecba2813485b8369686d23b7cabf6f29e6ce",
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
       "outcome": "no-change",
-      "reason": "verify-snippets now compiles every skill fence against the built packages, with stand-ins for the application modules in scripts/snippets.app; no skill text changed",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
       "evidence": [
-        "Changed: .github/workflows/packages.test.yml at 3959364cc451bd8ab05b115e859d03debe02e2ac"
+        "Changed: .github/workflows/packages.test.yml at 3db081b7b6abbfc031264176069fc60532aee64b"
       ]
     },
     "source:scripts/snippets.app/appActivity.d.ts": {
@@ -540,15 +540,363 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "ba7b755fe1e984421216b89069444d98b4167369078b6802fa97da1c68161fd8",
+      "fingerprint": "492606647f5c2fb51808bd7af80a2e96f21ee572d0848cca562870639fea1863",
       "snapshot": {
-        "pnpm-workspace.yaml": "3af3a624003cb93dff059f6195e13a537cccacc97b9b81c248795534753ecac5"
+        "pnpm-workspace.yaml": "116d38b54bce5b61cbc7514e6b22d6c0f29afc953af6830519f93f5d01942b85"
       },
-      "head": "6bc39097b9849814c251d0d7776c2cd3a2834075",
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 6bc39097b9849814c251d0d7776c2cd3a2834075"
+        "Changed: pnpm-workspace.yaml at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:.github/REPOSITORY_SETUP.md": {
+      "fingerprint": "efe1c457dd432fb9b04f9dc4dd39b07eddf961f9d29d5d31f195726d1d698299",
+      "snapshot": {
+        ".github/REPOSITORY_SETUP.md": "f1ef100b44136da5f7116f460023733ed6e6bb15f4360bdf511dc08f9dabc69b"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: .github/REPOSITORY_SETUP.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "c4094de3549b0b18a41dbadfd10bdeaa01a6ebca434ad7c5a212e40f717ef466",
+      "snapshot": {
+        ".gitignore": "d55062efa4f8d65aca079aa9c9d0502d2dbd411455a31411b57766d2ebb4e18c"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: .gitignore at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:.prettierignore": {
+      "fingerprint": "440c28f6badec7febad4b5dfa829d46720106f97700b4ec4d1b1936ed88ab4c9",
+      "snapshot": {
+        ".prettierignore": "3e85045e6b352eea0b7c0ec439a27f41f09e1c6fd91116dbe3839c313756a324"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: .prettierignore at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "a24b91e9f939ea7349190014a5a2b16325cb31c601e61fe2df8eba35093d50de",
+      "snapshot": {
+        "README.md": "ededd05693721b49bef1f4b8d6c45182d39e9cc41c594f3cee619ccd68de8500"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: README.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:RELEASING.md": {
+      "fingerprint": "e7bdc683771c7a219f61d5ff074619766ef0c5494370cdbcbbcb58dd67a4f086",
+      "snapshot": {
+        "RELEASING.md": "9fa3e907c07869232576a155677228c22fccbd3352cfe5c1c15c53bf93b1e68d"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: RELEASING.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:docs/decisions.md": {
+      "fingerprint": "13a5d97015aff71d4c34a2c43d8d04bcbc098d58b73b29ec5f5ea0db5f455f32",
+      "snapshot": {
+        "docs/decisions.md": "a59c2042007cababc2f8dde000cc850d8c7e26274474f8bcf73bb6718c3bf5d4"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: docs/decisions.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:docs/tsconfig.json": {
+      "fingerprint": "85d1635e5ce6ac67e33f0326fc05fbcfc12dc367a9ef970a629d8c859569aefe",
+      "snapshot": {
+        "docs/tsconfig.json": "a36edcf68a95b97158ad02a0d06f7163c345e6b5fe8e9313775309c025a43741"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: docs/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "eb9cfb39e5624cea3d0dec9987613a9a201733ca9db196017c1d59d98263ee2a",
+      "snapshot": {
+        "docs/verification.md": "9fe257516cd8aa3458466bc55f3f2fadccd3e941503f7e409b9ba01cbafbc67e"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: docs/verification.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "f1879176e01c15c965abf5d15569d097607a2f17359ae223a4d87a95c82e2193",
+      "snapshot": {
+        "eslint.config.js": "9bf6ff9703fc52cb3efe27fbbaaedc673fbadc5518b785c4acfb62e1619e0a65"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: eslint.config.js at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "ae8ab17dc5394abaf9d56be163e4ae7a1fcdabe711f02e9018ec1d09a2573d50",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "79868090e1c61a45c24129cde282a60ebceb87895b03246f5861cf2e9a227f4e"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "5c31641b1c5163b7ba85eeadf6b9c1d1e150ec477933a84adcab9059fc3611df",
+      "snapshot": {
+        "examples/react/tsconfig.json": "4a0178a5affe06d8e6762da36e4f7086f077f2492ca1faae6cc881dbc86fa014"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:examples/server/tsconfig.json": {
+      "fingerprint": "c38b6855561da730b1f342da66f7ccfd4b1efc3c4a1b6779fdf4dddc2e1bb34b",
+      "snapshot": {
+        "examples/server/tsconfig.json": "092672a96719aa12816e11d17818d3e19f6c56b92fbb16e7612c363a3a004ba3"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: examples/server/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "f0f686d2b741ccceda7fb45e4188f3ff9e5ba37d891087d79d39a1add8e1af16",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "1faabcfa3a016d79e90a9945d5bfaade38a1654fbeb9c1f1633fe36a536518b8"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/adapters/browser/tsconfig.json": {
+      "fingerprint": "10c731a7cd7859e6224feac06eee89ccc80d4968a2fceadc73b6ccfe9cb8ba67",
+      "snapshot": {
+        "packages/adapters/browser/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/adapters/browser/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/adapters/expo-network/tsconfig.json": {
+      "fingerprint": "6637b4e200bab713468c1e4a250d16dd482c150ab21a1f81cbda3baefa7e1a6e",
+      "snapshot": {
+        "packages/adapters/expo-network/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "d1e6093cf760db2c9933cf30b04272f9d731712f5c6f54476006e3ac5ac32da1",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/adapters/netinfo/tsconfig.json": {
+      "fingerprint": "ba34a3b8ef7f0fa1aa4e8002f39d3f96607200410cbd136634fdef0b0efb4adb",
+      "snapshot": {
+        "packages/adapters/netinfo/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "052c64c53c4d25144d58000863668217ca0eff38445397c5198f91e0ae85332a",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "30e5000d650ddb49502efe174f5c4524ad569ba9074b85f75be47bb8fb5e0911"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/svelte/src/context/StatusHarness.fixture.svelte": {
+      "fingerprint": "a7f17bfe8c2e04723908024d598f094da10c1b21c481a9a9cc10939fcdbdf1cd",
+      "snapshot": {
+        "packages/svelte/src/context/StatusHarness.fixture.svelte": "f8a8c51094fcb6f1b9c4c1f0661ffec526eab92cdb1ed768b598222f214b683c"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/svelte/src/context/StatusHarness.fixture.svelte at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/svelte/src/utilities/ViewHarness.fixture.svelte": {
+      "fingerprint": "b3c7c17b2c42143533a8830255461a8a154d087b8cb8e1dbf07879d4203235db",
+      "snapshot": {
+        "packages/svelte/src/utilities/ViewHarness.fixture.svelte": "e19ffb741f2f2823089442aaf765709af44e5f5b16cf9b56d0b77f3c24ce1e08"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/ViewHarness.fixture.svelte at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/tanstack-query/tsconfig.json": {
+      "fingerprint": "296a39ecdb78ddf14fece726f44a0577e28ac9c09c9d014b10a143a21daff349",
+      "snapshot": {
+        "packages/tanstack-query/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/tanstack-query/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "8ab398663b91618615beb797f2c9ed016799ab22bcb7c7d3cbefe0de430adc89",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "25a0f7afaf5fdc7ea707a5a79395b624009680fc017bdf64595968d3bd3852c9",
+      "snapshot": {
+        "scripts/check.mjs": "d3c3978fedb54272c00cca0c64fb664f0443f7d1ab306b6b966559c8ae48087c"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: scripts/check.mjs at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "3c3475b8a0b12c419b3b518cca5afb6f2ecfabe2051b82c50151c8931e94c55b",
+      "snapshot": {
+        "scripts/packages.mjs": "232147ad4f8e4cd66a01e831ce7d8573c9b4928c838541da7a35f582a5f405b2"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "085c881d3db07e3a160fc2a9d5ca21531ebca8df68d628e7dc1c411c93b9d52c",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "693b919c0384d4501cdb47d245e625b27520b20ab2016a6c58b0ae56f3ba2fcf"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "2048d47f3d079cdaa4639f639fe979102eca2e2fc925ae217f6baf8e5b4994a0",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "30615715da251bd8b8cdc447398d53f9224eae0ba8e181ca730c18cc6bf54017"
+      },
+      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "outcome": "no-change",
+      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at 3db081b7b6abbfc031264176069fc60532aee64b"
       ]
     }
   }

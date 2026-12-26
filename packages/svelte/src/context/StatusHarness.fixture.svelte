@@ -13,10 +13,6 @@
   const props: Props = $props();
 </script>
 
-<ReachProvider network={props.network} start
-  ><Status
-    network={props.network}
-    online={props.online}
-    api={props.api}
-  /></ReachProvider
->
+<ReachProvider network={props.network} start>
+  <Status network={props.network} online={props.online} api={props.api} />
+</ReachProvider>
