@@ -4020,15 +4020,15 @@
       ]
     },
     "source:evals/notes/solution/src/createSync.ts": {
-      "fingerprint": "64fe2b1a8912f0962a6f7c2ea23afeddacd9f8e8ea6110353c1188597bd1385e",
+      "fingerprint": "fe41d6fc91d699c0868373bb86fb7bfb80463368c678c4e265de524387561c3f",
       "snapshot": {
-        "evals/notes/solution/src/createSync.ts": "74221028eb23cee86fb1b55aaaaa2a1bb44b5f19a3b801432c3b91c0d0d7857b"
+        "evals/notes/solution/src/createSync.ts": "7abe27e0f9e9fe7250b063c7e97f410eb525ea2c0da4ba59c8bd5692b4ffce0a"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "head": "db17a8ba6e72906149804eac2863063e48c55d97",
       "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "reason": "Only the solution of the eval",
       "evidence": [
-        "Changed: evals/notes/solution/src/createSync.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+        "Changed: evals/notes/solution/src/createSync.ts at db17a8ba6e72906149804eac2863063e48c55d97"
       ]
     },
     "source:evals/run.mjs": {
