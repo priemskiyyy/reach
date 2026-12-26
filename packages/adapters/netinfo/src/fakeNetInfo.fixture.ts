@@ -16,7 +16,8 @@ export const CELLULAR_STATE: NetInfoStateLike = {
 };
 
 // Modeled on NetInfo 12.0.1: a new listener hears the latest known state at
-// once, inside addEventListener, and fetch answers the current state.
+// once, inside addEventListener, and fetch answers the current state. A refresh
+// tells every listener what it read before it answers who asked.
 export const createFakeNetInfo = (initial: NetInfoStateLike = WIFI_STATE) => {
   const listeners = new Set<(state: NetInfoStateLike) => void>();
 
@@ -54,6 +55,10 @@ export const createFakeNetInfo = (initial: NetInfoStateLike = WIFI_STATE) => {
     refresh: () => {
       calls.refresh += 1;
 
+      for (const listener of [...listeners]) {
+        listener(current);
+      }
+
       return Promise.resolve(current);
     },
     // Present, as on the real module, so a test can prove it is never called.
@@ -90,6 +95,10 @@ export const createFakeNetInfo = (initial: NetInfoStateLike = WIFI_STATE) => {
       }
 
       held.reject(error);
+    },
+    /** The device changes and no event says so, as while the app was suspended. */
+    changeSilently: (state: NetInfoStateLike) => {
+      current = state;
     },
     listenerCount: () => listeners.size,
   };

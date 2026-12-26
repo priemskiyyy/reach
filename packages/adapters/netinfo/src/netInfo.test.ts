@@ -215,6 +215,13 @@ test("a refresh asks NetInfo to refresh and reports what it answers", async () =
     status: "unchanged",
   });
   expect(fake.calls.refresh).toBe(1);
+
+  fake.changeSilently(CELLULAR_STATE);
+
+  const { status, state } = await reach.refresh();
+
+  expect(status).toBe("updated");
+  expect(state.connection.type).toBe("cellular");
 });
 
 test("T031 NetInfo is borrowed: never configured, and only the adapter's own listener is removed", async () => {
