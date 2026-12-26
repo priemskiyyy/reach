@@ -62,25 +62,33 @@ export const createSync = ({
   const pauses = new Map<string, () => void>();
   let isStopped = false;
 
-  const send = async (note: Note) => {
+  const retryLater = (note: Note) => {
+    if (isStopped) {
+      return;
+    }
+
+    pauses.set(
+      note.id,
+      clock.setTimer(() => {
+        pauses.delete(note.id);
+        sendAll();
+      }, PAUSE_AFTER_FAILURE),
+    );
+  };
+
+  const send = (note: Note) => {
     sending.add(note.id);
 
-    try {
-      await upload(note);
-      outbox.remove(note.id);
-    } catch {
-      if (!isStopped) {
-        pauses.set(
-          note.id,
-          clock.setTimer(() => {
-            pauses.delete(note.id);
-            sendAll();
-          }, PAUSE_AFTER_FAILURE),
-        );
-      }
-    } finally {
-      sending.delete(note.id);
-    }
+    upload(note).then(
+      () => {
+        sending.delete(note.id);
+        outbox.remove(note.id);
+      },
+      () => {
+        sending.delete(note.id);
+        retryLater(note);
+      },
+    );
   };
 
   const sendAll = () => {
@@ -93,9 +101,7 @@ export const createSync = ({
         continue;
       }
 
-      send(note).catch(() => {
-        // It never rejects: a failed upload is tried again.
-      });
+      send(note);
     }
   };
 
