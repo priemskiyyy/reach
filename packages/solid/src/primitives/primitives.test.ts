@@ -8,8 +8,6 @@ import {
 } from "@priemskiyyy/reach/mock";
 import type { ObservationInput } from "@priemskiyyy/reach/mock";
 import { createComponent, createEffect, createRoot } from "solid-js";
-import { expect, test } from "vitest";
-
 import { SERVER_CONDITION_STATE } from "src/constants/serverSnapshots";
 import { ReachProvider } from "src/context/ReachProvider";
 import { useCondition } from "src/primitives/useCondition";
@@ -17,6 +15,7 @@ import { useEndpoint } from "src/primitives/useEndpoint";
 import { useNetwork } from "src/primitives/useNetwork";
 import { useReach } from "src/primitives/useReach";
 import type { ReachNetwork } from "src/types/ReachNetwork";
+import { expect, test } from "vitest";
 
 const CONNECTED_WIFI: ObservationInput = {
   connection: {
@@ -283,7 +282,7 @@ test("useEndpoint follows a check the application started", async () => {
 
   await lease.ready;
 
-  const checks: Array<Promise<CheckResult>> = [api.check()];
+  const checks: Promise<CheckResult>[] = [api.check()];
 
   expect(value?.state().checking).toBe(true);
   expect(value?.checking()).toBe(true);

@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
@@ -8,13 +6,14 @@ import type { Activity } from "src/types/Activity";
 import type { NetworkAdapter } from "src/types/NetworkAdapter";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { RuntimeLease } from "src/types/RuntimeLease";
+import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_WIFI,
   createEndpointReach,
   createReach,
   settle,
 } from "src/utils/Reach.fixture";
-import { Reach } from "src/utils/Reach";
+import { expect, test } from "vitest";
 
 // User code runs inside the runtime's own steps: diagnostics and state
 // listeners, and adapter cleanups. Whatever it does there, the step that
@@ -103,7 +102,7 @@ test("a state listener that disposes while the source is adopted leaves no activ
 });
 
 test("a state listener that releases and starts again while the source is adopted readies the new lease only with its own session", async () => {
-  const opens: Array<() => void> = [];
+  const opens: (() => void)[] = [];
 
   const adapter: NetworkAdapter<null> = {
     name: "held",

@@ -34,10 +34,10 @@ export const createFakeExpoNetwork = (
 ) => {
   const listeners = new Set<(state: ExpoNetworkStateLike) => void>();
 
-  const heldReads: Array<{
+  const heldReads: {
     resolve: (state: ExpoNetworkStateLike) => void;
     reject: (error: Error) => void;
-  }> = [];
+  }[] = [];
 
   const calls = { reads: 0, ipAddress: 0 };
   const behavior = { holdRead: false };

@@ -1,10 +1,9 @@
 import type { EndpointHandle, EndpointState } from "@priemskiyyy/reach";
-import type { ComputedRef } from "vue";
-
-import { SERVER_ENDPOINT_STATE } from "src/constants/serverSnapshots";
 import { useSelectedValue } from "src/composables/internal/useSelectedValue";
+import { SERVER_ENDPOINT_STATE } from "src/constants/serverSnapshots";
 import type { SelectorOptions } from "src/types/SelectorOptions";
 import { selectValue } from "src/utils/selectValue";
+import type { ComputedRef } from "vue";
 
 /**
  * Reads an endpoint's state as a read-only computed ref that changes with it; with a

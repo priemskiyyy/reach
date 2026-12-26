@@ -1,5 +1,4 @@
 import type { ConnectionType, FieldObservation } from "@priemskiyyy/reach";
-
 import type { NetworkInformationLike } from "src/types/NetworkInformationLike";
 import { BROWSER_CONNECTION_TYPES } from "src/utils/constants/connectionTypes";
 

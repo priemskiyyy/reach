@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import { createCondition } from "src/utils/createCondition";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import {
@@ -8,6 +6,7 @@ import {
   createReach,
 } from "src/utils/Reach.fixture";
 import { ReachError } from "src/utils/ReachError";
+import { expect, test, vi } from "vitest";
 
 test("T060 a custom condition follows every declared source", () => {
   const metered = new ValueStore<boolean | null>(null);

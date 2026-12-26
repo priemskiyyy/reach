@@ -1,3 +1,5 @@
+import { REACH_CONTEXT } from "src/context/ReachContext";
+import type { ReachProviderProps } from "src/types/ReachProviderProps";
 import {
   computed,
   defineComponent,
@@ -6,9 +8,6 @@ import {
   provide,
   watch,
 } from "vue";
-
-import { REACH_CONTEXT } from "src/context/ReachContext";
-import type { ReachProviderProps } from "src/types/ReachProviderProps";
 
 /**
  * Publishes one Reach to the components below. With `start`, it holds a

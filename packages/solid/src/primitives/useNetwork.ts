@@ -2,7 +2,6 @@ import { ReachError, UNKNOWN_NETWORK_STATE } from "@priemskiyyy/reach";
 import type { NetworkState } from "@priemskiyyy/reach";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { ReachContext } from "src/context/ReachContext";
 import { useSelectedValue } from "src/primitives/internal/useSelectedValue";
 import type { ReachNetwork } from "src/types/ReachNetwork";

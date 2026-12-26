@@ -20,10 +20,10 @@ export const CELLULAR_STATE: NetInfoStateLike = {
 export const createFakeNetInfo = (initial: NetInfoStateLike = WIFI_STATE) => {
   const listeners = new Set<(state: NetInfoStateLike) => void>();
 
-  const heldFetches: Array<{
+  const heldFetches: {
     resolve: (state: NetInfoStateLike) => void;
     reject: (error: Error) => void;
-  }> = [];
+  }[] = [];
 
   const calls = { configure: 0, refresh: 0 };
   const behavior = { holdFetch: false, announceOnSubscribe: true };

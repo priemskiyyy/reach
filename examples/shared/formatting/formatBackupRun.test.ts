@@ -1,6 +1,5 @@
 import type { ConditionState } from "@priemskiyyy/reach";
 import { expect, test } from "vitest";
-
 import type { BackupResult } from "example-shared/darkroom/backup/types/BackupResult";
 import type { BackupRun } from "example-shared/darkroom/backup/types/BackupRun";
 import { formatAutomaticBackup } from "example-shared/formatting/formatAutomaticBackup";

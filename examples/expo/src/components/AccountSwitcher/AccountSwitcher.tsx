@@ -1,11 +1,10 @@
-import type React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-
 import {
   ACCOUNT_IDS,
   ACCOUNTS,
 } from "example-shared/darkroom/users/constants/accounts";
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
+import type React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type AccountSwitcherProps = {

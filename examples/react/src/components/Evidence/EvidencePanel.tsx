@@ -1,7 +1,5 @@
 import { ArrowClockwise, Fingerprint } from "@phosphor-icons/react";
 import { useNetwork } from "@priemskiyyy/reach-react";
-import type React from "react";
-
 import {
   FIELD_ORDER,
   REFRESH_LABELS,
@@ -12,6 +10,7 @@ import type { RefreshOutcome } from "example-shared/darkroom/network/types/Refre
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { REFRESH_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { EvidenceLegend } from "src/components/Evidence/EvidenceLegend";
 import { EvidenceRow } from "src/components/Evidence/EvidenceRow";

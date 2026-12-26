@@ -1,8 +1,7 @@
 import { Aperture, ArrowCounterClockwise } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { ReachStatusBadge } from "src/components/Badge/ReachStatusBadge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SectionNav } from "src/components/Section/SectionNav";

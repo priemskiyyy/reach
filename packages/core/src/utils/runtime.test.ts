@@ -1,7 +1,4 @@
 import { runInNewContext } from "node:vm";
-
-import { afterEach, expect, test, vi } from "vitest";
-
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createObservation } from "src/mock/createObservation";
 import { createTestClock } from "src/mock/createTestClock";
@@ -12,13 +9,14 @@ import type { NetworkCapabilities } from "src/types/NetworkCapabilities";
 import type { ReachDiagnosticEvent } from "src/types/ReachDiagnosticEvent";
 import type { RefreshRequest } from "src/types/RefreshRequest";
 import { UNKNOWN_NETWORK_STATE } from "src/utils/constants/network";
+import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_CELLULAR,
   CONNECTED_WIFI,
   createReach,
   settle,
 } from "src/utils/Reach.fixture";
-import { Reach } from "src/utils/Reach";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.restoreAllMocks();

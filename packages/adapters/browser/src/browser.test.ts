@@ -1,9 +1,8 @@
 import { Reach } from "@priemskiyyy/reach";
 import { createTestClock } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-
 import { browser } from "src/browser";
 import { createFakeWindow } from "src/fakeWindow.fixture";
+import { expect, test } from "vitest";
 
 const startBrowser = (page: ReturnType<typeof createFakeWindow>) => {
   const reach = new Reach({

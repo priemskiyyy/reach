@@ -1,7 +1,6 @@
+import { createView } from "src/context/view.fixture";
 import { expect, test } from "vitest";
 import { renderToString } from "vue/server-renderer";
-
-import { createView } from "src/context/view.fixture";
 
 test("T146 a server render is unknown and inert", async () => {
   expect(typeof window).toBe("undefined");

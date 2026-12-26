@@ -1,5 +1,4 @@
 import type { Condition } from "@priemskiyyy/reach";
-
 import type { OnlineEventListener } from "src/types/OnlineEventListener";
 import type { OnlineEventListenerOptions } from "src/types/OnlineEventListenerOptions";
 import { readOnline } from "src/utils/readOnline";

@@ -3,7 +3,6 @@ import type {
   FieldObservation,
   NetworkObservation,
 } from "@priemskiyyy/reach";
-
 import { LINK_REPORTS } from "example-shared/phone/constants/links";
 import type { PhoneState } from "example-shared/phone/types/PhoneState";
 

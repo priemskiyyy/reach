@@ -7,16 +7,15 @@ import {
   observed,
 } from "@priemskiyyy/reach/mock";
 import type { ObservationInput } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-import { createApp, defineComponent, h, watch } from "vue";
-
-import { SERVER_CONDITION_STATE } from "src/constants/serverSnapshots";
-import { ReachProvider } from "src/context/ReachProvider";
 import { useCondition } from "src/composables/useCondition";
 import { useEndpoint } from "src/composables/useEndpoint";
 import { useNetwork } from "src/composables/useNetwork";
 import { useReach } from "src/composables/useReach";
+import { SERVER_CONDITION_STATE } from "src/constants/serverSnapshots";
+import { ReachProvider } from "src/context/ReachProvider";
 import type { ReachNetwork } from "src/types/ReachNetwork";
+import { expect, test } from "vitest";
+import { createApp, defineComponent, h, watch } from "vue";
 
 const CONNECTED_WIFI: ObservationInput = {
   connection: {
@@ -287,7 +286,7 @@ test("useEndpoint follows a check the application started", async () => {
 
   await lease.ready;
 
-  const checks: Array<Promise<CheckResult>> = [api.check()];
+  const checks: Promise<CheckResult>[] = [api.check()];
 
   expect(value?.state.value.checking).toBe(true);
   expect(value?.checking.value).toBe(true);

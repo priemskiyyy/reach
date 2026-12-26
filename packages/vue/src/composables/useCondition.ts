@@ -1,10 +1,9 @@
 import type { Condition, ConditionState } from "@priemskiyyy/reach";
-import type { ComputedRef } from "vue";
-
-import { SERVER_CONDITION_STATE } from "src/constants/serverSnapshots";
 import { useSelectedValue } from "src/composables/internal/useSelectedValue";
+import { SERVER_CONDITION_STATE } from "src/constants/serverSnapshots";
 import type { SelectorOptions } from "src/types/SelectorOptions";
 import { selectValue } from "src/utils/selectValue";
+import type { ComputedRef } from "vue";
 
 /**
  * Reads a condition, `met`, `unmet` or `unknown` with its reasons, as a

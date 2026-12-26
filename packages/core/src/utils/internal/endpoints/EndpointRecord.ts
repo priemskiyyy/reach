@@ -75,7 +75,7 @@ export class EndpointRecord {
       subscribe: this.#expiry.add,
     };
 
-    const sources: Array<ObservableValue<unknown>> = [
+    const sources: ObservableValue<unknown>[] = [
       this.#record.observable,
       expiry,
     ];

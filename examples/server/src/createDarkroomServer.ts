@@ -1,6 +1,5 @@
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
-
 import { ACCOUNT_HEADER } from "example-shared/backend/constants/headers";
 import { createPhotosBackend } from "example-shared/backend/createPhotosBackend";
 import { applyBackendChange } from "src/applyBackendChange";

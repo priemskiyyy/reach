@@ -1,8 +1,7 @@
 import { useNetwork } from "@priemskiyyy/reach-react";
+import { FIELD_ORDER } from "example-shared/darkroom/network/constants/labels";
 import type React from "react";
 import { View } from "react-native";
-
-import { FIELD_ORDER } from "example-shared/darkroom/network/constants/labels";
 import { Card } from "src/components/Card/Card";
 import { FactRow } from "src/components/FactList/FactRow";
 import { useObservable } from "src/hooks/useObservable";

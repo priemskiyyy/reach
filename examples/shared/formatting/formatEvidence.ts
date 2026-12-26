@@ -1,5 +1,4 @@
 import type { Evidence, NetworkField } from "@priemskiyyy/reach";
-
 import { BASIS_LABELS } from "example-shared/darkroom/network/constants/labels";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatReason } from "example-shared/formatting/formatReason";

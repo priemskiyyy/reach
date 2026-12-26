@@ -1,7 +1,6 @@
 import { UNKNOWN_NETWORK_STATE } from "@priemskiyyy/reach";
 import type { NetworkState } from "@priemskiyyy/reach";
 import { expect, test } from "vitest";
-
 import { FIELD_ORDER } from "example-shared/darkroom/network/constants/labels";
 import { formatFactValue } from "example-shared/formatting/formatFactValue";
 

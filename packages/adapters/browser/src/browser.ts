@@ -1,5 +1,4 @@
 import type { NetworkAdapter } from "@priemskiyyy/reach";
-
 import type { BrowserNative } from "src/types/BrowserNative";
 import type { BrowserOptions } from "src/types/BrowserOptions";
 import type { BrowserWindowLike } from "src/types/BrowserWindowLike";

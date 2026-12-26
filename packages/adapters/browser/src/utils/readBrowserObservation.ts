@@ -1,5 +1,4 @@
 import type { NetworkObservation } from "@priemskiyyy/reach";
-
 import type { BrowserWindowLike } from "src/types/BrowserWindowLike";
 import { readConnectionStatus } from "src/utils/readConnectionStatus";
 import { readConnectionType } from "src/utils/readConnectionType";

@@ -1,5 +1,4 @@
 import type { FieldObservation } from "@priemskiyyy/reach";
-
 import type { ExpoNetworkStateLike } from "src/types/ExpoNetworkStateLike";
 import type { ExpoPath } from "src/types/internal/ExpoPath";
 import type { ExpoPlatform } from "src/types/internal/ExpoPlatform";

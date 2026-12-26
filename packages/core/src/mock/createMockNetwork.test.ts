@@ -1,12 +1,11 @@
-import { expect, test } from "vitest";
-
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import { observed } from "src/mock/observed";
 import { testNetworkAdapter } from "src/testing/testNetworkAdapter";
 import { NETWORK_FIELDS } from "src/utils/constants/network";
-import { CONNECTED_CELLULAR, CONNECTED_WIFI } from "src/utils/Reach.fixture";
 import { Reach } from "src/utils/Reach";
+import { CONNECTED_CELLULAR, CONNECTED_WIFI } from "src/utils/Reach.fixture";
+import { expect, test } from "vitest";
 
 test("a mock report on any basis rests on one the mock declares", async () => {
   const mock = createMockNetwork();

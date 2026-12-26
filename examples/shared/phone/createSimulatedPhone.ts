@@ -3,7 +3,6 @@ import type {
   NetworkAdapterContext,
   ObservationSlot,
 } from "@priemskiyyy/reach";
-
 import { PHONE_CAPABILITIES } from "example-shared/phone/constants/capabilities";
 import { LINK_REPORTS } from "example-shared/phone/constants/links";
 import { JOIN_DELAY, PHONE_NATIVE } from "example-shared/phone/constants/phone";

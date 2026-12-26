@@ -7,7 +7,7 @@ export const createRandom = (seed: number) => {
 
     let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
 
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed);
 
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
   };

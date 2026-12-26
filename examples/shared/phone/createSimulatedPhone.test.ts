@@ -1,7 +1,6 @@
 import { Reach } from "@priemskiyyy/reach";
 import { testNetworkAdapter } from "@priemskiyyy/reach/testing";
 import { afterEach, expect, test, vi } from "vitest";
-
 import { JOIN_DELAY } from "example-shared/phone/constants/phone";
 import { createSimulatedPhone } from "example-shared/phone/createSimulatedPhone";
 

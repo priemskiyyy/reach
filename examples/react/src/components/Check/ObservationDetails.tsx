@@ -1,12 +1,11 @@
 import type { EndpointObservation } from "@priemskiyyy/reach";
-import type React from "react";
-
 import {
   RESPONSE_LABELS,
   VERDICT_LABELS,
 } from "example-shared/darkroom/network/constants/labels";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { formatDuration } from "example-shared/formatting/formatDuration";
+import type React from "react";
 
 type ObservationDetailsProps = { observation: EndpointObservation };
 

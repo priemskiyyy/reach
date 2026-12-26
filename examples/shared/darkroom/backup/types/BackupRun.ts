@@ -1,5 +1,4 @@
 import type { ConditionState } from "@priemskiyyy/reach";
-
 import type { BackupResult } from "example-shared/darkroom/backup/types/BackupResult";
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
 

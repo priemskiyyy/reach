@@ -36,7 +36,7 @@ const isSameEvidence = (first: Evidence, second: Evidence) => {
 };
 
 const isSameValues = (first: NetworkFacts, second: NetworkFacts) => {
-  const pairs: Array<[unknown, unknown]> = [
+  const pairs: [unknown, unknown][] = [
     [first.connection.status, second.connection.status],
     [first.connection.type, second.connection.type],
     [first.internet.status, second.internet.status],

@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { createCameraRoll } from "example-shared/darkroom/photos/createCameraRoll";
 
 test("the roll starts with three photos already in Inês's library and nothing waiting", () => {

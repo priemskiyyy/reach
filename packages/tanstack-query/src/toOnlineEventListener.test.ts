@@ -5,13 +5,12 @@ import {
   createTestClock,
   observed,
 } from "@priemskiyyy/reach/mock";
-import { expect, test } from "vitest";
-
 import {
   createFakeCondition,
   createFakeOnlineManager,
 } from "src/fakes.fixture";
 import { toOnlineEventListener } from "src/toOnlineEventListener";
+import { expect, test } from "vitest";
 
 test("creating the listener subscribes to nothing and publishes nothing", () => {
   const fake = createFakeCondition("met");
@@ -85,7 +84,7 @@ test("T152 a replaced installation stops publishing, and its late cleanup touche
   const manager = createFakeOnlineManager();
 
   const setup = toOnlineEventListener(first.condition);
-  const cleanups: Array<() => void> = [];
+  const cleanups: (() => void)[] = [];
 
   manager.setEventListener((setOnline) => {
     const cleanup = setup(setOnline);
@@ -135,7 +134,7 @@ test("a change made while publishing ends on the latest answer", () => {
 test("a notification already under way when the cleanup runs publishes nothing", () => {
   const fake = createFakeCondition("met");
   const manager = createFakeOnlineManager();
-  const cleanups: Array<() => void> = [];
+  const cleanups: (() => void)[] = [];
 
   // Registered first, so it runs its cleanup before the bridge hears the change.
   fake.condition.subscribe(() => cleanups.forEach((cleanup) => cleanup()));

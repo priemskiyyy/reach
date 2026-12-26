@@ -1,12 +1,11 @@
 import { testNetworkAdapter } from "@priemskiyyy/reach/testing";
-import { expect, test } from "vitest";
-
 import { expoNetwork } from "src/expoNetwork";
 import {
   CELLULAR_STATE,
   createFakeExpoNetwork,
   WIFI_STATE,
 } from "src/fakeExpoNetwork.fixture";
+import { expect, test } from "vitest";
 
 test("the expo network adapter keeps the adapter contract on both platforms", async () => {
   for (const platform of ["ios", "android"]) {

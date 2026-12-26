@@ -1,5 +1,4 @@
 import type { Activity, ObservableValue } from "@priemskiyyy/reach";
-
 import type { PhotosBackend } from "example-shared/backend/types/PhotosBackend";
 import type { CameraRoll } from "example-shared/darkroom/photos/types/CameraRoll";
 import type { Timeline } from "example-shared/darkroom/runtime/types/Timeline";

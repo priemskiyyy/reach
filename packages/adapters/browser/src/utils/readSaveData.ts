@@ -1,5 +1,4 @@
 import type { FieldObservation } from "@priemskiyyy/reach";
-
 import type { NetworkInformationLike } from "src/types/NetworkInformationLike";
 
 /** The user's data-saver preference; it is never read as metering or expense. */

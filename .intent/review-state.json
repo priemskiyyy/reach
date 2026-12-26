@@ -3,78 +3,78 @@
   "baseline": "f8a4973d9dee91f1989b16bbe5d49b841dacd35a",
   "items": {
     "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "c34bc656784a8b9764cca1b3014646827944e29037672acaabfa52f748a9b7f0",
+      "fingerprint": "ccf80ca01bf8b3ba3f7785368fe4912056efe4f2d38893ccdb8399c738a4c956",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
         "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
-        "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
-        "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
-        "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
-        "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15"
+        "packages/adapters/browser/src/browser.ts": "8fc90c3c182182848f05d9c7a44ea890830a992e0815a5ef94c2dd0e3d0b4a18",
+        "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
+        "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
+        "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/adapters/browser/README.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: packages/adapters/browser/src/browser.ts, packages/adapters/browser/src/utils/getBrowserCapabilities.ts, packages/adapters/browser/src/utils/readBrowserObservation.ts, packages/adapters/browser/src/utils/readConnectionType.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "4fcf6033d5a7eb01594a00bc9b496186f550e252e1459798b58db7bfda655b93",
+      "fingerprint": "624b85df25c8b72969cf2a33724818badab740251ce5c9c6b4a0a59e376523b8",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
-        "packages/adapters/expo-network/src/expoNetwork.ts": "cf5d9ec663339e40e72bd3ac000f8a1e8ab21b8420027e4a9b2dd0eaa3f81fcf",
-        "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "297501948ccbdfd0f3df48cdfd693bc2837a71b5c11baf7668f869568de438bf",
-        "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "b2c4528f10999db754a6231e7bf010fb76fb694d8b409514041bd9b662457998",
-        "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5d02aebd9290b63de1ee8d695f517ebc38f0286a6dfcce2119546fb5032d6d95",
+        "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
+        "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
+        "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
+        "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/adapters/expo-network/src/expoNetwork.ts, packages/adapters/expo-network/src/utils/getExpoCapabilities.ts, packages/adapters/expo-network/src/utils/readExpoInternet.ts, packages/adapters/expo-network/src/utils/readExpoStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
-      "fingerprint": "0cc118830862d6ef7315641866417ebb7219fda900c73583fd0a1104e585e0ff",
+      "fingerprint": "a8fa512cf6ca4880ba604aa3f88e61a3230c9fcd15818466af159c6143de5b19",
       "snapshot": {
         "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
         "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
         "packages/adapters/http/skills/http-endpoint/SKILL.md": "ee196c25965221b0255a8f3ccc08f3db553e1a53a04635ebd79b9fbac4cbd3e3",
-        "packages/adapters/http/src/http.ts": "922273af39c975d48d1d0afccf8272cfca0cf53fb2762966f149eb42a4ad2e6c",
+        "packages/adapters/http/src/http.ts": "1ddd4ee0fa3b069e6dba281d15e174f3221dd934c2c40dd105265b318cfce245",
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
-        "packages/adapters/http/src/utils/sendRequest.ts": "da385cac0b80205ff63278ad28e17ad657bc9d8d1f6b6f86551edccbf710bc34"
+        "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
-      "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-endpoint/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/adapters/http/src/http.ts, packages/adapters/http/src/utils/sendRequest.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "0b447e05ac00fdf70f0102f8a9dcebe315588cb0cb7b600af7b8e93dae89ebcb",
+      "fingerprint": "0f3256e449b9d678c7578bcf1b03d21f22c8051158d7ab6c5e65c16a9eb8ac49",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
-        "packages/adapters/netinfo/src/netInfo.ts": "f4b4761a7ee7f3bb480ae9e13e613a388748ce6d119fa20b7fc4ab872bd04d19",
-        "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "77432b0d8c92e46fbf3a8a5eeefda9aa83dec4ad47258abe583d38441a4457db",
-        "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "0bbae8b0ed66f5dc8eb5ed9bfa8b05353ac308271f5c00bd342d29cda0f157fd",
-        "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
-        "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9"
+        "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
+        "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
+        "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
+        "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
+        "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/adapters/netinfo/src/netInfo.ts, packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts, packages/adapters/netinfo/src/utils/readNetInfoInternet.ts, packages/adapters/netinfo/src/utils/readNetInfoMetered.ts, packages/adapters/netinfo/src/utils/readNetInfoStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
@@ -119,7 +119,7 @@
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "1e4e5b4e2237c6101fde066d21d65c2bfc496981a68ba0473caf59aadaf3c43f",
+      "fingerprint": "2ea292c7315cb8081b1c087712cbf4b798f45fb145149b7cfaca99cdacaa8afa",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "be73992f1e1a0f975d0c125947df19ef515a9064918439492e88614a54ade80f",
@@ -137,13 +137,13 @@
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
         "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
-        "packages/core/src/utils/Reach.ts": "bcbef448e85f5ca698645ada34ad357e07fb690215626d349374d8c6e8398278"
+        "packages/core/src/utils/Reach.ts": "be6c6fb57604af262ceb31172769bf11a2c56ce585f15655f9ed8405746475e1"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/core/skills/reach-runtime/references/diagnostics.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/core/src/utils/Reach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
@@ -164,29 +164,29 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "797d6629c02773793335ca05c97c81d1fc3a0511b9bd2b0c1ca037735c01f0b8",
+      "fingerprint": "44a7a5e0914de4682df16e365d54a46a27433f57e6f8c95c86ed3f81567612dd",
       "snapshot": {
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
         "packages/core/skills/write-adapter/SKILL.md": "a96df72ba93240fa6f64ac87a6886899854dd3df407f49bfa1f1fc22b1263190",
         "packages/core/skills/write-adapter/references/conformance.md": "eb69b7d723b2f47eb7059c21caf0112d0cac94b97b2325206b78f7073b113899",
         "packages/core/skills/write-adapter/references/contract.md": "e59384f44c870afd82247e42d8606a5639db46fcf2d2a25b04fc4a39eb9299b2",
         "packages/core/src/testing/testNetworkAdapter.ts": "27af7daf5d5f7b7ee39bb41b00ecc447bc87c37682d768fb42950ff1c66dac84",
-        "packages/core/src/types/FieldCapability.ts": "2578211921291affe0aec5e8af478c324a07b941651389514f43c9c573eecf8c",
+        "packages/core/src/types/FieldCapability.ts": "ba3fab7471ae25b1a869d9ece1f8d203f15db2aaa04f47ccfdc12b9bc4dc00ea",
         "packages/core/src/types/FieldObservation.ts": "36334ed339a838825c577bdbe146202c44e447748e2335fdafccff1447ddb20c",
         "packages/core/src/types/NetworkAdapter.ts": "b0b74d3bc82fd8c430ffe7b3121996c3d4496b930587068bcae415b303e86343",
         "packages/core/src/types/NetworkAdapterContext.ts": "9f4ead339745fc0368c1a038ffefb94d6d9077c54c9bd3385eb202fddd6cd662",
         "packages/core/src/types/NetworkObservation.ts": "6c1a4990284cef083367c3b29cd3480c2f90b3fd3034c608c0b0f4dd0fa8d35f",
         "packages/core/src/types/NetworkSession.ts": "89a3c37f6e1e8af50203dab62aa20592616377a4dec9959f11d585770f36d280"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
-      "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/conformance.md, packages/core/skills/write-adapter/references/contract.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Changed: packages/core/src/types/FieldCapability.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/react/skills/react-reach/SKILL.md": {
-      "fingerprint": "d81d4e4436ba045f4119d62caf7fd3dd964936d9364215d3e4eb19187df9a519",
+      "fingerprint": "af0e58ec01f38c72a3c842b8d3b937e7ab5a4812313ca8f2b1464abd1f5678b5",
       "snapshot": {
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
@@ -194,36 +194,36 @@
         "packages/react/skills/react-reach/references/server-rendering.md": "fc37c85b058e8af7bc524ecbee79394d08f167fc50bc200c0feb86003a0700c9",
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
-        "packages/react/src/context/ReachProvider.tsx": "81dabcd864edc7dbf5afac73fe5249f954c96be8e7106bcc62af8d83a4cd7b99",
-        "packages/react/src/hooks/internal/useSelectedValue.ts": "0f7ee7e651e43e4417e793b2f8160dd3d203bf722da4a1d35aaf082c140b16dc",
-        "packages/react/src/hooks/useCondition.ts": "fc9788dba91c005df4ccb56c932be4eaeb64f1a51472299cbdee2b5503c56dce",
-        "packages/react/src/hooks/useEndpoint.ts": "2926cee23c59508d64679fd975f3e11ea9f4a4b7ad99bcc8b034e00660da61d4",
-        "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
+        "packages/react/src/context/ReachProvider.tsx": "d5ae4529da81d8b6befaf57a1fb119d62faccb1915ebc86407c408a6708a32d3",
+        "packages/react/src/hooks/internal/useSelectedValue.ts": "15f8d1d76c9de63bcc1f2e290df652cff5893f61845f0329f9ecbfffa72229b5",
+        "packages/react/src/hooks/useCondition.ts": "803619619e1588be1341d18fe5bf559792066554b2c6f97ba18606d4d39374e5",
+        "packages/react/src/hooks/useEndpoint.ts": "99d07232f9a7847d34039f114fb137274e040130edde4301884e7e34650c8482",
+        "packages/react/src/hooks/useNetwork.ts": "f09db83e365435d37f435720708f8df7174ce9288ecea2b0eb603c1997fff585",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/react/skills/react-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/react/src/context/ReachProvider.tsx, packages/react/src/hooks/internal/useSelectedValue.ts, packages/react/src/hooks/useCondition.ts, packages/react/src/hooks/useEndpoint.ts, packages/react/src/hooks/useNetwork.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/solid/skills/solid-reach/SKILL.md": {
-      "fingerprint": "862f32d8dc16c5cd7b63752b232e902506e547b8b92c34d3db0a7a95132f96fb",
+      "fingerprint": "8c4e183200c02838b1a653b3200d67e22fd68ab7be46fa10d9c0a8b7e729d54c",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
         "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
-        "packages/solid/src/context/ReachProvider.ts": "8e3b5515d222f224bc3e96382cf4257d5ee68a50ad249dff861feacb5e48b759",
+        "packages/solid/src/context/ReachProvider.ts": "6158176913ee5962b7004811629b124d2743f553ee5ad97a3d9411d551c013e2",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
-        "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7"
+        "packages/solid/src/primitives/useNetwork.ts": "4b677955f4ef00b06a8fcd5ea41168315c0eff0991cb5d2497350bbad6b63a68"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/solid/skills/solid-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/useNetwork.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/svelte/skills/svelte-reach/SKILL.md": {
@@ -245,43 +245,43 @@
       ]
     },
     "skill:packages/tanstack-query/skills/tanstack-query-online/SKILL.md": {
-      "fingerprint": "921af95fbff10bebfefa4f76ad51decda49cc4d4b0220ed0fa6da3491fd4ea3e",
+      "fingerprint": "b07e01a43ab0b186eaf1c9eacf706170fc306ca5e1939c90c5bccdde8aebf046",
       "snapshot": {
         "docs/tanstack-query.md": "85282407c938bae8748dc74356ee7adea1fd7ccec4ba4743fde490c8bf5eb24b",
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
         "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
-        "packages/tanstack-query/src/toOnlineEventListener.ts": "7b0a0b083bfcf20b52ab2b2221e1cd9043f7f0a9ba8c25d351175ae3a6fa0ac0",
+        "packages/tanstack-query/src/toOnlineEventListener.ts": "ffec991285b7036bf0414a0b87f112993f54f1d6f04d8d017eb6ed0a213328c1",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
-        "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82"
+        "packages/tanstack-query/src/utils/readOnline.ts": "3d500ff3319d5228965d8fc1110046a31b659a396c39e308906313efd59dd86b"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/tanstack-query/skills/tanstack-query-online/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/tanstack-query/src/toOnlineEventListener.ts, packages/tanstack-query/src/utils/readOnline.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "skill:packages/vue/skills/vue-reach/SKILL.md": {
-      "fingerprint": "216278b034cb413e3a0fa4f3134e0d388e262e736d0b635fa81ff96e93ae7701",
+      "fingerprint": "e3e750bb33129632c33ebc24caa7d20c6917fa2c2ac84fc05236cb023d7ce8d2",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
         "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
-        "packages/vue/src/composables/internal/useSelectedValue.ts": "181577dc1bb620a73e718efaa32c3605e8b4de23d9e37c8a488effc703ed679e",
-        "packages/vue/src/composables/useNetwork.ts": "f11f0b8b3d7910478483bce5c7f73da838d648b10669c9afea78f754c6455cb1",
-        "packages/vue/src/composables/useReach.ts": "a7ce675e5c5fe88a43fbdcb7db4ff0634131061db3563c8351daaf8526bf20c9",
-        "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "778b3d96d787132bfa37b6396de7aab7d117944b28d0867afc45dffb73dee4f6",
+        "packages/vue/src/composables/useNetwork.ts": "c1e305f5a67804f27515271b39b08f368a906b11f90b475af63a76dce31401a7",
+        "packages/vue/src/composables/useReach.ts": "3ee7dedd19cdbedb1b58aa3a2ca864439d6a1333a23be5913f4bae003ea1be3e",
+        "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/vue/skills/vue-reach/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Changed: packages/vue/src/composables/internal/useSelectedValue.ts, packages/vue/src/composables/useNetwork.ts, packages/vue/src/composables/useReach.ts, packages/vue/src/context/ReachProvider.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2e13612926abd14edd1d377e2eece0e952209d2489d15a089bfd13682c40b024",
+      "fingerprint": "e1368803124d09c64a9ed6249edbaf95cc236d6a4b488a43ee548ae5e5d83c3b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -308,28 +308,28 @@
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
         "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
         "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
-        "packages/adapters/browser/src/browser.ts": "ed61288570b7b3793ab8d31ab8f2e6b3881500eefb98e84e765e416f8024d92e",
-        "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "3898b24ce816cebad022e0f963dbe7c40c7ea7627ed77c07217d5f9c928e521b",
-        "packages/adapters/browser/src/utils/readBrowserObservation.ts": "f0c3df89b9590509fd1dca0c219d03887b9e8533cb26a6a655c5b0f2d6cc1955",
-        "packages/adapters/browser/src/utils/readConnectionType.ts": "f13247118804e12e81ca33aa79ac91a5d0d13ef9b63b78c6936e18f5af345b15",
+        "packages/adapters/browser/src/browser.ts": "8fc90c3c182182848f05d9c7a44ea890830a992e0815a5ef94c2dd0e3d0b4a18",
+        "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
+        "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
+        "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
         "packages/adapters/expo-network/README.md": "18ac58329c4c1cda1fc8bf66b9c1ac4163902f6d64d127c1608ae5435543c4c7",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
-        "packages/adapters/expo-network/src/expoNetwork.ts": "cf5d9ec663339e40e72bd3ac000f8a1e8ab21b8420027e4a9b2dd0eaa3f81fcf",
-        "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "297501948ccbdfd0f3df48cdfd693bc2837a71b5c11baf7668f869568de438bf",
-        "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "b2c4528f10999db754a6231e7bf010fb76fb694d8b409514041bd9b662457998",
-        "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5d02aebd9290b63de1ee8d695f517ebc38f0286a6dfcce2119546fb5032d6d95",
+        "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
+        "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
+        "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
+        "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f",
         "packages/adapters/http/skills/http-endpoint/SKILL.md": "ee196c25965221b0255a8f3ccc08f3db553e1a53a04635ebd79b9fbac4cbd3e3",
-        "packages/adapters/http/src/http.ts": "922273af39c975d48d1d0afccf8272cfca0cf53fb2762966f149eb42a4ad2e6c",
+        "packages/adapters/http/src/http.ts": "1ddd4ee0fa3b069e6dba281d15e174f3221dd934c2c40dd105265b318cfce245",
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
-        "packages/adapters/http/src/utils/sendRequest.ts": "da385cac0b80205ff63278ad28e17ad657bc9d8d1f6b6f86551edccbf710bc34",
+        "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7",
         "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
-        "packages/adapters/netinfo/src/netInfo.ts": "f4b4761a7ee7f3bb480ae9e13e613a388748ce6d119fa20b7fc4ab872bd04d19",
-        "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "77432b0d8c92e46fbf3a8a5eeefda9aa83dec4ad47258abe583d38441a4457db",
-        "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "0bbae8b0ed66f5dc8eb5ed9bfa8b05353ac308271f5c00bd342d29cda0f157fd",
-        "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "2cfe881a1f7e6928a9ee1c17db705225fe299785163ba3fe0f3df87bc92d44f6",
-        "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "d831a45a394848ed3197cec418b9bdb0c8b291c028574828624a5febbaab69b9",
+        "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
+        "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
+        "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
+        "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
+        "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec",
         "packages/core/skills/endpoint-checks/SKILL.md": "3346f7008083886c43a67fde95775301fddfd1897f4dd9b1a1550f5f82935fad",
         "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
         "packages/core/skills/reach-runtime/SKILL.md": "40abc1acdecef4e7f486667870e44ce5bfee5f437b648d85020ef81f40cba24d",
@@ -351,7 +351,7 @@
         "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
         "packages/core/src/types/EndpointState.ts": "0cf15d9e53cd4783c4c147cd6669103c9eaa1c4f48d21d0d94a56b31f4f1cf61",
         "packages/core/src/types/Evidence.ts": "7149cecfc7012b623b82d9da8c637f0a809af46997a07c165e5b55da1950cff6",
-        "packages/core/src/types/FieldCapability.ts": "2578211921291affe0aec5e8af478c324a07b941651389514f43c9c573eecf8c",
+        "packages/core/src/types/FieldCapability.ts": "ba3fab7471ae25b1a869d9ece1f8d203f15db2aaa04f47ccfdc12b9bc4dc00ea",
         "packages/core/src/types/FieldObservation.ts": "36334ed339a838825c577bdbe146202c44e447748e2335fdafccff1447ddb20c",
         "packages/core/src/types/MonitoringPolicy.ts": "9eb3c728d06df3614690cacd6baf27eac40086889ca3b3076f07298e75226478",
         "packages/core/src/types/NetworkAdapter.ts": "b0b74d3bc82fd8c430ffe7b3121996c3d4496b930587068bcae415b303e86343",
@@ -363,7 +363,7 @@
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
         "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
-        "packages/core/src/utils/Reach.ts": "bcbef448e85f5ca698645ada34ad357e07fb690215626d349374d8c6e8398278",
+        "packages/core/src/utils/Reach.ts": "be6c6fb57604af262ceb31172769bf11a2c56ce585f15655f9ed8405746475e1",
         "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
         "packages/core/src/utils/any.ts": "1672ddc6b1cb3deedea7f2b179f2aa2973f717c944d68b29d85695a44fe8242b",
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
@@ -373,50 +373,50 @@
         "packages/react/skills/react-reach/references/server-rendering.md": "fc37c85b058e8af7bc524ecbee79394d08f167fc50bc200c0feb86003a0700c9",
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
-        "packages/react/src/context/ReachProvider.tsx": "81dabcd864edc7dbf5afac73fe5249f954c96be8e7106bcc62af8d83a4cd7b99",
-        "packages/react/src/hooks/internal/useSelectedValue.ts": "0f7ee7e651e43e4417e793b2f8160dd3d203bf722da4a1d35aaf082c140b16dc",
-        "packages/react/src/hooks/useCondition.ts": "fc9788dba91c005df4ccb56c932be4eaeb64f1a51472299cbdee2b5503c56dce",
-        "packages/react/src/hooks/useEndpoint.ts": "2926cee23c59508d64679fd975f3e11ea9f4a4b7ad99bcc8b034e00660da61d4",
-        "packages/react/src/hooks/useNetwork.ts": "92f8f9f52b1c385d76f9e18d8ca62e0359d8c3f86084c127b999b88925986fdb",
+        "packages/react/src/context/ReachProvider.tsx": "d5ae4529da81d8b6befaf57a1fb119d62faccb1915ebc86407c408a6708a32d3",
+        "packages/react/src/hooks/internal/useSelectedValue.ts": "15f8d1d76c9de63bcc1f2e290df652cff5893f61845f0329f9ecbfffa72229b5",
+        "packages/react/src/hooks/useCondition.ts": "803619619e1588be1341d18fe5bf559792066554b2c6f97ba18606d4d39374e5",
+        "packages/react/src/hooks/useEndpoint.ts": "99d07232f9a7847d34039f114fb137274e040130edde4301884e7e34650c8482",
+        "packages/react/src/hooks/useNetwork.ts": "f09db83e365435d37f435720708f8df7174ce9288ecea2b0eb603c1997fff585",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b",
         "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
-        "packages/solid/src/context/ReachProvider.ts": "8e3b5515d222f224bc3e96382cf4257d5ee68a50ad249dff861feacb5e48b759",
+        "packages/solid/src/context/ReachProvider.ts": "6158176913ee5962b7004811629b124d2743f553ee5ad97a3d9411d551c013e2",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "636df2bd51f304ff01dcfba35e4724a6b499f18a8051aa12138037502f3c4815",
-        "packages/solid/src/primitives/useNetwork.ts": "c8aa00ecc5e283c9b5cd1d52f14131dfcbdc45a27ef6d45e1e38259c451b68a7",
+        "packages/solid/src/primitives/useNetwork.ts": "4b677955f4ef00b06a8fcd5ea41168315c0eff0991cb5d2497350bbad6b63a68",
         "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
         "packages/svelte/src/context/ReachProvider.svelte": "56cdfc3e582284368533ff6f4995919c990f2a047b5b501566d9659173bca13b",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
         "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "c660f98bcef654b3c5bcf550edf0b70a4116b2cbb3128bbe6b1edef98de09650",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9",
         "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
-        "packages/tanstack-query/src/toOnlineEventListener.ts": "7b0a0b083bfcf20b52ab2b2221e1cd9043f7f0a9ba8c25d351175ae3a6fa0ac0",
+        "packages/tanstack-query/src/toOnlineEventListener.ts": "ffec991285b7036bf0414a0b87f112993f54f1d6f04d8d017eb6ed0a213328c1",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
-        "packages/tanstack-query/src/utils/readOnline.ts": "596d6adb08631a536dca3f360cdf2bb87ac0c72d76e81cc4d8cd2706455ebc82",
+        "packages/tanstack-query/src/utils/readOnline.ts": "3d500ff3319d5228965d8fc1110046a31b659a396c39e308906313efd59dd86b",
         "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
-        "packages/vue/src/composables/internal/useSelectedValue.ts": "181577dc1bb620a73e718efaa32c3605e8b4de23d9e37c8a488effc703ed679e",
-        "packages/vue/src/composables/useNetwork.ts": "f11f0b8b3d7910478483bce5c7f73da838d648b10669c9afea78f754c6455cb1",
-        "packages/vue/src/composables/useReach.ts": "a7ce675e5c5fe88a43fbdcb7db4ff0634131061db3563c8351daaf8526bf20c9",
-        "packages/vue/src/context/ReachProvider.ts": "6b34871d46a77bdf6ef88d61bb3bea13092229ad76c10438c2a3c0fe540ee231",
+        "packages/vue/src/composables/internal/useSelectedValue.ts": "778b3d96d787132bfa37b6396de7aab7d117944b28d0867afc45dffb73dee4f6",
+        "packages/vue/src/composables/useNetwork.ts": "c1e305f5a67804f27515271b39b08f368a906b11f90b475af63a76dce31401a7",
+        "packages/vue/src/composables/useReach.ts": "3ee7dedd19cdbedb1b58aa3a2ca864439d6a1333a23be5913f4bae003ea1be3e",
+        "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: packages/adapters/browser/README.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Changed: packages/adapters/browser/src/browser.ts, packages/adapters/browser/src/utils/getBrowserCapabilities.ts, packages/adapters/browser/src/utils/readBrowserObservation.ts, packages/adapters/browser/src/utils/readConnectionType.ts, packages/adapters/expo-network/src/expoNetwork.ts, packages/adapters/expo-network/src/utils/getExpoCapabilities.ts, packages/adapters/expo-network/src/utils/readExpoInternet.ts, packages/adapters/expo-network/src/utils/readExpoStatus.ts, packages/adapters/http/src/http.ts, packages/adapters/http/src/utils/sendRequest.ts, packages/adapters/netinfo/src/netInfo.ts, packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts, packages/adapters/netinfo/src/utils/readNetInfoInternet.ts, packages/adapters/netinfo/src/utils/readNetInfoMetered.ts, packages/adapters/netinfo/src/utils/readNetInfoStatus.ts, packages/core/src/types/FieldCapability.ts, packages/core/src/utils/Reach.ts, packages/react/src/context/ReachProvider.tsx, packages/react/src/hooks/internal/useSelectedValue.ts, packages/react/src/hooks/useCondition.ts, packages/react/src/hooks/useEndpoint.ts, packages/react/src/hooks/useNetwork.ts, packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/useNetwork.ts, packages/tanstack-query/src/toOnlineEventListener.ts, packages/tanstack-query/src/utils/readOnline.ts, packages/vue/src/composables/internal/useSelectedValue.ts, packages/vue/src/composables/useNetwork.ts, packages/vue/src/composables/useReach.ts, packages/vue/src/context/ReachProvider.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "3d0060ece5feca3594d4674cf361a0d1c15b82ac184420ae0f190fd007e52d2b",
+      "fingerprint": "870f111e3a341c4578b9c31651fca78196b2c8b68488517708718a3cecb042f6",
       "snapshot": {
-        "CONTRIBUTING.md": "125f774e601504ba3638618292387acd336432636eb2ac1ecd192bae2d283f44"
+        "CONTRIBUTING.md": "6557421791425b801933c963a4459bee389a595a5b9936a88282ca6047fb26bd"
       },
-      "head": "104fd61320251d2763c4c70d46d98f0a7a60ea7f",
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
       "outcome": "no-change",
-      "reason": "Only the wording of CONTRIBUTING.md changed",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 104fd61320251d2763c4c70d46d98f0a7a60ea7f"
+        "Changed: CONTRIBUTING.md at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -897,6 +897,2622 @@
       "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
       "evidence": [
         "Changed: scripts/verify-packages.mjs at 3db081b7b6abbfc031264176069fc60532aee64b"
+      ]
+    },
+    "source:examples/expo/index.tsx": {
+      "fingerprint": "cb16881c32125a8cc65f6554a97a9521d3fdc951e23b0a09f2dc815c3396f25e",
+      "snapshot": {
+        "examples/expo/index.tsx": "40af98dd85a45063b18165a7ce008df5beae7299b145dc9251c1b48d41014654"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/index.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/Application.tsx": {
+      "fingerprint": "4bcf9b299505e2cbc7962830e442eceab6a36847df50aede0954cfab49e5384b",
+      "snapshot": {
+        "examples/expo/src/Application.tsx": "b3524ae621e381d6d50a1897d162d2ef44cc5c842a8825aa579aab9cde841b9b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/Application.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/AccountSwitcher/AccountSwitcher.tsx": {
+      "fingerprint": "6f08a7562528567bc977f817aa3020ee8b9d3b3250eede3f3ec683d8fba6e5ac",
+      "snapshot": {
+        "examples/expo/src/components/AccountSwitcher/AccountSwitcher.tsx": "b44fefff551a0bc9d53c0251c6d42cfbf14a53fb4064545a1b37160d45bc10e8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/AccountSwitcher/AccountSwitcher.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/ApiCard/ApiCard.tsx": {
+      "fingerprint": "c3a7d830a8ac1f4a3114dd8970ce623c898912e2eae5a422447319b22fa8032f",
+      "snapshot": {
+        "examples/expo/src/components/ApiCard/ApiCard.tsx": "05add57a496564aefa2ba1bd77e6b119ebabf9f91a253dcdc9636fab114e5764"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/ApiCard/ApiCard.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/Badge/Badge.tsx": {
+      "fingerprint": "e60762345b7a72946ec9574a313c92a6eff49bfe2878d47756051711cb8b5120",
+      "snapshot": {
+        "examples/expo/src/components/Badge/Badge.tsx": "298b7807d9c0ea84fe2a10558fe63870f4d62cedec94577b9f789116ba5f5f38"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/Badge/Badge.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/Button/Button.tsx": {
+      "fingerprint": "1dfa02cb0570e01b13b917fcc0c4ca7b4af1703ea2292c5407572ef1fa975104",
+      "snapshot": {
+        "examples/expo/src/components/Button/Button.tsx": "0c3331a852651f41fee7b163abe6c1854c4d60ab8fa318505b8da47e8af643cc"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/Button/Button.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/Card/Card.tsx": {
+      "fingerprint": "392c66b76014d00832332f3291203c6c9330289bbe5a87e9503b16a1cc69d1dc",
+      "snapshot": {
+        "examples/expo/src/components/Card/Card.tsx": "e8f977d8e9987c1e5dc98c6615bd8800fef627a85263ddf3618cedcfbc46ed21"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/Card/Card.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/ConditionList/ConditionList.tsx": {
+      "fingerprint": "93ebd58c509f0229138ee902340537eed9be0452e18dca48a899bb668281d1a3",
+      "snapshot": {
+        "examples/expo/src/components/ConditionList/ConditionList.tsx": "2dce6eebeabe696d633ec6ef9924e6eca4c23bf052626ce8b4fe19d98c1803a9"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/ConditionList/ConditionList.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/ConditionList/ConditionRow.tsx": {
+      "fingerprint": "fe9f6dddc24c1e19f44506689e734af4e596b5c0467df0adc5556f69cc0062bb",
+      "snapshot": {
+        "examples/expo/src/components/ConditionList/ConditionRow.tsx": "0ac3bd539f910945ecbe57ef07f9f3fa60ef95e187560c98f0a7ce85a508da51"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/ConditionList/ConditionRow.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/DecisionList/DecisionList.tsx": {
+      "fingerprint": "d44c143d401e79dfac110654b1579b03af9b77281b0069db27410b6723b2902b",
+      "snapshot": {
+        "examples/expo/src/components/DecisionList/DecisionList.tsx": "8427be0840a701bf8f5a335a6d95533a47883f3aa77bfcad6f481170635067d7"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/DecisionList/DecisionList.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/EmptyState/EmptyState.tsx": {
+      "fingerprint": "d8b6c51b713f390af49f6507f63f14b9d568d1b8cb52b9892ec767e6747eeaaa",
+      "snapshot": {
+        "examples/expo/src/components/EmptyState/EmptyState.tsx": "117709e23a2a5b1a47ce189795cdc214310824c9574cf740b299101ac1b7cd59"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/EmptyState/EmptyState.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/FactList/FactList.tsx": {
+      "fingerprint": "8eac8ca13d8d6d91f2ab5a830ad8cb2c69f283146012742954138644f98c44be",
+      "snapshot": {
+        "examples/expo/src/components/FactList/FactList.tsx": "6d30772fed0580a18c8b9854fd14f1fc602c05db7e2315179d2d4603ca32f9d0"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/FactList/FactList.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/FactList/FactRow.tsx": {
+      "fingerprint": "8a5a9fe90a403fb52cb9acc8d16011ce74cef207b9ef11199e0a06d968f80fce",
+      "snapshot": {
+        "examples/expo/src/components/FactList/FactRow.tsx": "6acb229c64af8d2371e90cb0ab1e4590f7631a89a30337822863d251c0b330be"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/FactList/FactRow.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/Header/Header.tsx": {
+      "fingerprint": "aa05b4cabafd343218ea667c5068b06dd6957801353bdd2513551ad9a3caeed4",
+      "snapshot": {
+        "examples/expo/src/components/Header/Header.tsx": "440392abe640fcec21d64c37faedbbbc43059aa3fba01cba38907cce250ad74c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/Header/Header.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/components/SessionFooter/SessionFooter.tsx": {
+      "fingerprint": "7a4e56fc3b67671d90c5688e1271f13d6dee0b1bee71ed0858aae8a5eb214dfd",
+      "snapshot": {
+        "examples/expo/src/components/SessionFooter/SessionFooter.tsx": "7ff64a92528236233432cd14d7dcfe5571c67abad88721ce38f5879cf3e4db89"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/components/SessionFooter/SessionFooter.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/network/appActivity.ts": {
+      "fingerprint": "d3f72ae56eda6e8f665287698dc4d26661f152e65f19dcc3c43262c0855c8c9c",
+      "snapshot": {
+        "examples/expo/src/network/appActivity.ts": "d7d1991233470ff689de74dbe1d908c1d8e8f2e21427195d241df4077b5ebce9"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/network/appActivity.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/network/reach.ts": {
+      "fingerprint": "44fd217a209385afdbfdf83b7b71ea6ffe9bc0228ac208c933146786df111182",
+      "snapshot": {
+        "examples/expo/src/network/reach.ts": "f0abefea4705e56e36c283eddbcac9379ffc800deab5cc30f9f8754e1fc252fd"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/network/reach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/expo/src/network/readHealth.ts": {
+      "fingerprint": "904e3a9b1b4ecf912fc0e3b9498e1c3b314680a9e2d8b39714c422e58194bd0f",
+      "snapshot": {
+        "examples/expo/src/network/readHealth.ts": "d46dc751eeddecef5e648660d2a2caa7dd9d5ce042cef8d40fac6c698fc9f4f5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/expo/src/network/readHealth.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/Application.test.tsx": {
+      "fingerprint": "372461643e06436df53323db2eddca29573d3a77fff0604f28d28d4bb45bef7a",
+      "snapshot": {
+        "examples/react/src/Application.test.tsx": "48b25008f74cdb7142c76da716555c336e46e2ce1dc0df38cae3dadb8323dc7a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/Application.test.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/Application.tsx": {
+      "fingerprint": "9f9ad90b15ebf990be18b3513410bccadcc6795565ebf6b1e45c05c0df92e382",
+      "snapshot": {
+        "examples/react/src/Application.tsx": "b0ac2c41b60ac1e691c1c7bdcd071b8879cbdcf9a9b2f892d04e2ee144db4508"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/Application.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Badge/Badge.tsx": {
+      "fingerprint": "825118257f37f75232d7e6891329dae91ac9a4d279b8589e14b6787d00776f1c",
+      "snapshot": {
+        "examples/react/src/components/Badge/Badge.tsx": "76ce0a0665a2086d53383ab46c0b805e58c97e6af799ee2935494fa08bd77fcf"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Badge/Badge.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Badge/ReachStatusBadge.tsx": {
+      "fingerprint": "52bb1335309ea5646ec6b8ed62ead59e165751071ccd4cd7f11685a94e299b93",
+      "snapshot": {
+        "examples/react/src/components/Badge/ReachStatusBadge.tsx": "6e952ce349990c39f46452b724a6f5f8f3602f31e81bed940dfcb59abfc5eb82"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Badge/ReachStatusBadge.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Check/LatestCheckPanel.tsx": {
+      "fingerprint": "59a86814d189bf9229279f93abb65b648383f87b45876b17c096287b7eba3c27",
+      "snapshot": {
+        "examples/react/src/components/Check/LatestCheckPanel.tsx": "75848ba4690d28ae852ede9cc95ce38e2de1c76d5ed38c4dd13a64c20ccb56e2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Check/LatestCheckPanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Check/ObservationDetails.tsx": {
+      "fingerprint": "b3f2c7f717968a3ed448265eb653d894d0af8e411e18a48dbc9e643925016e5b",
+      "snapshot": {
+        "examples/react/src/components/Check/ObservationDetails.tsx": "a00a099e6d7d03096335c22f3b5fc7078a42c0ba53fcfe20bb9a949d7bcda3b5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Check/ObservationDetails.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Conditions/ConditionRow.tsx": {
+      "fingerprint": "12c237040f94fc8d7947b059cf2a345951c244dc1cedfef6c2f4411e02c1e8c4",
+      "snapshot": {
+        "examples/react/src/components/Conditions/ConditionRow.tsx": "dbf9841372dc277657edad22f8b77fcc28f7d5c7237db60dc6b70c7a022a3f95"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Conditions/ConditionRow.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Conditions/ConditionsPanel.tsx": {
+      "fingerprint": "952c78f3c6aa69711e3f380839a16b81f69d5b5aee8ca4a0512036740dbcafe1",
+      "snapshot": {
+        "examples/react/src/components/Conditions/ConditionsPanel.tsx": "0eac0dc4c4f9f5bd373bff733667dce0436e0b279d6f158097e74e30bcd901ae"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Conditions/ConditionsPanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Conditions/DecisionRow.tsx": {
+      "fingerprint": "0d404d64d63569efcf821dddb6cc1905c7310ad67646386fb0581bbff68355e1",
+      "snapshot": {
+        "examples/react/src/components/Conditions/DecisionRow.tsx": "8ffd0ea7d2bb7bcc9836af117903bf915162a907091a328bfcd77b3463120800"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Conditions/DecisionRow.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Conditions/DecisionsPanel.tsx": {
+      "fingerprint": "4f97b51e92f3094aa545c648cf582e60988a9ec48886fd1e6767336e5f6df915",
+      "snapshot": {
+        "examples/react/src/components/Conditions/DecisionsPanel.tsx": "3ac0e083ad80f3e70c586c065b77877bc86f10e663b896f0a19cb95e88caae61"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Conditions/DecisionsPanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/AccountSwitcher.tsx": {
+      "fingerprint": "85db99d13272faacc70d68c01f475668dd9cc2fd28a0ac39091b0bb9a199162e",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/AccountSwitcher.tsx": "a358dcefb7a6db4242934278ea1e59adebea9395f1bb5ba26fb4c51126a8a754"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/AccountSwitcher.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/AutomaticStrip.tsx": {
+      "fingerprint": "f1902fd0265b470482bf570fccfcecf9136c557c81a8dfcfa508d51486113812",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/AutomaticStrip.tsx": "e2d904e11f0d55557c730f32488bf3afe19908b5a1ffdf3f2490081cf853833f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/AutomaticStrip.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/BackupBar.tsx": {
+      "fingerprint": "320402317dc2a5c269c3483101268999039c14adb3524a69b838fcba0ed54b60",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/BackupBar.tsx": "df142debe39c9f7ce9b81f224f8926db48d332bc4d9696fdab5e6c89843ab41b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/BackupBar.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/DarkroomApp.tsx": {
+      "fingerprint": "fd8aa49c5855cfe2e0a3f2139cde0f88c40d2fb3df82cb783d71722a6d7f0151",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/DarkroomApp.tsx": "d0987213c4cb9721b5f363edecb174cc51be5d494ffccc1e6098cd8aa8ec597b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/DarkroomApp.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/PhotoGrid.tsx": {
+      "fingerprint": "9c528a989a755cdceaa357700a7e67fea7541dc463b4908205836e7f25ce1971",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/PhotoGrid.tsx": "f6de0415bf5a96f42f64f0e5b57ee4203fa81a85faf31a4c5a437d60a5004f6e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/PhotoGrid.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/PhotoTile.tsx": {
+      "fingerprint": "e2174f33bf088de108a8888cfd9b6a40b4e20c3e9ccfcc27e1ca822a49ab7faf",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/PhotoTile.tsx": "acab7104ccfa3d2a109efbd55aa03ede37274737ad6c0aefa924c569ab229418"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/PhotoTile.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/RunNotice.tsx": {
+      "fingerprint": "156f7301b3757716ab8ee3ab306516078fdad8081184c027108659e7bfd28791",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/RunNotice.tsx": "98d9b2468cff9ed4a4370c6a785de6d56ead066ba55078b7d071cc2b26595f61"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/RunNotice.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Darkroom/StatusBar.tsx": {
+      "fingerprint": "484abe540cbbf48cda7f5f2bfb340329c506e3b0fc42eaad11d6857432bea2c7",
+      "snapshot": {
+        "examples/react/src/components/Darkroom/StatusBar.tsx": "4bca4e6ffcacf46f9399fe75463d7a20330a8eb5ec0fe5dbb5417853fba89d03"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Darkroom/StatusBar.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Endpoint/EndpointPanel.tsx": {
+      "fingerprint": "93809417c8a18cac4207c6295eb7c784a19e70599a2490cd5c72dc3fe0e4bd42",
+      "snapshot": {
+        "examples/react/src/components/Endpoint/EndpointPanel.tsx": "0b683f28092ae42c5d9fec90c1df046931d8ea73080e56d5cc15f6b49142a8fe"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Endpoint/EndpointPanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Endpoint/FreshnessMeter.tsx": {
+      "fingerprint": "d75b9012f255b8a173424f729219672036733e0a65934d33761e4a8977f30d80",
+      "snapshot": {
+        "examples/react/src/components/Endpoint/FreshnessMeter.tsx": "62b88933080bf6f3b70be82325daadb061aecc339e0c2297c721b5b6b7a9039e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Endpoint/FreshnessMeter.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Endpoint/Watcher.tsx": {
+      "fingerprint": "f8382adb40111dc652ccf9d286ef7849dfdd782afd51a8e09c398bef177f9944",
+      "snapshot": {
+        "examples/react/src/components/Endpoint/Watcher.tsx": "d81752468d85b263ed5a3430e0ff1b9f43a10b8f11ec7b0ab35e4efdf8d8b87d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Endpoint/Watcher.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Endpoint/Watchers.tsx": {
+      "fingerprint": "89c717bee60ba44f5bf57b96eda9a46f2b22ec370a36886186ba28aa096372e9",
+      "snapshot": {
+        "examples/react/src/components/Endpoint/Watchers.tsx": "5e11c5b36cb5f60177112007f08757c57c60e3e54cca3ba757022dd39339c4e1"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Endpoint/Watchers.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Evidence/EvidenceLegend.tsx": {
+      "fingerprint": "aff9057a63f8ad26aba79b8f96c23e2e4257532aa94e630fb01cc46ae7f29336",
+      "snapshot": {
+        "examples/react/src/components/Evidence/EvidenceLegend.tsx": "a7821284d7ad30612524c3e08bd9a47483690546bdb33bec396c144e5c3356b2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Evidence/EvidenceLegend.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Evidence/EvidencePanel.tsx": {
+      "fingerprint": "f749dd12961dd83ba614ec8a1521df87a09c4310a5d3698589c6362b60b964d0",
+      "snapshot": {
+        "examples/react/src/components/Evidence/EvidencePanel.tsx": "b0fd7a442528bc097546aea6278a17aab744c510c433f0a6e444a4f79430784e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Evidence/EvidencePanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Evidence/EvidenceRow.tsx": {
+      "fingerprint": "31ff48f36a5da9367c1d6925e8f64d1010cf3ad93076c60762764f13cc635d3e",
+      "snapshot": {
+        "examples/react/src/components/Evidence/EvidenceRow.tsx": "7d4ec81fa5972cbbfddec99533452e492007f62be5acf77e61e2f05e85a85bc8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Evidence/EvidenceRow.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Header/Header.tsx": {
+      "fingerprint": "06f8ad1aca6ebdf8a11209f49528533d32a66594fa3e57ae2cae35fb81177790",
+      "snapshot": {
+        "examples/react/src/components/Header/Header.tsx": "f5a14aab0eeb59322bd8e8ff61637c27a3cc0fc18f5bbd427d1135c1f094507d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Header/Header.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Hero/Hero.tsx": {
+      "fingerprint": "ec471e3c10dddcee2fd8140bb0fd9e3d6e170c820415b5541bd03c2ea5cfa6e8",
+      "snapshot": {
+        "examples/react/src/components/Hero/Hero.tsx": "f391d27b261f8aa746f221921e15a32979bafdb31db8e237796200e93402b59a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Hero/Hero.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/IconTile/IconTile.tsx": {
+      "fingerprint": "346dd93c3d81669e3310a0d17468e355d0d74807fcc0e54d653c1c85ff0494ac",
+      "snapshot": {
+        "examples/react/src/components/IconTile/IconTile.tsx": "5652bf7c251dc98c69d0ae96c5fa2adde032ea672595922168216208e8ee2715"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/IconTile/IconTile.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Lab/LabControl.tsx": {
+      "fingerprint": "e5103d020e22c6549035d25d3487d4f65cb1d047c63b948283b7cf24730a1d18",
+      "snapshot": {
+        "examples/react/src/components/Lab/LabControl.tsx": "52b298e7523e8b5785ad6929ae9286e6051a99c494a41219859b9085748ff78a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Lab/LabControl.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Lab/LabPanel.tsx": {
+      "fingerprint": "3071553bc95ef3bb1b9cb3b5cb5f886e1b373880c1e3b3a6dff0a96c8938b811",
+      "snapshot": {
+        "examples/react/src/components/Lab/LabPanel.tsx": "2acbf14b2ca76e753e5ecf71084794bdc5017c30a0abfd525c2a2662fa0ce474"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Lab/LabPanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Lab/NetworkPanel.tsx": {
+      "fingerprint": "acbf6384e8c9f89d16a547d7970ede554865e1d04c65a309c3e024191ebdef9c",
+      "snapshot": {
+        "examples/react/src/components/Lab/NetworkPanel.tsx": "9da9db5b5494eb185270efc97e2338bd2a8bae7c5b698bd716c606f9d0d56300"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Lab/NetworkPanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Panel/Panel.tsx": {
+      "fingerprint": "15a74f1eab711058df900bfdb79b58df8422edf318ac45d129ed1b248dac0769",
+      "snapshot": {
+        "examples/react/src/components/Panel/Panel.tsx": "53ce95027c17fe472a04d7a840cc7b424254fde8fd7788027f00ee0e2f323051"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Panel/Panel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Section/Section.tsx": {
+      "fingerprint": "c56aa506591e5a4e8e0f1d02c1e5a58c93b93870ee380a2a2ea9bdef564ec497",
+      "snapshot": {
+        "examples/react/src/components/Section/Section.tsx": "ce34db444ee58e4fa97f638d8a7568193a00b2ecfecb825a5c518820632b7bf9"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Section/Section.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Section/SectionNav.tsx": {
+      "fingerprint": "4adc9683283a54da811d03c4176c557f6aa6e8364096e7129d1718109834db44",
+      "snapshot": {
+        "examples/react/src/components/Section/SectionNav.tsx": "4727784dd4a91f42ea0f51876a846ddad26153d13997ea64022e6d9e2c5ac401"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Section/SectionNav.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Timeline/TimelinePanel.tsx": {
+      "fingerprint": "d68860e64c621e9d2332609b113ba79fe76d3058c258632619790ceb8fb17516",
+      "snapshot": {
+        "examples/react/src/components/Timeline/TimelinePanel.tsx": "0a0991009d98580736ee3557da0a3157b74e65ea7a7543f90e632348ae211d25"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Timeline/TimelinePanel.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/components/Timeline/TimelineRow.tsx": {
+      "fingerprint": "8181958513b187cb0223769973f0f267e52da81d24dd561b67095232c4e07930",
+      "snapshot": {
+        "examples/react/src/components/Timeline/TimelineRow.tsx": "020b910e934ff7dd442cd517840324efb1bdbc44238b47afb7051fbe8dc2b559"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/components/Timeline/TimelineRow.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/hooks/useCurrentSection.ts": {
+      "fingerprint": "8f0635e199618775192ec264bb311ae5e4c72bf02c03dbbbe558d0e29cec59b8",
+      "snapshot": {
+        "examples/react/src/hooks/useCurrentSection.ts": "d661a913b60362fc3deb43dc4f8414f7ad5ede4241f47bc62a52a6ae3b5a79a8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/hooks/useCurrentSection.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/hooks/useEventLog.ts": {
+      "fingerprint": "4c094b1f3d967e1410d0ed26be789e9b58d11858ff6a5b5c9d3a732f8d8c3a12",
+      "snapshot": {
+        "examples/react/src/hooks/useEventLog.ts": "bfaeb197cf079f5412a9b528d9c4b1516f2b44ca1b6308a22793ef7ea61b2b5a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/hooks/useEventLog.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/main.tsx": {
+      "fingerprint": "3913090e0db6693190a233a4314f571859a63a62b8eb56e74017fbd1ee55d5ea",
+      "snapshot": {
+        "examples/react/src/main.tsx": "9fc0f9a520150330bce961f39c6328bf26b7ea7d0761d2c840cb1fc6620fa83c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/main.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/src/utils/constants/icons.ts": {
+      "fingerprint": "65533ce808e238db74e6e9cf4fae277fbf7e5431b892dec54cc3fd356b299379",
+      "snapshot": {
+        "examples/react/src/utils/constants/icons.ts": "c4299274e34a5e061a6376745b91feec72713cd0ea11f159071473172df1c3c5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/src/utils/constants/icons.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/react/vite.config.ts": {
+      "fingerprint": "cdb1801644e616524f18148c73b9d81443986202f7cfd72500e0c019eb9109f6",
+      "snapshot": {
+        "examples/react/vite.config.ts": "19fa8e4ba8e174d078c86192249fa23d2673bcd50f4fe8d9dcdc4f5c2b1f0ff2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/react/vite.config.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/server/src/applyBackendChange.ts": {
+      "fingerprint": "cbf329364631e2e15049d47d6adf148480dedf270fb93f52af5f7985b74591cb",
+      "snapshot": {
+        "examples/server/src/applyBackendChange.ts": "9575d0c9b8a9de6058964a2951ad4b9d66ba93b3dafa23c6b11aecf65a3cf2db"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/server/src/applyBackendChange.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/server/src/createDarkroomServer.test.ts": {
+      "fingerprint": "2d584ab34a7e6cb94aa7d24fab7a332ead04d6ea4193829ab4d8ffeabd2762c8",
+      "snapshot": {
+        "examples/server/src/createDarkroomServer.test.ts": "b3d767fa1ec856a852be2f43cda877ec572befe75f120eafcfdec7edac26a23e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/server/src/createDarkroomServer.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/server/src/createDarkroomServer.ts": {
+      "fingerprint": "66d8d3e0c566c0ec3e4d997ece76b146c3a326ce5443e3d5f90db5b91adf5235",
+      "snapshot": {
+        "examples/server/src/createDarkroomServer.ts": "6c022557ba94eb08267ed398ff3e7ce09218c9aafd4041e6f9cc9e5cba877f1c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/server/src/createDarkroomServer.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/backend/createPhotosBackend.test.ts": {
+      "fingerprint": "686ccfc9efaab95303381aa271ede9124c1e9fe594b95d74ed1fe162db177e70",
+      "snapshot": {
+        "examples/shared/backend/createPhotosBackend.test.ts": "737ab95ffeb21745ab8ac7ede19411fc33262c5d5722485759ddc65d9cfc6366"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/backend/createPhotosBackend.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/backup/constants/decisions.ts": {
+      "fingerprint": "62945ae8ec66d392d94abef09609a8c57e739e8d263c39f5a2bb7e74e9d4d052",
+      "snapshot": {
+        "examples/shared/darkroom/backup/constants/decisions.ts": "81947a9eb70292b466789efe39f54ebac87531507ce83ea22c1609781ddccb2d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/backup/constants/decisions.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/backup/types/BackupRun.ts": {
+      "fingerprint": "4642b74e1236e9a2d3eaa7902317960edb1acc3ecb4dcbcf68417f0dfab9fdb6",
+      "snapshot": {
+        "examples/shared/darkroom/backup/types/BackupRun.ts": "7b46844c4e8d4b77dd4f55aa97afa5d23c82fcaea9e24ed7304ff44af3afba31"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/backup/types/BackupRun.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/constants/labels.ts": {
+      "fingerprint": "546a0976a33e4b2c817984ac83bfacacb0e01f480ab0e0191c3a0e958187411a",
+      "snapshot": {
+        "examples/shared/darkroom/network/constants/labels.ts": "ae943de5583c3ccb5e368a3c8440752e089db5b8538069dfd56ca80ee7919774"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/constants/labels.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/createDarkroomConditions.ts": {
+      "fingerprint": "c4f8444af045777dd3bcccf0b00de4bb672130ce4c9e6d9bcbdb8649f9a9a6f5",
+      "snapshot": {
+        "examples/shared/darkroom/network/createDarkroomConditions.ts": "9502ae0ac0e88a7c57814051a08b2810cd6ef6e85c9e718339561db4a0ee5d47"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/createDarkroomConditions.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/createDarkroomReach.ts": {
+      "fingerprint": "1ce98c623968ec7867abbb52145f7b4f55d52aacb9d2caeaec6f421a29256150",
+      "snapshot": {
+        "examples/shared/darkroom/network/createDarkroomReach.ts": "eafd317c5fbf45de53a638ca70ad50d704d004b4026437d6fe222708688f6067"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/createDarkroomReach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/requestChecks.test.ts": {
+      "fingerprint": "177564dccf54b096c6a408bcb8bbc7e0fdc00c3e408959197c9aec91e78df44d",
+      "snapshot": {
+        "examples/shared/darkroom/network/requestChecks.test.ts": "3137c9cf0a90a2076093be01d505070f5e8b567a9fae122c891e77a6bea4a340"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/requestChecks.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/requestChecks.ts": {
+      "fingerprint": "6f88d731f3d7db2b4dca54580777a87e3a8d83c4da64fc1b5c7c62a13f769deb",
+      "snapshot": {
+        "examples/shared/darkroom/network/requestChecks.ts": "bf4593ae97e82e2cf79624ea0e19e70207082a5a7648e8d695a050901cd20ab6"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/requestChecks.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/types/DarkroomNative.ts": {
+      "fingerprint": "e1a6dc2b854f19d477b363a6b439a17b31391f830b2333f95b3e2f347973d954",
+      "snapshot": {
+        "examples/shared/darkroom/network/types/DarkroomNative.ts": "7c4d5e209c195487fab71ab46484f4ca05387598652f63931d0222f385b558e8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/types/DarkroomNative.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/network/types/DarkroomReach.ts": {
+      "fingerprint": "7ddb9471ae54a1ab7e943dc03538c5e445dfe03129e0cf756b71dbfd3f18b06e",
+      "snapshot": {
+        "examples/shared/darkroom/network/types/DarkroomReach.ts": "d5a6390802f2d3adc692d1876f4a199eae6386a2fb30b20357addf066ba3455c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/network/types/DarkroomReach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/photos/createCameraRoll.test.ts": {
+      "fingerprint": "6eed055c120374ecf17e5752115a7d6ec9a159dc2f71b6489724761297c37212",
+      "snapshot": {
+        "examples/shared/darkroom/photos/createCameraRoll.test.ts": "aade463997a1e6808b098ce41e6e4f900dd236abec9d0e3125fb970d3c8b9cb8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/photos/createCameraRoll.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts": {
+      "fingerprint": "cae39bf988d2859440cadba14ff4ae46d321b98fc39317c0669be22770d586be",
+      "snapshot": {
+        "examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts": "cb95649b1a8739d10070762b4d088cd933fcac4ae6f2c00178f54a9cc6e0193c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/runtime/createDarkroomRuntime.ts": {
+      "fingerprint": "6d631385e4deec0a541470f5d02bdcb78327b8535a854c497143ab9f3ac9591a",
+      "snapshot": {
+        "examples/shared/darkroom/runtime/createDarkroomRuntime.ts": "e19f3a4df00578c5b42dbd14b0b04f81dd6be0083fbaea3568f61497490537c9"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/runtime/createDarkroomRuntime.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/runtime/createTimeline.ts": {
+      "fingerprint": "9e4acc69c6939d23d3c6906e99f9642bb21b6acc1080eb3adad090eac19aa4ba",
+      "snapshot": {
+        "examples/shared/darkroom/runtime/createTimeline.ts": "a1a86c2fce2640bcba08592a0d546c1959aa22c2b58b4407aa5cac124fb74d89"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/runtime/createTimeline.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/runtime/startDarkroom.ts": {
+      "fingerprint": "8718de9bb8f30948c18d5298a219d9d7f9c50237cf6fab2997fcb8fa603f6f91",
+      "snapshot": {
+        "examples/shared/darkroom/runtime/startDarkroom.ts": "6446488861b2525e4122b4049388be2a47fe563ec17868954678727b9e53a401"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/runtime/startDarkroom.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/runtime/types/DarkroomServices.ts": {
+      "fingerprint": "da42557f1b0cdd39877e73c8ede8a4b3a4091d6858cbf343aafea9b8205230eb",
+      "snapshot": {
+        "examples/shared/darkroom/runtime/types/DarkroomServices.ts": "485fb4638c1d366a34c467a55ad43d23ea2bd4ef1ec7e11756e955509d68010b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/runtime/types/DarkroomServices.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/darkroom/runtime/types/TimelineEntry.ts": {
+      "fingerprint": "ca267d8b00b360b04e9958fbbba2a3cf06bbda7e1fcc3d464dfef45ead189ee8",
+      "snapshot": {
+        "examples/shared/darkroom/runtime/types/TimelineEntry.ts": "1f17ea936e461bc5cd0722f94a7b9dcd3fba67151ec734e1ed293a9792f0ecf2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/darkroom/runtime/types/TimelineEntry.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatAutomaticBackup.ts": {
+      "fingerprint": "eaece468b5506e054cf537a98c65bf59cd0772d00dc6b6bde2a01add90c03d5b",
+      "snapshot": {
+        "examples/shared/formatting/formatAutomaticBackup.ts": "7386fd6bab22e9c00fdde359d22ac9b9caf0ef5dacbd568cff9d8f84e548d328"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatAutomaticBackup.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatBackupRun.test.ts": {
+      "fingerprint": "08e182a45a5c127d19f05efb97484b7e6ced4bd0a2f5cb6c42e3ccc48fd2220c",
+      "snapshot": {
+        "examples/shared/formatting/formatBackupRun.test.ts": "e4e875cb4d0772332996b45dcfa33d70607be1922f979de68dc8d4df7da6c4ae"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatBackupRun.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatBackupRun.ts": {
+      "fingerprint": "199a1e65e76dac86c7fbfc8d4a90e278771cb0a6ee47da0d55d250af9344d6aa",
+      "snapshot": {
+        "examples/shared/formatting/formatBackupRun.ts": "c7f0a38f09040732f128948e19e0fa781af0e5fb3945f93dea5f635a3bebc04c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatBackupRun.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatCapability.test.ts": {
+      "fingerprint": "2113c4493341f22ccb72973f039d1a12f4f2f33de5c5f2dd787c7f283e6b36da",
+      "snapshot": {
+        "examples/shared/formatting/formatCapability.test.ts": "c750ffaeb56b246998aaf74072f28564cdcc1fc879d0a7c768b92f78c0a4d47f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatCapability.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatCapability.ts": {
+      "fingerprint": "6c04db73efec36f2c4a2f8a6db949d7a71be25a8451dde32fc65a3756e7c351d",
+      "snapshot": {
+        "examples/shared/formatting/formatCapability.ts": "242b04ae37c31623116d01f6e1d9b107ba42776005c48ed5373df85d212124bf"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatCapability.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatCheckRequest.ts": {
+      "fingerprint": "d6f17d4f81b83b2063fd2becd617db2bee11d6e7f6e39ea7ac644c450d9a6c4e",
+      "snapshot": {
+        "examples/shared/formatting/formatCheckRequest.ts": "2a50678fc98253c3a670ccd7db7f0e4bcb6ab5e6634b6038567831f493869137"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatCheckRequest.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatEndpointSummary.test.ts": {
+      "fingerprint": "90da1a36a64a5b2c3f4da2be2932863a285d8790f02820f81bce0bc35d993616",
+      "snapshot": {
+        "examples/shared/formatting/formatEndpointSummary.test.ts": "768d91e3da06241f04cf4301c007d91dbc526fcaed37b344fd1a63e09e7c3831"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatEndpointSummary.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatEndpointSummary.ts": {
+      "fingerprint": "f762459bbf9ed24135831dcefbc5461a801654d3d892dc68042b8ba3128f8776",
+      "snapshot": {
+        "examples/shared/formatting/formatEndpointSummary.ts": "8f5103b72f83c6b25e699a566c9f34c276c516fee681133420d696008c6c80f2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatEndpointSummary.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatEvidence.ts": {
+      "fingerprint": "9e7d494a4179b1258abbe99da70b09edeafa80984ea76e13c0b88ea8430c1af1",
+      "snapshot": {
+        "examples/shared/formatting/formatEvidence.ts": "f6faf9ff3c198a4e06d7808484804900aea5d3f45281a9e059a4a45b018da577"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatEvidence.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatFactValue.test.ts": {
+      "fingerprint": "eb65c013a2b4a27880a6713919eb0dcdfe9834250f038b3d49fe6bbdbbf20a46",
+      "snapshot": {
+        "examples/shared/formatting/formatFactValue.test.ts": "ba6d2f6fa7df7b5b8eebde51423ae9d1fc3264f26e0fc61a75dff90959c26426"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatFactValue.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatFactValue.ts": {
+      "fingerprint": "3b87dd470216043a4e765bdb6fd72c17cd942de6782e244042449723d9ae60fa",
+      "snapshot": {
+        "examples/shared/formatting/formatFactValue.ts": "2c574ca9e411cb394dfb52888704a2db9f0b0ac87f2f6e9b564654eed8ef6cf0"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatFactValue.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatObservation.ts": {
+      "fingerprint": "ac37e9b55df6fdc719e67f22297217c5816bc4a949353b7553809c0aad59f28d",
+      "snapshot": {
+        "examples/shared/formatting/formatObservation.ts": "3be525fe1fc2373b6d97855764ecfe44d22c6015e68f62e7ba328eca23e9a319"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatObservation.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatReason.test.ts": {
+      "fingerprint": "88151a7b677fae518d55ae2dfe745edf1cdcf9bf4ad178f31bab7729af9e315e",
+      "snapshot": {
+        "examples/shared/formatting/formatReason.test.ts": "241436af2245d5517a516e9b25f5a15bc8b4136afd71de71a5167f70a9c702ff"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatReason.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatReason.ts": {
+      "fingerprint": "fa8b39ea8c978b563ab22eff385e3e08a1aab5540d1cff2e02da541df618614e",
+      "snapshot": {
+        "examples/shared/formatting/formatReason.ts": "3c2b6571bfec78ed4d40e4a482b3ccd251c3dda7b487299619670899d7819358"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatReason.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatReasons.ts": {
+      "fingerprint": "de84cd36d6a06925310564271d293ebb58bea440702e17339dcba868417ae1b5",
+      "snapshot": {
+        "examples/shared/formatting/formatReasons.ts": "00d4f42ad301665586b3381e662a77b074d50ded2afa36428dad9e01511a6b12"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatReasons.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/formatting/formatRuntimeStatus.ts": {
+      "fingerprint": "5c08026d7ffe241fe7c60af8042f83c76c53fd899f92bb5b3f7152330d439954",
+      "snapshot": {
+        "examples/shared/formatting/formatRuntimeStatus.ts": "473fcca77e354dd3105c079debe25953c009a3c7b81024918e2dc6efdba61c25"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/formatting/formatRuntimeStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/phone/createSimulatedPhone.test.ts": {
+      "fingerprint": "23a7584431a9e24d46e36982a43e354aefe52f8c5e9b0aa49c1797a6b678141e",
+      "snapshot": {
+        "examples/shared/phone/createSimulatedPhone.test.ts": "9b0a9fdf91254490a1bc2152b5611012442438b20b5736b68af525a150b5ebf6"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/phone/createSimulatedPhone.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/phone/createSimulatedPhone.ts": {
+      "fingerprint": "218476a4fbe7947379fea99d7e50b52704670fee803e641ac122d8228c54a36b",
+      "snapshot": {
+        "examples/shared/phone/createSimulatedPhone.ts": "388ab662d24c82236bee5277069b5dca45174f5fd625bf4bb84cf303633d755a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/phone/createSimulatedPhone.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/phone/readPhoneObservation.ts": {
+      "fingerprint": "9be2b21cdaa7b41b4ad15d7c1fc752d59ec6b5987599e6e279a3214151b8521d",
+      "snapshot": {
+        "examples/shared/phone/readPhoneObservation.ts": "aae6e7a22d22bea9da5706c6772390729fa90e623ba91b2c0d1fdc3f3db142d2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/phone/readPhoneObservation.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/ui/constants/tones.ts": {
+      "fingerprint": "7e98a9e68351cef5818024a1052ee29c95e0e39d3aa03969272aafb5ec797572",
+      "snapshot": {
+        "examples/shared/ui/constants/tones.ts": "0d34355db93f393b00e4c48a9e74f48d990ffa10ec581e305db6c136a7e83e3b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/ui/constants/tones.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/ui/styles/badgeStyles.ts": {
+      "fingerprint": "f75ecdac46eb57fe075d3d4ec2c2f9866a1f2284909add23567b4de036e8c37c",
+      "snapshot": {
+        "examples/shared/ui/styles/badgeStyles.ts": "ade3a57dea36c91e6d9b4e6878b1175cfb41202d67eb115f2f5eea1a6543cd67"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/ui/styles/badgeStyles.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/ui/styles/dotStyles.ts": {
+      "fingerprint": "b9369c672abde775882a3459faf38ed555a2b1c46b847ff3655d871dbe1f96be",
+      "snapshot": {
+        "examples/shared/ui/styles/dotStyles.ts": "c4a6e47c271ffa66c00b2d8fe7e55a44ca61f409a1757531cca1f06c35fe1cee"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/ui/styles/dotStyles.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:examples/shared/ui/styles/thumbnailStyles.ts": {
+      "fingerprint": "9222a36085e4f87b3fd85c00f7859f7e853e73c894fe5c58c5552d79843893ef",
+      "snapshot": {
+        "examples/shared/ui/styles/thumbnailStyles.ts": "3b9142b37b03e754e138a8c954aec2620b5891d650b1eb77193752dbd0c834ee"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: examples/shared/ui/styles/thumbnailStyles.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/browser/src/browser.test.ts": {
+      "fingerprint": "c6ec6de8a5cd6932f452d50907f24c17d05e1ba89927783e86d4ee4863c5dc1d",
+      "snapshot": {
+        "packages/adapters/browser/src/browser.test.ts": "8be5c404a5ef29a34f3d5f0c4b7dbfd05e91cdb48707b1f1a71f870812d7a7ba"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/browser/src/browser.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/browser/src/conformance.test.ts": {
+      "fingerprint": "31e76fe8c0f6c81f6303330b21c63e83efc70e43e3e9ec971082c094ef99b141",
+      "snapshot": {
+        "packages/adapters/browser/src/conformance.test.ts": "7044b954e57262bd2309ea511be9ac21f9bd643c13a3edcecb0323e69379ff9a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/browser/src/conformance.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/browser/src/index.test.ts": {
+      "fingerprint": "8de7d8a3153975550777dea401b7648caad89487a067fdfa88f3c51456bd661c",
+      "snapshot": {
+        "packages/adapters/browser/src/index.test.ts": "dbe513acab2d5aea48b9633da2ffe2f2b44aa9da0ff1c18a135df7251594d7fd"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/browser/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/browser/src/utils/constants/connectionTypes.ts": {
+      "fingerprint": "3f9a7271b36c8c64a6840ce7e4e5a30af48af26a72fc5b7810e371d0f7992e39",
+      "snapshot": {
+        "packages/adapters/browser/src/utils/constants/connectionTypes.ts": "f84b8a778c53b03f80f032ba28bc0bfc1167931a2543b3ad1b29f50db34ea63d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/browser/src/utils/constants/connectionTypes.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/browser/src/utils/readConnectionStatus.ts": {
+      "fingerprint": "0affaa77e74380a64529fd5fdd9758da07c342b30527de2ee3a1d018aeea47ca",
+      "snapshot": {
+        "packages/adapters/browser/src/utils/readConnectionStatus.ts": "8c462ed78c5af49dfccb85518a7e884313339d662b7f2ef8844492108732e051"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/browser/src/utils/readConnectionStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/browser/src/utils/readSaveData.ts": {
+      "fingerprint": "db64f34c881600dd5c394f46f3101366478a790a22a35c820bb2628faebc7495",
+      "snapshot": {
+        "packages/adapters/browser/src/utils/readSaveData.ts": "0aaccab8840715f1c3275a40330be5eb9ab42be73d632e64046c753cd23b80dd"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/browser/src/utils/readSaveData.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/conformance.test.ts": {
+      "fingerprint": "269875aef115c932a13d49f546b1aca6d2f5288cce360b43cc18c55908afc21e",
+      "snapshot": {
+        "packages/adapters/expo-network/src/conformance.test.ts": "dbc1d514a7fdee604bd6dfccee906620885b214d5e4bf704210cfa0a398491c0"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/conformance.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/expoNetwork.test.ts": {
+      "fingerprint": "8bb63f5358bf874df6f4efc10572f03420786401d4994dcfb230f46c12e35c0c",
+      "snapshot": {
+        "packages/adapters/expo-network/src/expoNetwork.test.ts": "9338c29a97a39336c2f4a040ad1e473a47124be955128ed137880ef9666a79c7"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/expoNetwork.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts": {
+      "fingerprint": "814aa095cc0f5da9a02b07919f6b7ee6087b7207f0a6349a0048ad663663f937",
+      "snapshot": {
+        "packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts": "fee7e37de66cebcb191f3281a2f113355cc92fe05e135619331a377b6b651ec5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/index.test.ts": {
+      "fingerprint": "d3d2eae35aa12e58febfc953e2ab9c5a1ff3907a025fc1f80718fdf7afe8a14b",
+      "snapshot": {
+        "packages/adapters/expo-network/src/index.test.ts": "be87234c76a4dfddfe21a59732374fe7172cd97b81c8ce5e638373515956b466"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/mapping.world.test.ts": {
+      "fingerprint": "a6dc3112e976263c843c1ddfadfeb3ecbdb3b98340c23c261cfc08fc6fccbe49",
+      "snapshot": {
+        "packages/adapters/expo-network/src/mapping.world.test.ts": "e38af73bcdc1675820065172e6069ad64e1146c75d5be684902bd324ba1b3be5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/mapping.world.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/utils/constants/connectionTypes.ts": {
+      "fingerprint": "3089625e52c5801e016ff813c47619d1694a91e5ee99f8a982d33e68c88992c6",
+      "snapshot": {
+        "packages/adapters/expo-network/src/utils/constants/connectionTypes.ts": "e524a9502edcf83f81eda96ddc42a0a9312b4705e233ac2f82c40916ab184e1b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/utils/constants/connectionTypes.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/utils/readExpoObservation.ts": {
+      "fingerprint": "4edf6f394b8bc533e9e38d3cec1431d7b91500291105df03708a75895b2655f9",
+      "snapshot": {
+        "packages/adapters/expo-network/src/utils/readExpoObservation.ts": "f5f6efdd98c4638779b5dbf0370f070aad9573f107454ef78b3999d5be9706cd"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/utils/readExpoObservation.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/utils/readExpoTransport.ts": {
+      "fingerprint": "9cba6c70b0ac4cc3e99a6fa7020374bf9389fd81d5a05039e8904600dc614f5c",
+      "snapshot": {
+        "packages/adapters/expo-network/src/utils/readExpoTransport.ts": "7f8ef0f3535e990ff67c1262a08f4ecc411848be9a94ce9254a88da41800d61d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/utils/readExpoTransport.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/expo-network/src/utils/readExpoType.ts": {
+      "fingerprint": "0eef9a74e6754c09f5cb64d78f566b0a301274e392ef23acab48359a29278162",
+      "snapshot": {
+        "packages/adapters/expo-network/src/utils/readExpoType.ts": "521d4cc2fed2b21bdab1530b49d3fc0e95fe28783c917acf1d48639794724c0d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/expo-network/src/utils/readExpoType.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/http/src/fakeClient.fixture.ts": {
+      "fingerprint": "e900695471d5009f72d1e49d5cbee6aa4292b14935ab66bda59500c87fc94c1c",
+      "snapshot": {
+        "packages/adapters/http/src/fakeClient.fixture.ts": "c5252f64b97591f57f634c775b57edc4d8db61f397b994c564131eba38fa74d8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/http/src/fakeClient.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/http/src/http.loopback.test.ts": {
+      "fingerprint": "f60216dcd542fb94e98c8a824c836f0f35c3cbf12ad5658ed027ed416cd960c5",
+      "snapshot": {
+        "packages/adapters/http/src/http.loopback.test.ts": "8e74565a74d253a441cab14aac6e132604ab8c9cb432253b03162d132c6a6e4f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/http/src/http.loopback.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/http/src/http.test.ts": {
+      "fingerprint": "626f744ea114427e580b6ff8f4dea480c4439781477f3a3c367e928e27e72ecc",
+      "snapshot": {
+        "packages/adapters/http/src/http.test.ts": "1aa473e72ab4163fba7515a02149ac36ae651f26fd7b95468f102f4c3bf1a3ba"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/http/src/http.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/http/src/index.test.ts": {
+      "fingerprint": "ff450c7fb2798eb673ca1969edaa7dc51d469f26ba3df6b62a5978d1e55ba3b1",
+      "snapshot": {
+        "packages/adapters/http/src/index.test.ts": "112325337daf513693de365a8810a01d957c59b8db09f7e15bd3ed4eadcd3249"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/http/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/conformance.test.ts": {
+      "fingerprint": "ffd9fc619449d9b7bd4d5acb594a0c6bcf7574bae7a68004800ddf282abd6194",
+      "snapshot": {
+        "packages/adapters/netinfo/src/conformance.test.ts": "c0e0947994ba1466fcf49b6429a2704cfd13777fe8202ea1bf6377e28a259bab"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/conformance.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": {
+      "fingerprint": "b80d7db79c220be6ebfe91cfba8640925f66ac3985a089a0553ddde791ad3be1",
+      "snapshot": {
+        "packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": "75ee4d80968ee3e55cca7b9e8a353d04cff8086530a37c218f6a14656915a13b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/fakeNetInfo.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/index.test.ts": {
+      "fingerprint": "f392da30da9c3f5874d76bcb5ab3ff9a38e6c3cec778ab2d0b399cb1ccb60c27",
+      "snapshot": {
+        "packages/adapters/netinfo/src/index.test.ts": "c852ebb87605eb428bdee501583cb339b8c08a82f7955f4929cbd5465b5089ee"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/mapping.world.test.ts": {
+      "fingerprint": "45ffa604174004be2b51c201b94bba31bcfbb5bf29ae72305939d607d6717813",
+      "snapshot": {
+        "packages/adapters/netinfo/src/mapping.world.test.ts": "8e759ec17effbbcc3c95a9ea1f44646a3492dbe3b1b8a4021e60d1b2eb80ca8b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/mapping.world.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/netInfo.test.ts": {
+      "fingerprint": "148ce8606061000bc9d7b89a43fa20e272348720bba9c13ccee4a727dbdbe776",
+      "snapshot": {
+        "packages/adapters/netinfo/src/netInfo.test.ts": "9c60c9600ec1c7a5b23a96c9c324d94912226bd15be87226089c79cbb100053c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/netInfo.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/utils/constants/connectionTypes.ts": {
+      "fingerprint": "5827fdb74190ae56c9b1843cabea32ddf1b143c8fb342a65c71c568b24d4941a",
+      "snapshot": {
+        "packages/adapters/netinfo/src/utils/constants/connectionTypes.ts": "5f3d055f7553b64cd4e69993f4c53319784b56b65220a5bdeeab1f5c60070783"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/utils/constants/connectionTypes.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/utils/isNoPath.ts": {
+      "fingerprint": "d9165e4fd6a7f2277f2fa2292efbfc8aa36f66e1677542c0094f127275c1dd55",
+      "snapshot": {
+        "packages/adapters/netinfo/src/utils/isNoPath.ts": "2eced42955a3a7a431b55e15dc8050c9406be0cfaaf20e258038ce83b7617f9e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/utils/isNoPath.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/adapters/netinfo/src/utils/readNetInfoObservation.ts": {
+      "fingerprint": "e71f236c99a4566d232a0d9dc0af9240a405dbcdfbd792b53f44fa0dc4e03de6",
+      "snapshot": {
+        "packages/adapters/netinfo/src/utils/readNetInfoObservation.ts": "0f1d51da1792fe1100ac2f48a82c63d84ee2db27297ba1ec089736040fa105c0"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/adapters/netinfo/src/utils/readNetInfoObservation.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/index.test.ts": {
+      "fingerprint": "de358236bb8172fce5129ad51c7381d30d91c27e8ee9910e61b580b610d77263",
+      "snapshot": {
+        "packages/core/src/index.test.ts": "b7a921702a068dce534274f8e61b7afb168c8958915d81fd403eb8960f066d27"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/mock/createMockNetwork.test.ts": {
+      "fingerprint": "846ce96afb4558a745f098d48cc718689105f1924212a96742cfeb675af7b672",
+      "snapshot": {
+        "packages/core/src/mock/createMockNetwork.test.ts": "ba5f5fd4efc364586ca0d203a0263e59b2a34c42fd5cbdafafc6a180b8e7d0c0"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/mock/createMockNetwork.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/mock/createTestClock.test.ts": {
+      "fingerprint": "ef9b7ab3d32cbf8245ca96edc8f433f98938885757696f9fdafce22b889aa1a6",
+      "snapshot": {
+        "packages/core/src/mock/createTestClock.test.ts": "8e6a016f36c424a723ddb8fe8ca3260c9d8ce207acb3da7fe57ac9e7cd277564"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/mock/createTestClock.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/testing/testNetworkAdapter.test.ts": {
+      "fingerprint": "aed378aa211983ca1d1365afe8cbe8740daa89471eeb179ea5030baf25a6255b",
+      "snapshot": {
+        "packages/core/src/testing/testNetworkAdapter.test.ts": "1747a97b907d45e8a812a72d0244da428409e6c92cc5166ecaf6c4bdbeb73b1f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/testing/testNetworkAdapter.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/types/ReachDiagnosticSnapshot.ts": {
+      "fingerprint": "58b70b039d02ce742905707ca61fdf98b144e63667a42505a5e7408725a93309",
+      "snapshot": {
+        "packages/core/src/types/ReachDiagnosticSnapshot.ts": "1e31c80103b6c79c0454bb396ff16f9f3f4d3763878bcc1d7f2a1ab636b8b27c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/types/ReachDiagnosticSnapshot.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/types/internal/EndpointRecordState.ts": {
+      "fingerprint": "de7acdb20409340afc82c1504fc82a2ae1ea39ef9626d083765dcefc78988b31",
+      "snapshot": {
+        "packages/core/src/types/internal/EndpointRecordState.ts": "f632243636dc0a129f339a4158009ea736aaaaf935b5ee2d3685dcdd9a870b77"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/types/internal/EndpointRecordState.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/types/internal/RuntimeOwnership.ts": {
+      "fingerprint": "7fdc6e36ac8a061b5295b186d6869a2f5b7b3a9b89c079d63959f7bd2d1dc041",
+      "snapshot": {
+        "packages/core/src/types/internal/RuntimeOwnership.ts": "3ae76ecfe9557b1625c448f37036c14e5e22f1d802a95b38b8e50cd4f8d94269"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/types/internal/RuntimeOwnership.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/types/internal/RuntimeSession.ts": {
+      "fingerprint": "168c013e37bf3a78c07bae61bb0cb9452a6f021f640000f59e875840e3345504",
+      "snapshot": {
+        "packages/core/src/types/internal/RuntimeSession.ts": "3228278657c2149c8668505d5f2ecb9aa2f6042bca3781b2e0779914722475e3"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/types/internal/RuntimeSession.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/ReachError.test.ts": {
+      "fingerprint": "4401a4b4e79f749444bfefb88d20252454040b8876a6ca661e651839d5fec12d",
+      "snapshot": {
+        "packages/core/src/utils/ReachError.test.ts": "cbfe6648c29f0aaa57056af2357ac30732a6bd6ca316187cceefdd14746a42c8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/ReachError.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/checks.test.ts": {
+      "fingerprint": "42a2267aec873fbf28a44b49e0490736aed616c7b35773a1d3a724cae9ef7393",
+      "snapshot": {
+        "packages/core/src/utils/checks.test.ts": "6b5ebd220705ba1e85c228d017af5f9123a9b22d66bab253894be18d9b6af0f2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/checks.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/combinators.test.ts": {
+      "fingerprint": "9a217f31bc4186e26d5fedf760b9d05f6acf7d8cd5f84e33c074bf419d3919f9",
+      "snapshot": {
+        "packages/core/src/utils/combinators.test.ts": "ed3c403a5b262bd252ec1b3c69bc7cee4569e7f1d187c0b3f039f5aa346dc7ea"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/combinators.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/createCondition.test.ts": {
+      "fingerprint": "5b43215760e3f87afbe58717d1dbdd9433517441bd5b40a2166bbbbd63dbd0b0",
+      "snapshot": {
+        "packages/core/src/utils/createCondition.test.ts": "f0f71ea567d489ac09aadca50342d2397c04d553ebe7aad375dda740ce002c6a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/createCondition.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/diagnostics.test.ts": {
+      "fingerprint": "426a7e3ffbb89f337b2a11dd822a9701c6484bdd5429009ec8bec98275a91d7e",
+      "snapshot": {
+        "packages/core/src/utils/diagnostics.test.ts": "5e1626a6e66dddb50db9d76f7928534b1f73f3ef94e6749c5a33e47161dc0526"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/diagnostics.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/freshness.test.ts": {
+      "fingerprint": "bcb5f31fe7200bee5eea19b6137a4bb272af4b8decade599e728142cc4c6fcc8",
+      "snapshot": {
+        "packages/core/src/utils/freshness.test.ts": "ff545921e4c2744dc837728fd3c48e3fe47f08116053b71b120eb5e565798a05"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/freshness.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/clock/createSystemClock.test.ts": {
+      "fingerprint": "d930b112017173fc8fca4220aacd59d5d0a8dd6bd7b84573edbf0ae6ffa14f6d",
+      "snapshot": {
+        "packages/core/src/utils/internal/clock/createSystemClock.test.ts": "0adb87414937aac488f078d17df08a480e3c5e74ff4bce157e0a4cfec6c2d999"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/clock/createSystemClock.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/common/waitWithSignal.test.ts": {
+      "fingerprint": "aa3b1845b0b8a436f65a0e03445d7eb6f4fec1b24d06606a9e721fc8020f7a46",
+      "snapshot": {
+        "packages/core/src/utils/internal/common/waitWithSignal.test.ts": "17c3a9f2d7d3cd0c0e0b98d145bfde48e4258d01ac4756eef71a7471dfa3e0db"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/common/waitWithSignal.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/conditions/evaluateRequirements.test.ts": {
+      "fingerprint": "400cc8ad26f296e0286d163213a1ec78fbf0d43015d9961a837376971482b0da",
+      "snapshot": {
+        "packages/core/src/utils/internal/conditions/evaluateRequirements.test.ts": "913d4588ca370ff1d22073c822d5e46fe61430969891092810831d2aa207e523"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/conditions/evaluateRequirements.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/EndpointRecord.ts": {
+      "fingerprint": "da6bec2458bb0fb396183871d5beddc2a6c776713f745d526c0f1948d80d2812",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/EndpointRecord.ts": "567ec169ef65b08e212953cd3b1c6c4edf389ff78ceebe64a81e1316ba8b44a7"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRecord.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
+      "fingerprint": "d13819b6a7438631d87ce8d353ce7d412f5c47958080635564d23b1ee851b00d",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "a8e4937600e753ccfe818e91f39c050aff7b074720cb6d81da0332b0849e0e6d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
+      "fingerprint": "526f24f0a1d43fc5502f059602babd68ee5d68d3ac9923ee8c7af036fb932548",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/isExpired.test.ts": "abe5b30d092eca1b068d368f33b2edb8b1459d25715b226befae1d19b11a50ca"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/isExpired.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/isSameEndpointState.ts": {
+      "fingerprint": "7e64ae8ce1528b9cac0b457e41d619307efa3e93cf5a2a3dcac4120c8b03305f",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/isSameEndpointState.ts": "ba3765d069ec68af9bf81f4109c2cf27839f5984a782f50f562732ea4718fb9f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/isSameEndpointState.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/projectEndpointState.test.ts": {
+      "fingerprint": "ed07c3e79295634d78dfdfa6b2f458931a7ba48f80e64a878b54aac7a8c44fc9",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/projectEndpointState.test.ts": "6f823327666004f14296c710451bb934637cf0233d413b9660ea4126fd8d513e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/projectEndpointState.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/projectEndpointState.ts": {
+      "fingerprint": "9101c949745244a48246458872864ef608ece798336b0e28c3b832ca1aa21872",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/projectEndpointState.ts": "5dfdfc9810688a02da75223a59e89316447296dcb023d2f112eb9a6d33b0194b"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/projectEndpointState.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/readScope.ts": {
+      "fingerprint": "556c44d217cc416e97eafe549b08157bf1224b2dedb0f6a5ba861f0efe1cdf02",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/readScope.ts": "d03d972ca58ffefc58809a0567684c3481885e97f32ef2a5ce48254a6342496d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/readScope.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/endpoints/resolveEndpoint.test.ts": {
+      "fingerprint": "9ebb16d5bbdc8f7d101c924955a21339c4a014ff9c1ee5bfd09296e47f513584",
+      "snapshot": {
+        "packages/core/src/utils/internal/endpoints/resolveEndpoint.test.ts": "3c99c420482b26c4bef5f6493a32aac09156a661177684b5e74ef614cbd99ab6"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/endpoints/resolveEndpoint.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/evidence/copyCapabilities.test.ts": {
+      "fingerprint": "fe458960ca1749bc6411e88934ed557e7c72269bf8ca92e40c585e35b099302e",
+      "snapshot": {
+        "packages/core/src/utils/internal/evidence/copyCapabilities.test.ts": "9bba3ff5d25f28d0f4d417a3aee94268a7c0e98fa5db501848ca35aa2510b06c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/evidence/copyCapabilities.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/evidence/evidence.test.ts": {
+      "fingerprint": "3387eac43f12410270928562055767caaa8affedaa1c005c196188f4e9b45166",
+      "snapshot": {
+        "packages/core/src/utils/internal/evidence/evidence.test.ts": "ec537b07ad29e88e41a019194d867ffaf60e67ffe5415249d09d7a0cacbd08d5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/evidence/evidence.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/evidence/isConnectionChange.test.ts": {
+      "fingerprint": "0678fd38c936d0e52746f58c6a4e4bc7431040360713ca5e63c02a62006cccb8",
+      "snapshot": {
+        "packages/core/src/utils/internal/evidence/isConnectionChange.test.ts": "f34be66c2270eae37a5a7e07d651f1b75b88db5ac193658dd779fe747160aa23"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/evidence/isConnectionChange.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/evidence/isSameFacts.ts": {
+      "fingerprint": "857e4f92f41177dfcf7219b987b604c92a812f7f8388136a49e3dd49a4335ea5",
+      "snapshot": {
+        "packages/core/src/utils/internal/evidence/isSameFacts.ts": "a839a4cbb2e848578af08a7b475fd540077da9ca3862c86e03212c410b291904"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/evidence/isSameFacts.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/DerivedValue.test.ts": {
+      "fingerprint": "4e418546aec7e52b145b74d8c4a41d8c7eef92f9aaae2a06b21a3a8faff10e07",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/DerivedValue.test.ts": "12619af4d9b7e4f5492418739e0ce573f5b854a113940f9c3f617a626766260f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/DerivedValue.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/DerivedValue.ts": {
+      "fingerprint": "c48cdc62be6a270ee7f45cbafab5ba032c2b65e309e3c4ffcdf2ee0f091cb4f7",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/DerivedValue.ts": "86aa5bfa40953d1262436a5f723c51bce7895b9ec56ae592bf50800a42bee759"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/DerivedValue.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/Listeners.test.ts": {
+      "fingerprint": "ec46671e1da5fcbb7c7a899a44a0bbaee1b09a5dc48a193c59de92ff192a9666",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/Listeners.test.ts": "46466b52866e3151be410177d4c8fe524420b188a6c93c6e7ce36e8918b42e64"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/Listeners.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/Transaction.test.ts": {
+      "fingerprint": "78c1dc6e368b7ed95ddf002181bc6d7deb507f053aa8282cdab7f88f80573892",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/Transaction.test.ts": "5ea8d30893998bd84e96b9d94fce205ef756ce47346e229f2d708cd1ca726778"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/Transaction.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/Transaction.ts": {
+      "fingerprint": "3caece49333c7aedd4e8b0cd83423394793ddb6db69a3cd77bd824ae16d8c8b4",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/Transaction.ts": "64d98aed0ed9cd8afae0a027b49fda155c1b2381847e42e69da21e8822d0a5ee"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/Transaction.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/observable/ValueStore.test.ts": {
+      "fingerprint": "ddd1755891d8a2f1137f9e4e32a2b892774c7832286075c233ee919ce26b9431",
+      "snapshot": {
+        "packages/core/src/utils/internal/observable/ValueStore.test.ts": "afd28454ea4f6c0281725e43e6248ccd34a4067960c4fb69bd313db5e5676d1e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/observable/ValueStore.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/resolveCount.test.ts": {
+      "fingerprint": "49090a7b9b26bfd4e749da93f36dd4ec1102a258156b4f8cb3d7903986f8cbed",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/resolveCount.test.ts": "00c5d5af0dd385bdc202ec05a7d75683a5ccf10db29abdeca20bb1ed052d3215"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/options/resolveCount.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/resolveDuration.test.ts": {
+      "fingerprint": "47dad0946234d5b63215b5a407dae4023cdd2fd94389173fa404350009cb6d24",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/resolveDuration.test.ts": "9bc74ee90f5ea57b77f2e8c9bcec84a6615e2382ac11629f5adf7a7faddbe0a9"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/options/resolveDuration.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/runtime/ResourceScope.test.ts": {
+      "fingerprint": "8739b0dbcfd4667f328c623c02edb77812250da1892ce9efdccea2be4d37c557",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/ResourceScope.test.ts": "eee611d5cac1363fb31af10a843c4406f81a8ba9610c20b67637e6eaad645412"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/runtime/ResourceScope.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/runtime/ResourceScope.ts": {
+      "fingerprint": "5bc9025e76e892952b0652840adede74f4df1edec56a37d423731accf4700744",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/ResourceScope.ts": "544a2bc44a47c44577986d5df4f5c0e2818a553b942f9150e3e1460acc89e771"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/runtime/ResourceScope.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/internal/scheduling/DeadlineScheduler.test.ts": {
+      "fingerprint": "184f9e95e48649c65af44fef30b6f4d09a306bfff04e27e54ac0c8a604340305",
+      "snapshot": {
+        "packages/core/src/utils/internal/scheduling/DeadlineScheduler.test.ts": "69e1f3d3d156ae438b44df5d433ff67fad12f4e5617e767cf4fee2eea1f804b2"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/scheduling/DeadlineScheduler.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/monitoring.test.ts": {
+      "fingerprint": "487044721dbb29f91398940a6e39f864e90c03c9841d4ce6aa81872ae92992c6",
+      "snapshot": {
+        "packages/core/src/utils/monitoring.test.ts": "d3ccbc98df8c8fe02c5c62a9f187cffc8859f3f69b6cb8670ecc4fbefdcff755"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/monitoring.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/reentrancy.test.ts": {
+      "fingerprint": "286cd827d353b86d7dc1347d41f410175ffa92199800a86fbc76d69983f1a25f",
+      "snapshot": {
+        "packages/core/src/utils/reentrancy.test.ts": "c0ef1d29de424ec52b1533380c5b9babdfc11fa99db027c7ef96ab99e7596b5a"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/reentrancy.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/runtime.test.ts": {
+      "fingerprint": "0178e07764a9fb9a64d62e4f26e7f4711b6680d7f93034453a02bf795cc50a3e",
+      "snapshot": {
+        "packages/core/src/utils/runtime.test.ts": "29ffaaedfe967f0aa29a8ea1756b1bd27147ccddaa7482858c9ac494e0be7caa"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/runtime.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/utils/scopes.test.ts": {
+      "fingerprint": "322e0083a3348b8a80e8ffe40098924fc99e444f2a6dfe68f751e3036d4bed5c",
+      "snapshot": {
+        "packages/core/src/utils/scopes.test.ts": "b9ee526789f5bbaada6571c5859d173a9f27f02d093e66844014f2e2aa96d03c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/utils/scopes.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/createRandom.fixture.ts": {
+      "fingerprint": "bb3080116b8daecf3493eb9ff6547efb457b5104d61c955f2925475071223a2a",
+      "snapshot": {
+        "packages/core/src/world/createRandom.fixture.ts": "4ee71b3e229d4a15df044cfe4d9098d242f96c09672a7d3e502ef40b61170445"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/createRandom.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/createWorld.fixture.ts": {
+      "fingerprint": "babf9c0c6fe0aec718e97f3bb4b949e6e690a69ee8e5a2202175c3602ac22d11",
+      "snapshot": {
+        "packages/core/src/world/createWorld.fixture.ts": "d5166afd8f75f0d130540c8c50737ed5b4ad9b460f417b61a094ade7090c1432"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/createWorld.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/documentedLimits.fixture.ts": {
+      "fingerprint": "ca53ec420f1cd95a5cc7bc33d9536e51bae7b70faeb021f011b898e8dce69b14",
+      "snapshot": {
+        "packages/core/src/world/documentedLimits.fixture.ts": "3bc75524ea059d585ed1718393a41b0c10e9b35e85800084fbdc1eee15f116ad"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/documentedLimits.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/generateScript.fixture.ts": {
+      "fingerprint": "bb4694bb6aaa37c266bfccd08da423d9af8c07b19125aa50b6fb447da995ddfc",
+      "snapshot": {
+        "packages/core/src/world/generateScript.fixture.ts": "261694767f3a4e78f65f1e5f591c2a02a38e6e4dd1d7550de4c8438576e9d442"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/generateScript.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/isBacked.fixture.ts": {
+      "fingerprint": "5f601258eecefcd7655b5cffa93853b659fa44a4830f855174cccad44892c54a",
+      "snapshot": {
+        "packages/core/src/world/isBacked.fixture.ts": "f31a9237f86af9319f3b9d97fcec1777888fb05f8805058dff32734b36dff3fd"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/isBacked.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/world.findings.test.ts": {
+      "fingerprint": "a48a18d60f3fa27e57a9e738196b20e27d34d84abf4cbb248f92f574c5641a05",
+      "snapshot": {
+        "packages/core/src/world/world.findings.test.ts": "880fc4cb1e2b5ad5ae4fc4c6efeaaf7f87ab6c5f450fb40912993f275df59f0f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/world.findings.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/world.fuzz.test.ts": {
+      "fingerprint": "fe4cc8cc216c6a2ded13f9f897dfec9deb536032eb76aeae9d07ea3d07381491",
+      "snapshot": {
+        "packages/core/src/world/world.fuzz.test.ts": "147da4513352580dfd69ea10e786768cdc785cf8e74b31dabe9dc0f4887ffea7"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/world.fuzz.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/core/src/world/worldFields.fixture.ts": {
+      "fingerprint": "6eb77262703d60e2447cc8a4c5f2be027ff249d303cd852c5cac0c325eff7d78",
+      "snapshot": {
+        "packages/core/src/world/worldFields.fixture.ts": "aab73241fd29ac631de1e3074655c0fa62b70932d60699df993ac22b2ffc28d6"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/core/src/world/worldFields.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/context/ReachContext.ts": {
+      "fingerprint": "e81347ee07a5a716bbbcf679c793cd93108f8d2f6f5b223e54c4ddf55c3658d9",
+      "snapshot": {
+        "packages/react/src/context/ReachContext.ts": "a14c0b8dab994af8d9e2e27549f88541e37f5c5cc1d71a11656fddf941bd0501"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/context/ReachContext.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/context/ssr.test.tsx": {
+      "fingerprint": "8885565371da7cf76866699d1d89f7c213665839dbfe1a32b50f60e0c4a4f01f",
+      "snapshot": {
+        "packages/react/src/context/ssr.test.tsx": "425257ac94f56efedeaa6ba0b22b077d80937a7fd66b5f8282128940c7dfde93"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/context/ssr.test.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/hooks/hooks.test.tsx": {
+      "fingerprint": "8634a6d9a3678dd203a1f0dcd55b3e51ea0ac5ad69c998a5f0db04f44c694329",
+      "snapshot": {
+        "packages/react/src/hooks/hooks.test.tsx": "3d2b599fc14b44d2a13869de9c9792ad8b8b1ade0f915237295578697405dd63"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/hooks/hooks.test.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/hooks/useReach.ts": {
+      "fingerprint": "d083246cf0bd39702e5cc254c7187c497ff2b55bf5bc4afc7826448e824b982a",
+      "snapshot": {
+        "packages/react/src/hooks/useReach.ts": "16eb374898fc16aa5aaa89d36558d7e3d70db5126c67f069bc01531ca17b2220"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/hooks/useReach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/index.test.ts": {
+      "fingerprint": "7bbe2465452ea220aa6804c2e78329a784d2ed9e35b4e143bb8877c1d2b93124",
+      "snapshot": {
+        "packages/react/src/index.test.ts": "b09457a521d1fd20022e0658fead48fce3e11339aeac0172601c8450af3a750d"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/types/ReachProviderProps.ts": {
+      "fingerprint": "5cecd7627957a66d66cd99597474df2ff597a394d3a666739d716ebc22364aad",
+      "snapshot": {
+        "packages/react/src/types/ReachProviderProps.ts": "df5e411e4339ee48c2a8fff1a3043cbf6028aa57e3c1755adf7a80d51d6452f4"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/types/ReachProviderProps.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/react/src/utils/createSelection.test.ts": {
+      "fingerprint": "898ba535688b7a35c73c183046d3dd9b226814bef9dbf03f0a41cd63d7b30755",
+      "snapshot": {
+        "packages/react/src/utils/createSelection.test.ts": "9ce5a92c046a3c2eaf3195fd264f2ee41c0b932e188a66510048a4427ba560e1"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/react/src/utils/createSelection.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/context/ReachContext.ts": {
+      "fingerprint": "13edcee7b508193e0e6b5c999ba3c1b758e83b445279662a95f6d84017e5b084",
+      "snapshot": {
+        "packages/solid/src/context/ReachContext.ts": "d731a782494a806793e59e5362cf49622734500aa172a08a9ddf848b3c554cf8"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/context/ReachContext.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/context/View.fixture.tsx": {
+      "fingerprint": "d3c5739296a7cc7b0ab0a9172dea66135c1994aacddb7e6aba5fe950f321cb1a",
+      "snapshot": {
+        "packages/solid/src/context/View.fixture.tsx": "e67e71321551825d2467424844510ba5436573be6ff5bf901f53d0c4e3772312"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/context/View.fixture.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/context/hydration.test.tsx": {
+      "fingerprint": "ff0677bcacc4258ae8f5c07abfe1966fa7ffd245388c2b8b80b349009f82f71b",
+      "snapshot": {
+        "packages/solid/src/context/hydration.test.tsx": "27fd117b12a3ac740461f92e80f51d9537b80ceab0811f6e71a8891308f41129"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/context/hydration.test.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/context/ssr.server.test.tsx": {
+      "fingerprint": "77d354ec86f9da782595f93ad80cad23c9ac640995755fc5f090940153930e5b",
+      "snapshot": {
+        "packages/solid/src/context/ssr.server.test.tsx": "e1f25b6f3f15633c837ac13bb477c10bfa9fff2c512cbd9f44c1c045be64671e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/context/ssr.server.test.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/index.test.ts": {
+      "fingerprint": "041b545f7d9a16dd3b3071cc556c9889f303c5f572524687779933770d82bd8f",
+      "snapshot": {
+        "packages/solid/src/index.test.ts": "daf069c6d80f44bfee9f5654365a4d363fdc637777ecafc97b6bfb5edc4a6ffe"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/primitives/primitives.test.ts": {
+      "fingerprint": "f6a21eecd632dd64bbe295d6759e2d03d367f5b923628428f283b4d1f20e0b22",
+      "snapshot": {
+        "packages/solid/src/primitives/primitives.test.ts": "1cf4807735969f6cc84951273d648d5b1bb51df8eb8c2b566f4687a01f151423"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/primitives.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/primitives/useCondition.ts": {
+      "fingerprint": "78ed91ec2f85b2008b96fa20c890348963c714aaca85f0f64e9e5fd0bbfbfbb2",
+      "snapshot": {
+        "packages/solid/src/primitives/useCondition.ts": "dd041184257ff80eb3b60d68061ff38036188c7687298bbbfcc11662f9acf496"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/useCondition.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/primitives/useEndpoint.ts": {
+      "fingerprint": "182159a8f2d7587a6850dedb83042269d60ffdad1ca62f856b10f52484f4f5da",
+      "snapshot": {
+        "packages/solid/src/primitives/useEndpoint.ts": "16ccd8efd1d33980267c930811c4315a15706447cf3ee0ccae6ae247b26ff12e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/useEndpoint.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/primitives/useReach.ts": {
+      "fingerprint": "e6c99d11d64185042d8f78e087aa7dca17e95a76e06d7b3b5015f6f58b5a949f",
+      "snapshot": {
+        "packages/solid/src/primitives/useReach.ts": "3d26a26fb41001fc83fcf60191cab2d7bb0a5e318a89b7199c9c96f2f30e5b75"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/useReach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/solid/src/types/ReachProviderProps.ts": {
+      "fingerprint": "d6811fb971aa0b5c05e8ab728f0e47419dcd9da4e1406f635f1bbfa757e6e784",
+      "snapshot": {
+        "packages/solid/src/types/ReachProviderProps.ts": "8c17223df689edc05a8fcdc2ac16a3aeba771a9cb4c58daa539d63306beacd31"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/solid/src/types/ReachProviderProps.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/svelte/src/context/hydration.test.ts": {
+      "fingerprint": "a7f02f298fcb8a5fe5a419a8ebf0721cd05aeeef690faec88217a768cfd701bf",
+      "snapshot": {
+        "packages/svelte/src/context/hydration.test.ts": "5c032bc8f50445a3c502f0f50c130b870c5aa1645c285c899738781511a51a3c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/svelte/src/context/hydration.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/svelte/src/context/ssr.server.test.ts": {
+      "fingerprint": "bfd7ca0c6b44eec2bc7b77c08b3bcc11fa3ca704ad427fa6da6c9800e49fc9e4",
+      "snapshot": {
+        "packages/svelte/src/context/ssr.server.test.ts": "76db50c1dc69d84c988c37ccd1fda08e09a2d31c21c0c516776a4db4e2c3e775"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/svelte/src/context/ssr.server.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/svelte/src/utilities/utilities.svelte.test.ts": {
+      "fingerprint": "3fdccc44532b24e417b70281dae09d3bd561185d1c6268b5d3d9ddb8e98335d0",
+      "snapshot": {
+        "packages/svelte/src/utilities/utilities.svelte.test.ts": "cc282ba4e755e7245967b4f39bb95b096a65c58e4d994e8c62e7f2e251496b8c"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/utilities.svelte.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/svelte/src/utils/createSelection.test.ts": {
+      "fingerprint": "1d2715fc43ae7dc57df565df64cc030132caa4a9d04b69f77129624f23c76a68",
+      "snapshot": {
+        "packages/svelte/src/utils/createSelection.test.ts": "b09e152e330ab7e9c7378c786274f7aba2e06715286741c6048555c4cb3e0793"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/svelte/src/utils/createSelection.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/tanstack-query/src/fakes.fixture.ts": {
+      "fingerprint": "392d76fd94a0cbcb27fb6b51afce345ff93ba8ce884c3c9743cc305978d3d8ea",
+      "snapshot": {
+        "packages/tanstack-query/src/fakes.fixture.ts": "d5a0b07010f0e1a6fb6659ae853fd81f0669458bb07e1091a799c6479eb061d5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/tanstack-query/src/fakes.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/tanstack-query/src/index.test.ts": {
+      "fingerprint": "26b3b3a653e8e032a16063ffc44d91ac093ff2fda8508a0ef6d78853fa0a2fd1",
+      "snapshot": {
+        "packages/tanstack-query/src/index.test.ts": "04092f2eaa0ceec6ff2c3ac058cef2b99a6676078f38ea8e62624316b0b03592"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/tanstack-query/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/tanstack-query/src/toOnlineEventListener.test.ts": {
+      "fingerprint": "e01e1c48d825afcbd6b2b87982cb1335996800006e3261202345ffb44915838b",
+      "snapshot": {
+        "packages/tanstack-query/src/toOnlineEventListener.test.ts": "4a83632d50f7a56b250e8af869eec49e5874bf0bc5a35c712143101f80f6619f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/tanstack-query/src/toOnlineEventListener.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/tanstack-query/src/world.test.ts": {
+      "fingerprint": "416f3ab051dcff7b8446d15f3a56fc63b34576972d34e2da0345661a8d30c8d5",
+      "snapshot": {
+        "packages/tanstack-query/src/world.test.ts": "d0fbee293546b48db881a75925add40ccf5c0fef7849d4006cd0d7971cac2543"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/tanstack-query/src/world.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/composables/composables.test.ts": {
+      "fingerprint": "b860b9743f5f012d5599394edfeeec402412b79f99f1db1b7ea6e5077a93ce1d",
+      "snapshot": {
+        "packages/vue/src/composables/composables.test.ts": "e89788540992b6e5476e54fe2bd8044177bf4bd7d18747e326d22b2b13a4221e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/composables/composables.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/composables/useCondition.ts": {
+      "fingerprint": "6deb0c9853b02ad8b643585f780608458226bad9b91e7d80ce8c0fc715220c8b",
+      "snapshot": {
+        "packages/vue/src/composables/useCondition.ts": "685b0669dbdda472ad067260fff5ee6786e2584b56dad90f677b6f30610060c6"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/composables/useCondition.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/composables/useEndpoint.ts": {
+      "fingerprint": "9abd2fa1fdf36ec787bf9fafa229a09b102dd12823635ffc32efd86f4c9c22b2",
+      "snapshot": {
+        "packages/vue/src/composables/useEndpoint.ts": "d0ddcc43bfa8d200eaba48b49687457c86761971e0cb7d7957562c4e6dd82897"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/composables/useEndpoint.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/context/ReachContext.ts": {
+      "fingerprint": "b29658d6d152ab9acb645efa101d664e594aa86e61dcc8e78d969988b7c48538",
+      "snapshot": {
+        "packages/vue/src/context/ReachContext.ts": "4b13ecbb62b2d756c78916a7ae98acda85681f2a727f280d8c6e30c29681474e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/context/ReachContext.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/context/hydration.test.ts": {
+      "fingerprint": "35ee880038fba2f5e8c8f44d480b7c02b4cf559f5959d4753182310a4f4ff428",
+      "snapshot": {
+        "packages/vue/src/context/hydration.test.ts": "64ae927e16adee417e51ea8db69e42d3526f953054ceb71f62782d0e56b542d3"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/context/hydration.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/context/ssr.server.test.ts": {
+      "fingerprint": "684846f6fbb47f6d1a46a8f9336ebb8a792a3ef0f432680d0d5ff1b6c9482e73",
+      "snapshot": {
+        "packages/vue/src/context/ssr.server.test.ts": "f0f2b30c719a35b7d642f3bf6fb1da26aa50d54d48c1e14b8ab8e5fec09c19e5"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/context/ssr.server.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/context/view.fixture.ts": {
+      "fingerprint": "74ee3c5f177b7bcda2eb53bb3a1975e3b6a2312dccf09a48eda54b3807057e78",
+      "snapshot": {
+        "packages/vue/src/context/view.fixture.ts": "5f9239c66f6742dc08700e037684e338bb79cdf5c66de48e298c632b3108a62f"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/context/view.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/index.test.ts": {
+      "fingerprint": "16f2ca9f132b9a62edf749db23a3bee8a4505b0467fc4166f9c2ac027e4932d4",
+      "snapshot": {
+        "packages/vue/src/index.test.ts": "cb7adbe1b270285dba68bbd2e488b9e216593f11e0aad8019b52f7a7813e9939"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/index.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:packages/vue/src/utils/createSelection.test.ts": {
+      "fingerprint": "6cb3383187969a10de867e6c5ec9515d8d5a6ee11fbea8903b8f01a6961ee8df",
+      "snapshot": {
+        "packages/vue/src/utils/createSelection.test.ts": "9ce5a92c046a3c2eaf3195fd264f2ee41c0b932e188a66510048a4427ba560e1"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: packages/vue/src/utils/createSelection.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:scripts/lint-canon.mjs": {
+      "fingerprint": "a8184677a1f59f918d8968913efd5f31bc625ab2c9ead586b39652ee2b7df688",
+      "snapshot": {
+        "scripts/lint-canon.mjs": "478ec182a9f14d035726f1457233da6d3ddf2e30c6be89f1b120cdd16bbb2bcc"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: scripts/lint-canon.mjs at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:scripts/verify-docs.mjs": {
+      "fingerprint": "78b0de6e7697011c4421ce5458aa0d5d369bc90dc9e3337f87113e24463e023f",
+      "snapshot": {
+        "scripts/verify-docs.mjs": "554d08153927d66ae623a3920a4c86c07d95b6703cbf6b88be06043769d7815e"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: scripts/verify-docs.mjs at 3424582eaba6789b6317b314345ea5054b2b6c76"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "d0410198f9249a8eee0af9cf2c7ef0f36f9949dd5ac0d86da9396d38926924bf",
+      "snapshot": {
+        "vitest.config.ts": "3b0fe2b37e8356776ce727ef701ef213752bd1001cabd45b99407f8dfc7f0083"
+      },
+      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "outcome": "no-change",
+      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "evidence": [
+        "Changed: vitest.config.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
       ]
     }
   }

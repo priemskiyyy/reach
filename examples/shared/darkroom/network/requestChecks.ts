@@ -1,5 +1,4 @@
 import type { EndpointHandle } from "@priemskiyyy/reach";
-
 import type { CheckRequest } from "example-shared/darkroom/network/types/CheckRequest";
 
 /** Asks for a check from `callers` callers at once; while one runs, every caller joins it. */

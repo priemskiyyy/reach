@@ -1,5 +1,4 @@
 import type { ParentProps } from "solid-js";
-
 import type { ReachNetwork } from "src/types/ReachNetwork";
 
 /**

@@ -6,11 +6,10 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { startDarkroom } from "example-shared/darkroom/runtime/startDarkroom";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

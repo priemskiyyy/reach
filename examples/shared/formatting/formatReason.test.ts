@@ -1,6 +1,5 @@
 import type { ConditionReason } from "@priemskiyyy/reach";
 import { expect, test } from "vitest";
-
 import { formatReason } from "example-shared/formatting/formatReason";
 import { formatReasons } from "example-shared/formatting/formatReasons";
 

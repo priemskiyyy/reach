@@ -1,13 +1,12 @@
 import { ReachError, UNKNOWN_NETWORK_STATE } from "@priemskiyyy/reach";
 import type { NetworkState } from "@priemskiyyy/reach";
-import { inject } from "vue";
-import type { ComputedRef } from "vue";
-
-import { REACH_CONTEXT } from "src/context/ReachContext";
 import { useSelectedValue } from "src/composables/internal/useSelectedValue";
+import { REACH_CONTEXT } from "src/context/ReachContext";
 import type { ReachNetwork } from "src/types/ReachNetwork";
 import type { SelectorOptions } from "src/types/SelectorOptions";
 import { selectValue } from "src/utils/selectValue";
+import type { ComputedRef } from "vue";
+import { inject } from "vue";
 
 /**
  * Reads the network state, of the given Reach or the provider's, as a

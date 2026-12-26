@@ -1,6 +1,5 @@
 import type { NetworkField, NetworkState, Transport } from "@priemskiyyy/reach";
 import { match } from "ts-pattern";
-
 import {
   CONNECTION_STATUS_LABELS,
   CONNECTION_TYPE_LABELS,

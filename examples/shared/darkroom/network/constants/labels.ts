@@ -14,7 +14,6 @@ import type {
   ReachDiagnosticEventType,
   RuntimeStatus,
 } from "@priemskiyyy/reach";
-
 import type { ConditionId } from "example-shared/darkroom/network/types/ConditionId";
 import type { NetworkSource } from "example-shared/darkroom/network/types/NetworkSource";
 import type { RefreshOutcome } from "example-shared/darkroom/network/types/RefreshOutcome";

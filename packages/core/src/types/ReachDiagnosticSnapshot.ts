@@ -28,12 +28,12 @@ export type ReachDiagnosticSnapshot = {
     /** Checks Reach stopped waiting for that still run. */
     detached: number;
   };
-  endpoints: Array<{
+  endpoints: {
     name: string;
     monitors: number;
     waiters: number;
     status: EndpointState["status"];
     checking: boolean;
-  }>;
+  }[];
   counters: ReachDiagnosticCounters;
 };

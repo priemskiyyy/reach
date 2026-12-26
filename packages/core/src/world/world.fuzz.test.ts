@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { DOCUMENTED_LIMITS } from "src/world/documentedLimits.fixture";
 import { generateScript } from "src/world/generateScript.fixture";
 import { minimizeScript } from "src/world/minimizeScript.fixture";
@@ -14,6 +12,7 @@ import {
   STEPS,
   SURVEY,
 } from "src/world/worldSettings.fixture";
+import { expect, test } from "vitest";
 
 // A fuzz whose oracle is the world: see README.md in this folder. A fixed seed
 // makes the default run the same on every machine; `pnpm test:world` runs many more.

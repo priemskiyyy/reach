@@ -16,7 +16,7 @@ import type { WorldMark } from "src/world/types/WorldMark";
 export const createWorld = (initial: Truth) => {
   const clock = createTestClock({ now: 1_000 });
   const log: WorldEntry[] = [];
-  const heldReads: Array<() => void> = [];
+  const heldReads: (() => void)[] = [];
   let truth = initial;
   let order = 0;
   let open: NetworkAdapterContext | null = null;

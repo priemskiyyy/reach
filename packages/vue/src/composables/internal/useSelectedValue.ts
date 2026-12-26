@@ -1,8 +1,7 @@
 import type { ObservableValue } from "@priemskiyyy/reach";
+import { createSelection } from "src/utils/createSelection";
 import { computed, onMounted, onWatcherCleanup, shallowRef, watch } from "vue";
 import type { ComputedRef, ShallowRef } from "vue";
-
-import { createSelection } from "src/utils/createSelection";
 
 /**
  * Reads a selection of an observable as a read-only computed ref. It

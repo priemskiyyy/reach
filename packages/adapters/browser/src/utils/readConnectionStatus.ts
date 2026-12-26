@@ -1,5 +1,4 @@
 import type { FieldObservation } from "@priemskiyyy/reach";
-
 import type { BrowserWindowLike } from "src/types/BrowserWindowLike";
 
 /** `navigator.onLine` as a hint: a link to something, never proof of the internet. */

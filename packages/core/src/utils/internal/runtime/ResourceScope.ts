@@ -3,7 +3,7 @@
 // runs at once, so a resource acquired late never outlives its scope.
 export class ResourceScope {
   #active = true;
-  #cleanups: Array<() => void> = [];
+  #cleanups: (() => void)[] = [];
   #report: (error: unknown) => void;
 
   constructor(report: (error: unknown) => void) {

@@ -1,6 +1,4 @@
 import clsx from "clsx";
-import type React from "react";
-
 import { SOURCE_OPTIONS } from "example-shared/darkroom/network/constants/sourceOptions";
 import type { NetworkSource } from "example-shared/darkroom/network/types/NetworkSource";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
@@ -8,6 +6,7 @@ import type { DarkroomServices } from "example-shared/darkroom/runtime/types/Dar
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
 import { formatAccount } from "example-shared/formatting/formatAccount";
 import { CARD_CLASS_NAME } from "example-shared/ui/styles/cardStyles";
+import type React from "react";
 import { AccountSwitcher } from "src/components/Darkroom/AccountSwitcher";
 import { AutomaticStrip } from "src/components/Darkroom/AutomaticStrip";
 import { BackupBar } from "src/components/Darkroom/BackupBar";

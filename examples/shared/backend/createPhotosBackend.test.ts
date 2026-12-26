@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { createPhotosBackend } from "example-shared/backend/createPhotosBackend";
 
 const signal = new AbortController().signal;

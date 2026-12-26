@@ -8,7 +8,7 @@ const TRIGGERS: MonitorTrigger[][] = [
   ["foreground"],
 ];
 
-const PATHS: Array<Truth["path"]> = ["wifi", "cellular", "none"];
+const PATHS: Truth["path"][] = ["wifi", "cellular", "none"];
 const REACHABLE = [true, false, null];
 const ADVANCES = [100, 900, 1_000, 5_000, 14_000, 31_000];
 const SKIPS = [2_000, 40_000];

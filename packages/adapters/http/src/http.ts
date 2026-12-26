@@ -1,5 +1,4 @@
 import type { EndpointDefinition } from "@priemskiyyy/reach";
-
 import type { HttpEndpointOptions } from "src/types/HttpEndpointOptions";
 import {
   PASSED,

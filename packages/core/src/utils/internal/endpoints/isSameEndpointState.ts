@@ -5,7 +5,7 @@ export const isSameEndpointState = (
   previous: EndpointState,
   next: EndpointState,
 ) => {
-  const pairs: Array<[unknown, unknown]> = [
+  const pairs: [unknown, unknown][] = [
     [previous.status, next.status],
     [previous.freshness, next.freshness],
     [previous.checking, next.checking],

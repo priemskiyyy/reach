@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 import { readNetInfoObservation } from "src/utils/readNetInfoObservation";
+import { expect, test } from "vitest";
 
 // Every state NetInfo can hand over, judged by NetInfo's own contract: only an explicit
 // `none` that is not connected is no path, and a reachability of `false` says nothing.

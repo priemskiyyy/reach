@@ -10,7 +10,6 @@ import type { ObservationInput } from "@priemskiyyy/reach/mock";
 import { cleanup, render } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, expect, test } from "vitest";
-
 import { SERVER_CONDITION_STATE } from "../constants/serverSnapshots.js";
 import type { ReachNetwork } from "../types/ReachNetwork.js";
 import { useCondition } from "./useCondition.js";
@@ -285,7 +284,7 @@ test("useEndpoint follows a check the application started", async () => {
 
   await lease.ready;
 
-  const checks: Array<Promise<CheckResult>> = [api.check()];
+  const checks: Promise<CheckResult>[] = [api.check()];
 
   expect(value?.state.current.checking).toBe(true);
   expect(value?.checking.current).toBe(true);

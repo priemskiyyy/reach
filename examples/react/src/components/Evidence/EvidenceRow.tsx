@@ -3,8 +3,6 @@ import type {
   NetworkField,
   NetworkState,
 } from "@priemskiyyy/reach";
-import type React from "react";
-
 import {
   EVIDENCE_LABELS,
   FIELD_LABELS,
@@ -13,6 +11,7 @@ import { formatCapability } from "example-shared/formatting/formatCapability";
 import { formatEvidence } from "example-shared/formatting/formatEvidence";
 import { formatFactValue } from "example-shared/formatting/formatFactValue";
 import { EVIDENCE_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type EvidenceRowProps = {

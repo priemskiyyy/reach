@@ -1,5 +1,4 @@
 import type { EndpointHandle, EndpointState } from "@priemskiyyy/reach";
-
 import { SERVER_ENDPOINT_STATE } from "src/constants/serverSnapshots";
 import { useSelectedValue } from "src/hooks/internal/useSelectedValue";
 import type { SelectorOptions } from "src/types/SelectorOptions";

@@ -1,7 +1,5 @@
 import type { Condition } from "@priemskiyyy/reach";
 import { useCondition } from "@priemskiyyy/reach-react";
-import type React from "react";
-
 import {
   CONDITION_LABELS,
   CONDITIONS,
@@ -10,6 +8,7 @@ import type { ConditionId } from "example-shared/darkroom/network/types/Conditio
 import { formatReasons } from "example-shared/formatting/formatReasons";
 import { formatSentence } from "example-shared/formatting/formatSentence";
 import { CONDITION_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type ConditionRowProps = { id: ConditionId; condition: Condition };

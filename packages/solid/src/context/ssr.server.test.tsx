@@ -1,9 +1,8 @@
 import { renderToString } from "solid-js/web";
-import { expect, test } from "vitest";
-
 import { STATUS_MARKUP } from "src/context/serverMarkup.fixture";
 import { createStatus } from "src/context/status.fixture";
 import { StatusView } from "src/context/View.fixture";
+import { expect, test } from "vitest";
 
 test("T146 a server render is unknown and inert", () => {
   expect(typeof window).toBe("undefined");

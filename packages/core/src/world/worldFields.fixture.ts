@@ -4,10 +4,10 @@ import { observeTruth } from "src/world/observeTruth.fixture";
 import type { Truth } from "src/world/types/Truth";
 
 /** The facts the fake world reports on, as the world's own sensor mapping gives them. */
-export const WORLD_FIELDS: Array<{
+export const WORLD_FIELDS: {
   field: NetworkField;
   read: (truth: Truth) => FieldObservation<unknown>;
-}> = [
+}[] = [
   {
     field: "connection.status",
     read: (truth) => observeTruth(truth).connection.status,

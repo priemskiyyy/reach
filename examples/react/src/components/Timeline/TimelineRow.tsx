@@ -1,5 +1,3 @@
-import type React from "react";
-
 import {
   EVENT_LABELS,
   SOURCE_LABELS,
@@ -7,6 +5,7 @@ import {
 import type { TimelineEntry } from "example-shared/darkroom/runtime/types/TimelineEntry";
 import { formatClockTime } from "example-shared/formatting/formatClockTime";
 import { EVENT_TONES } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type TimelineRowProps = { entry: TimelineEntry };

@@ -10,13 +10,12 @@ import type { ObservationInput } from "@priemskiyyy/reach/mock";
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
 import type { PropsWithChildren } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-
 import { ReachProvider } from "src/context/ReachProvider";
 import { useCondition } from "src/hooks/useCondition";
 import { useEndpoint } from "src/hooks/useEndpoint";
 import { useNetwork } from "src/hooks/useNetwork";
 import { useReach } from "src/hooks/useReach";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 
@@ -247,7 +246,7 @@ test("useEndpoint follows a check the application started", async () => {
     useEndpoint(api, (state) => state.checking),
   );
 
-  const checks: Array<Promise<CheckResult>> = [];
+  const checks: Promise<CheckResult>[] = [];
 
   await act(async () => {
     await network.start().ready;

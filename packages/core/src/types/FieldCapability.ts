@@ -17,5 +17,5 @@ export type FieldCapability =
       support: "supported";
       /** `complete` reports every change, `partial` can miss some, and `none` reads the fact only when something else is reported. */
       notifications: "complete" | "partial" | "none";
-      bases: Array<Exclude<EvidenceBasis, "none">>;
+      bases: Exclude<EvidenceBasis, "none">[];
     };

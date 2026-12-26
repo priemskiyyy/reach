@@ -1,13 +1,12 @@
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import { useCondition } from "@priemskiyyy/reach-react";
-import type React from "react";
-
-import { AUTOMATIC_DECISION_LABELS } from "example-shared/darkroom/backup/constants/labels";
 import { AUTOMATIC_DECISIONS } from "example-shared/darkroom/backup/constants/decisions";
+import { AUTOMATIC_DECISION_LABELS } from "example-shared/darkroom/backup/constants/labels";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import { formatAutomaticBackup } from "example-shared/formatting/formatAutomaticBackup";
 import { AUTOMATIC_DECISION_TONES } from "example-shared/ui/constants/tones";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type AutomaticStripProps = {

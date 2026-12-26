@@ -1,7 +1,6 @@
 import { ReachError } from "@priemskiyyy/reach";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-
 import { ReachContext } from "src/context/ReachContext";
 import type { ReachNetwork } from "src/types/ReachNetwork";
 

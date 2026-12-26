@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-
 import type { ConditionStatus } from "src/types/ConditionStatus";
 import { all } from "src/utils/all";
 import { any } from "src/utils/any";
@@ -9,6 +7,7 @@ import {
   STATUSES,
 } from "src/utils/conditions.fixture";
 import { not } from "src/utils/not";
+import { expect, test, vi } from "vitest";
 
 const ALL_TABLE: Record<
   ConditionStatus,

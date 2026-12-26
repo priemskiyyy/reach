@@ -1,5 +1,5 @@
-import type { ObservableValue } from "src/types/ObservableValue";
 import type { ScopeReading } from "src/types/internal/ScopeReading";
+import type { ObservableValue } from "src/types/ObservableValue";
 import { SCOPE_ERROR } from "src/utils/constants/endpoints";
 
 /** The current scope key; a throwing scope makes the endpoint ineligible, never another account's. */

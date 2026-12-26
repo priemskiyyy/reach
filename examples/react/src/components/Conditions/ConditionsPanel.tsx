@@ -1,8 +1,7 @@
 import { ListChecks } from "@phosphor-icons/react";
-import type React from "react";
-
 import { CONDITION_IDS } from "example-shared/darkroom/network/constants/labels";
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
+import type React from "react";
 import { ConditionRow } from "src/components/Conditions/ConditionRow";
 import { Panel } from "src/components/Panel/Panel";
 

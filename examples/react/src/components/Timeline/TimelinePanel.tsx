@@ -1,9 +1,8 @@
 import { Eraser, Waveform } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/DarkroomRuntime";
 import type { Timeline } from "example-shared/darkroom/runtime/types/Timeline";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { TimelineRow } from "src/components/Timeline/TimelineRow";

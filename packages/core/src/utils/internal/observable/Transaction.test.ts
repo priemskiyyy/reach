@@ -1,12 +1,11 @@
-import { expect, test } from "vitest";
-
 import { Transaction } from "src/utils/internal/observable/Transaction";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
+import { expect, test } from "vitest";
 
 test("T063 every store of a transaction is installed before its first listener runs", () => {
   const generation = new ValueStore(1);
   const available = new ValueStore(true);
-  const seen: Array<[number, boolean]> = [];
+  const seen: [number, boolean][] = [];
 
   generation.subscribe(() => seen.push([generation.get(), available.get()]));
 

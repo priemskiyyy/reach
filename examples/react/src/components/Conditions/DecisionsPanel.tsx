@@ -1,6 +1,4 @@
 import { Scales } from "@phosphor-icons/react";
-import type React from "react";
-
 import {
   AUTOMATIC_DECISIONS,
   MANUAL_DECISIONS,
@@ -14,6 +12,7 @@ import {
   AUTOMATIC_DECISION_TONES,
   MANUAL_DECISION_TONES,
 } from "example-shared/ui/constants/tones";
+import type React from "react";
 import { DecisionRow } from "src/components/Conditions/DecisionRow";
 import { Panel } from "src/components/Panel/Panel";
 

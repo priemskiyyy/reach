@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import type { BackupRun } from "example-shared/darkroom/backup/types/BackupRun";
 import { formatAccount } from "example-shared/formatting/formatAccount";
 import { formatError } from "example-shared/formatting/formatError";

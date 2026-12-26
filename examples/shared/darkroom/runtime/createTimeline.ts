@@ -1,5 +1,4 @@
 import type { ReachDiagnosticEvent } from "@priemskiyyy/reach";
-
 import type { NetworkSource } from "example-shared/darkroom/network/types/NetworkSource";
 import type { TimelineEntry } from "example-shared/darkroom/runtime/types/TimelineEntry";
 import { createEventLog } from "example-shared/utils/createEventLog";

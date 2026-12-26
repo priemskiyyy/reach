@@ -1,5 +1,4 @@
 import { match } from "ts-pattern";
-
 import type { CheckRequest } from "example-shared/darkroom/network/types/CheckRequest";
 import { formatError } from "example-shared/formatting/formatError";
 import { formatObservation } from "example-shared/formatting/formatObservation";

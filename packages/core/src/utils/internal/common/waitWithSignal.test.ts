@@ -1,7 +1,6 @@
-import { expect, test, vi } from "vitest";
-
 import { createDeferred } from "src/utils/internal/common/createDeferred";
 import { waitWithSignal } from "src/utils/internal/common/waitWithSignal";
+import { expect, test, vi } from "vitest";
 
 test("a wait without a signal is the shared promise itself", () => {
   const { promise } = createDeferred<number>();

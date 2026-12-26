@@ -1,5 +1,4 @@
 import type { ConditionState } from "@priemskiyyy/reach";
-
 import {
   AUTOMATIC_DECISIONS,
   MANUAL_DECISIONS,

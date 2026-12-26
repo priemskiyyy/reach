@@ -9,10 +9,10 @@ export type Health = { status: "ready" | "degraded" };
 export const createFakeClient = () => {
   const requests: ProbeContext[] = [];
 
-  const held: Array<{
+  const held: {
     resolve: (health: Health) => void;
     reject: (error: Error) => void;
-  }> = [];
+  }[] = [];
 
   const take = () => {
     const request = held.shift();

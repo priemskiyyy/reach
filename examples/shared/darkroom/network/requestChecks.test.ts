@@ -1,6 +1,5 @@
 import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { afterEach, expect, test } from "vitest";
-
 import { refreshNetwork } from "example-shared/darkroom/network/refreshNetwork";
 import { requestChecks } from "example-shared/darkroom/network/requestChecks";
 import { startDarkroom } from "example-shared/darkroom/runtime/startDarkroom";

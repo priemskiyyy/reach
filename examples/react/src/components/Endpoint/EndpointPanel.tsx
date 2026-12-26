@@ -1,7 +1,5 @@
 import { Eraser, Eye, Heartbeat, UsersThree } from "@phosphor-icons/react";
 import { useEndpoint } from "@priemskiyyy/reach-react";
-import type React from "react";
-
 import {
   API_INTERVAL,
   API_STALE_AFTER,
@@ -12,6 +10,7 @@ import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/Dark
 import { formatCheckRequest } from "example-shared/formatting/formatCheckRequest";
 import { formatSeconds } from "example-shared/formatting/formatSeconds";
 import { buttonStyles } from "example-shared/ui/styles/buttonStyles";
+import type React from "react";
 import { FreshnessMeter } from "src/components/Endpoint/FreshnessMeter";
 import { Watchers } from "src/components/Endpoint/Watchers";
 import { Panel } from "src/components/Panel/Panel";

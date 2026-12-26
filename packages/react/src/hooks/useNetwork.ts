@@ -1,7 +1,6 @@
 import { ReachError, UNKNOWN_NETWORK_STATE } from "@priemskiyyy/reach";
 import type { NetworkState } from "@priemskiyyy/reach";
 import { useContext } from "react";
-
 import { ReachContext } from "src/context/ReachContext";
 import { useSelectedValue } from "src/hooks/internal/useSelectedValue";
 import type { ReachNetwork } from "src/types/ReachNetwork";

@@ -1,6 +1,5 @@
 import { flushSync, hydrate, unmount } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
-
 import { STATUS_MARKUP } from "./serverMarkup.fixture.js";
 import { createStatus } from "./status.fixture.js";
 import StatusHarness from "./StatusHarness.fixture.svelte";

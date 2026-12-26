@@ -8,12 +8,11 @@ import {
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { ReachProvider } from "src/context/ReachProvider";
 import { useCondition } from "src/hooks/useCondition";
 import { useEndpoint } from "src/hooks/useEndpoint";
 import { useNetwork } from "src/hooks/useNetwork";
+import { expect, test, vi } from "vitest";
 
 const create = () => {
   const mock = createMockNetwork({

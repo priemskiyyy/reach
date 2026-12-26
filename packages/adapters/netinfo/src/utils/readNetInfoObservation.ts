@@ -1,7 +1,6 @@
 import type { NetworkObservation } from "@priemskiyyy/reach";
-
-import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 import type { NetInfoProfile } from "src/types/internal/NetInfoProfile";
+import type { NetInfoStateLike } from "src/types/NetInfoStateLike";
 import { NETINFO_CONNECTION_TYPES } from "src/utils/constants/connectionTypes";
 import { readNetInfoInternet } from "src/utils/readNetInfoInternet";
 import { readNetInfoMetered } from "src/utils/readNetInfoMetered";

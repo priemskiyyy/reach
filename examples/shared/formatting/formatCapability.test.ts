@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-
 import { formatCapability } from "example-shared/formatting/formatCapability";
 import { formatEvidence } from "example-shared/formatting/formatEvidence";
 

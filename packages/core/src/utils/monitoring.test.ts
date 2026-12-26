@@ -1,17 +1,16 @@
-import { expect, test, vi } from "vitest";
-
 import { createMockEndpoint } from "src/mock/createMockEndpoint";
 import { createMockNetwork } from "src/mock/createMockNetwork";
 import { createTestClock } from "src/mock/createTestClock";
 import { observed } from "src/mock/observed";
 import type { ObservationInput } from "src/mock/types/ObservationInput";
+import { Reach } from "src/utils/Reach";
 import {
   CONNECTED_CELLULAR,
   CONNECTED_WIFI,
   createEndpointReach,
   settle,
 } from "src/utils/Reach.fixture";
-import { Reach } from "src/utils/Reach";
+import { expect, test, vi } from "vitest";
 
 test("T109 a monitor while idle is dormant demand: nothing opens and nothing is checked", () => {
   const { reach, mock, probe, api } = createEndpointReach();
@@ -185,7 +184,7 @@ test("jitter only ever delays an interval", async () => {
 });
 
 test("T115 automatic checks wait for the foreground when an activity source exists", () => {
-  const activities: Array<"background" | "unknown"> = ["background", "unknown"];
+  const activities: ("background" | "unknown")[] = ["background", "unknown"];
 
   for (const activity of activities) {
     const { reach, probe, api } = createEndpointReach({ activity });

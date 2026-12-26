@@ -27,7 +27,7 @@ export const isBacked = (rig: Rig, epochs: Epoch[], epoch: number) => {
     const [call, verdict] = entry.detail.split(":");
     const start = starts.get(call ?? "");
 
-    if (verdict !== "pass" || start === undefined || start.kind !== "mark") {
+    if (verdict !== "pass" || start?.kind !== "mark") {
       return false;
     }
 

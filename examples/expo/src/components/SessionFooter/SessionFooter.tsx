@@ -1,6 +1,5 @@
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-
 import { useObservable } from "src/hooks/useObservable";
 import { reach } from "src/network/reach";
 import { COLORS } from "src/utils/constants/colors";
