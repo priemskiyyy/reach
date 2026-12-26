@@ -14,10 +14,11 @@
     "format": "prettier --write .",
     "lint:prettier": "prettier --check .",
     "lint:skills": "intent maintainer validate",
-    "lint:typescript": "tsc --noEmit && pnpm -r lint:typescript",
+    "lint:typescript": "tsc --noEmit && tools/typescript-7/node_modules/.bin/tsc --noEmit -p . && pnpm -r --no-sort --workspace-concurrency=2 lint:typescript",
     "lint:eslint": "eslint .",
-    "lint:docs": "tsc --noEmit -p docs/tsconfig.json",
+    "lint:docs": "tsc --noEmit -p docs && tools/typescript-7/node_modules/.bin/tsc --noEmit -p docs",
     "test:lint": "node scripts/verify-lint-rules.mjs",
+    "test:any": "node scripts/verify-no-any.mjs",
     "verify:snippets": "node scripts/verify-snippets.mjs",
     "build:docs": "vitepress build docs",
     "verify:docs": "node scripts/verify-docs.mjs",
@@ -28,8 +29,8 @@
     "test:world": "WORLD_RUNS=100000 vitest run --project core packages/core/src/world/world.fuzz.test.ts && WORLD_RUNS=100000 WORLD_STRICT=1 vitest run --project core packages/core/src/world/world.fuzz.test.ts",
     "test:unit:watch": "vitest",
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
-    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm lint:prettier && pnpm lint:skills && pnpm verify:snippets && pnpm test:unit",
-    "check:release": "pnpm check && pnpm lint:docs && pnpm build:docs && pnpm verify:docs && pnpm verify:release && pnpm verify:packages && pnpm test:size && pnpm -r --if-present --filter './examples/*' build"
+    "check": "node scripts/check.mjs",
+    "check:release": "pnpm check && pnpm build:docs && pnpm verify:docs && pnpm verify:packages && pnpm -r --if-present --filter './examples/*' build"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
@@ -57,7 +58,7 @@
     "publint": "0.3.25",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "rolldown": "1.2.11",
+    "rolldown": "1.5.1",
     "solid-js": "1.9.15",
     "svelte": "5.63.0",
     "svelte-check": "4.8.2",
