@@ -50,7 +50,7 @@ console.info(state.status, state.freshness);
 - A check whose own code throws is a probe error: `check()` rejects with `PROBE_ERROR`, and the previous result stays.
 - `maxOutstandingChecks`, 4 by default, bounds how many checks run at once across all endpoints, including those that ignore abort and outlive their deadline. A check beyond it rejects with `CAPACITY_EXHAUSTED`.
 
-`check()` rejects for those reasons, and also with `ABORTED` when the caller's own signal aborts, `NOT_STARTED` while no lease holds the runtime, and `DISPOSED` after disposal. A failing endpoint is never a rejection: it is an observation with the verdict `fail`.
+`check()` rejects for those reasons, and also with `ABORTED` when the caller's own signal aborts, `NOT_STARTED` while no lease holds the runtime, and `DISPOSED` after disposal. While the source could not be opened, it rejects with the error of the opening, `SOURCE_ERROR` or `SOURCE_TIMEOUT`, until `refresh()` or a new lease opens it again. A failing endpoint is never a rejection: it is an observation with the verdict `fail`.
 
 ## State
 

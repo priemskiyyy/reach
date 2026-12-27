@@ -743,6 +743,87 @@ test("a recovery the resume read reports starts one check when network-change is
   expect(probe.calls).toHaveLength(1);
 });
 
+// The network changed while the application was away, and only the read of the return finds out.
+test.each(["with", "without"])(
+  "a return on another network checks once more %s an event before the answer",
+  async (event) => {
+    const { reach, mock, probe, api, setActivity, clock } = createEndpointReach(
+      {
+        activity: "foreground",
+        endpoint: { monitoring: { on: ["foreground"] } },
+        network: { refresh: "held" },
+      },
+    );
+
+    api.monitor();
+    reach.start();
+    setActivity("background");
+    setActivity("foreground");
+    expect(probe.calls).toHaveLength(1);
+
+    if (event === "with") {
+      mock.emit(CONNECTED_CELLULAR);
+    }
+
+    mock.resolveRefresh(CONNECTED_CELLULAR);
+    await settle();
+
+    expect(probe.calls[0]?.context.signal.aborted).toBe(true);
+
+    clock.advance(1_000);
+    expect(probe.calls).toHaveLength(2);
+
+    // The answer of the first one comes too late.
+    probe.fail();
+    probe.pass();
+    await settle();
+
+    expect(api.state.get().status).toBe("available");
+  },
+);
+
+test("a return on the same network, and a change after its read, check nothing more", async () => {
+  const { reach, mock, probe, api, setActivity, clock } = createEndpointReach({
+    activity: "foreground",
+    endpoint: { monitoring: { on: ["foreground"] } },
+    network: { refresh: "held" },
+  });
+
+  api.monitor();
+  reach.start();
+  setActivity("background");
+  setActivity("foreground");
+  mock.resolveRefresh(CONNECTED_WIFI);
+  await settle();
+  probe.pass();
+  await settle();
+  clock.advance(60_000);
+  mock.emit(CONNECTED_CELLULAR);
+  await settle();
+  clock.advance(1_000);
+
+  expect(probe.calls).toHaveLength(1);
+});
+
+test("a change that arrives in the background, before the read of the last return, checks nothing", async () => {
+  const { reach, mock, probe, api, setActivity, clock } = createEndpointReach({
+    activity: "foreground",
+    endpoint: { monitoring: { on: ["foreground"] } },
+    network: { refresh: "held" },
+  });
+
+  api.monitor();
+  reach.start();
+  setActivity("background");
+  setActivity("foreground");
+  setActivity("background");
+  mock.emit(CONNECTED_CELLULAR);
+  await settle();
+  clock.advance(1_000);
+
+  expect(probe.calls).toHaveLength(1);
+});
+
 test("an interval tick on a cached offline reads the source and checks once the path is back", async () => {
   const { reach, mock, probe, api, clock } = createEndpointReach({
     endpoint: {

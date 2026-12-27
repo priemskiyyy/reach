@@ -8,6 +8,7 @@
 - Core: a source that fails before its first report leaves a fact it never observes `unsupported`, and not `error`.
 - Core: when a listener disposes, the listeners behind it still hear the last value. A listener hears a result expire whatever the origin of the clock.
 - Core: a check never answers for a scope key that has changed without a notification, each new key triggers `scope-change` once, no automatic check starts on the activity of the session before, and the cleanups of a scope run after its session ended.
+- Core: an endpoint with the trigger `foreground` and without `network-change` is checked once more when the read of a return finds another network. That change ended the check of the return, and the endpoint stayed unknown.
 - Conformance suite: catches an adapter that answers a change of its host with an error or a gap, so an adapter of your own can fail where it passed. It takes an adapter whose methods use `this`.
 - Solid, Svelte: a provider with `start` keeps its lease when a signal changes that the scope or the activity reads.
 - Vue, Svelte: a selection follows the refs and the state that its selector reads.

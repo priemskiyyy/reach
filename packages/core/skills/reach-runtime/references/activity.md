@@ -5,7 +5,7 @@
 With an activity source:
 
 - Automatic endpoint checks run only while it reads `foreground`; `background` and `unknown` both hold them. `check()` called by hand always runs.
-- A return to the foreground is a gap: the generation advances, every older endpoint result ends, the source is read again, and endpoints monitored with the `foreground` trigger check once.
+- A return to the foreground is a gap: the generation advances, every older endpoint result ends, the source is read again, and endpoints monitored with the `foreground` trigger check once, and once more when that read finds another network.
 - A monitoring `interval` is allowed. Without an activity source, an `interval` throws `INVALID_CONFIGURATION` at construction unless the policy sets `allowWithoutActivity`. The `foreground` trigger then always throws.
 
 Until the read after a return answers, facts stay `current` with the values they had before the suspension. Await `network.refresh()` before a decision that cannot tolerate a stale yes.

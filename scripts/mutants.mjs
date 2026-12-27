@@ -18,6 +18,19 @@ const DERIVED = "packages/core/src/utils/internal/observable/DerivedValue.ts";
 const EXPIRED = "packages/core/src/utils/internal/endpoints/isExpired.ts";
 
 export const mutants = [
+  // A return on another network is checked on that one.
+  {
+    file: REGISTRY,
+    find: "      monitor.offerReturn();\n",
+    replace: "",
+    describes: "an endpoint left unknown by a return on another network",
+  },
+  {
+    file: REGISTRY,
+    find: "    network.reread().then(settled, settled);",
+    replace: "    network.reread();",
+    describes: "a network change long after a return taken for a part of it",
+  },
   // What nobody saw is unknown.
   {
     file: "packages/core/src/utils/internal/conditions/evaluateRequirements.ts",
@@ -306,13 +319,13 @@ export const mutants = [
   },
   {
     file: REGISTRY,
-    find: "    network.reread();",
+    find: "    network.reread().then(settled, settled);",
     replace: "",
     describes: "a return to the foreground that reads nothing",
   },
   {
     file: REGISTRY,
-    find: "    network.reread();",
+    find: "    network.reread().then(settled, settled);",
     replace: "    network.refresh().catch(() => {});",
     describes:
       "a read from before the background taken for the one of the return",
