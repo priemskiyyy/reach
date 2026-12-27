@@ -17,7 +17,7 @@ import {
   settle,
 } from "src/utils/Reach.fixture";
 import { ReachError } from "src/utils/ReachError";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 test("T109 a monitor while idle is dormant demand: nothing opens and nothing is checked", () => {
   const { reach, mock, probe, api } = createEndpointReach();
@@ -803,6 +803,71 @@ test("a return on the same network, and a change after its read, check nothing m
   clock.advance(1_000);
 
   expect(probe.calls).toHaveLength(1);
+});
+
+test("a source that answers at once ends a read that the return started again", async () => {
+  let answer: "held" | "at once" | "error" = "held";
+  const activity = new ValueStore<Activity>("foreground");
+  const reports: unknown[] = [];
+
+  const reach = new Reach({
+    clock: createTestClock(),
+    activity: activity.observable,
+    adapter: {
+      name: "direct",
+      available: () => true,
+      open: () => ({
+        native: null,
+        capabilities: MOCK_CAPABILITIES,
+        refresh: ({ emit }) => {
+          if (answer === "held") {
+            return new Promise(() => {});
+          }
+
+          if (answer === "error") {
+            throw new Error("no permission");
+          }
+
+          emit(
+            createObservation({
+              connection: { type: observed("wifi", "native-path") },
+            }),
+          );
+        },
+      }),
+    },
+  });
+
+  const handleError = (error: unknown) => {
+    reports.push(error);
+  };
+
+  process.on("uncaughtException", handleError);
+  onTestFinished(() => {
+    process.off("uncaughtException", handleError);
+  });
+  reach.start();
+
+  const first = reach.refresh();
+
+  answer = "at once";
+  activity.update("background");
+  activity.update("foreground");
+  expect(await first).toMatchObject({
+    status: "updated",
+    state: { connection: { type: "wifi" } },
+  });
+
+  answer = "held";
+
+  const second = reach.refresh();
+
+  answer = "error";
+  activity.update("background");
+  activity.update("foreground");
+  await expect(second).rejects.toMatchObject({ code: "SOURCE_ERROR" });
+  await settle();
+  expect(reports).toEqual([]);
 });
 
 test("a change that arrives in the background, before the read of the last return, checks nothing", async () => {

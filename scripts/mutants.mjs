@@ -31,6 +31,12 @@ export const mutants = [
     replace: "    network.reread();",
     describes: "a network change long after a return taken for a part of it",
   },
+  {
+    file: "packages/core/src/utils/internal/runtime/NetworkRuntime.ts",
+    find: "    return flight.promise;",
+    replace: "    return session.refresh!.promise;",
+    describes: "a read that ends at once looked for after its end",
+  },
   // What nobody saw is unknown.
   {
     file: "packages/core/src/utils/internal/conditions/evaluateRequirements.ts",

@@ -232,13 +232,16 @@ export class NetworkRuntime<TNative> {
 
     const { session, refresh } = ownership;
 
-    if (session.refresh !== null) {
-      session.refresh.restart();
+    const flight = session.refresh;
 
-      return session.refresh.promise;
+    if (flight === null) {
+      return this.#startRefresh(session, refresh).promise;
     }
 
-    return this.#startRefresh(session, refresh).promise;
+    // A source that answers at once ends the refresh in here, but not the promise of it.
+    flight.restart();
+
+    return flight.promise;
   };
 
   /** Starts a new network generation without a source report, such as on a return to the foreground. */
