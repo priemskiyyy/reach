@@ -223,22 +223,25 @@ export class NetworkRuntime<TNative> {
   };
 
   /** Reads the source from now on: a read that is under way began before, and says nothing about now. */
-  reread = () => {
+  reread = (): Promise<unknown> => {
     const ownership = this.#ownership;
 
     if (ownership.state !== "RUNNING" || ownership.refresh === null) {
-      return;
+      return Promise.resolve();
     }
 
     const { session, refresh } = ownership;
 
-    if (session.refresh !== null) {
-      session.refresh.restart();
+    const flight = session.refresh;
 
-      return;
+    if (flight === null) {
+      return this.#startRefresh(session, refresh).promise;
     }
 
-    this.#startRefresh(session, refresh);
+    // A source that answers at once ends the refresh in here, but not the promise of it.
+    flight.restart();
+
+    return flight.promise;
   };
 
   /** Starts a new network generation without a source report, such as on a return to the foreground. */

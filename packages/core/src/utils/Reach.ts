@@ -213,7 +213,7 @@ export class Reach<TNative, TName extends string = never> {
           ),
         onStop: this.#endpoints.stop,
         onAdopt: this.#endpoints.adopt,
-        onNetworkChange: () => this.#endpoints.offer("network-change"),
+        onNetworkChange: this.#endpoints.handleNetworkChange,
         record: this.#diagnostics.record,
         reportCleanupError,
       },

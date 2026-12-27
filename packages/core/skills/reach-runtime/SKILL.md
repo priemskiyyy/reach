@@ -245,7 +245,7 @@ export const network = new Reach({
 ```
 
 - With `activity`, automatic endpoint checks run only in the foreground.
-- A return to the foreground counts as a gap: the generation advances, every older endpoint result ends, the source is read again, and endpoints monitored with the `foreground` trigger check once.
+- A return to the foreground counts as a gap: the generation advances, every older endpoint result ends, the source is read again, and endpoints monitored with the `foreground` trigger check once, and once more when that read finds another network.
 
 Read [activity sources](references/activity.md) before passing one: it has the React Native `AppState` version and the mistakes a source must avoid.
 

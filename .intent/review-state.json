@@ -58,11 +58,11 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "0f3256e449b9d678c7578bcf1b03d21f22c8051158d7ab6c5e65c16a9eb8ac49",
+      "fingerprint": "6891d0cc6d6e66bd4d5f1b6923ef369a1eb0a9dcc40e82b8121e7d56f6bf2948",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
-        "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
+        "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
@@ -70,31 +70,31 @@
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "The README explains which of two readings stands after a change during the first read; the skill never said anything about that order",
       "evidence": [
-        "Changed: packages/adapters/netinfo/src/netInfo.ts, packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts, packages/adapters/netinfo/src/utils/readNetInfoInternet.ts, packages/adapters/netinfo/src/utils/readNetInfoMetered.ts, packages/adapters/netinfo/src/utils/readNetInfoStatus.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/adapters/netinfo/README.md at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
-      "fingerprint": "69d755d732a4f6e2d0e665971363e0f52cdf230da966b8ae92b16dc41b02dda1",
+      "fingerprint": "22a92338bab1cf78aeec989959c6e97a8114ad95439db457535544e3102c269d",
       "snapshot": {
-        "docs/endpoints.md": "c4610dda547287dc6d21578bed048b072b596cdcdec0097d64f9bcf1f321f1a1",
-        "docs/monitoring.md": "216a106e7941d6443629ba81f7989b225221b62d92fd2921c42276ce7a0b0555",
+        "docs/endpoints.md": "06bda2ae861539ef78a600f49c7efa389382c441f18ca5ee230ff08ccf56e956",
+        "docs/monitoring.md": "a3794edddbeebaf000da1a58d2be9497b9710a8b7507f40ccfbcb4e5be10254f",
         "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
-        "packages/core/skills/endpoint-checks/SKILL.md": "8ac7c13939cae73746d6b882ab60bc358f7372d17967476e9d6b3ac382cfc7b4",
+        "packages/core/skills/endpoint-checks/SKILL.md": "e6190317b9710d6d6fa948e04f1300bad80be28145d1ce55a57087ce829efff2",
         "packages/core/src/types/EndpointDefinition.ts": "5a3e9befb0995fa7c27d88e351cc98b4ed52462c178477f524cda03360315b13",
         "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
         "packages/core/src/types/EndpointState.ts": "0cf15d9e53cd4783c4c147cd6669103c9eaa1c4f48d21d0d94a56b31f4f1cf61",
         "packages/core/src/types/MonitoringPolicy.ts": "9eb3c728d06df3614690cacd6baf27eac40086889ca3b3076f07298e75226478",
         "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
       "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "reason": "The table of triggers says when `foreground` checks once more",
       "evidence": [
-        "Changed: docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: docs/endpoints.md, docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "skill:packages/core/skills/network-conditions/SKILL.md": {
@@ -119,7 +119,7 @@
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "52728f7dd4dc6f1cbae81e76ef0176a1a9c0b982b2d21f7c71731985bea8bad1",
+      "fingerprint": "21e6706111335ea9e8d3772f35afd5a7ad2bdf2fa3ac94571fa214b995a5a1ed",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
@@ -127,8 +127,8 @@
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
-        "packages/core/skills/reach-runtime/SKILL.md": "24543c8f577494e345b39fc7aa8ecc6bc8d1a63f04efe18a0ea8e663752f85ff",
-        "packages/core/skills/reach-runtime/references/activity.md": "8f739baec6000216445c1c60a6e30e74b8c13de7d052f53751d09dd348e264d7",
+        "packages/core/skills/reach-runtime/SKILL.md": "661e4b495fba72e1e302f435128917311ab827270153d5afb3ab2a768adcc664",
+        "packages/core/skills/reach-runtime/references/activity.md": "3060718f674dd126b2fd75efb7ec534ea1bd487a90e6b49c5326fad26a241dd9",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
@@ -137,13 +137,13 @@
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
         "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
-        "packages/core/src/utils/Reach.ts": "7c2c4f2b4bbc6ea37e6a428d01b34474c48f0b8046fd60775564a1dbe0b62ad1"
+        "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
       "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "reason": "The skill and its reference on activity say that an endpoint with the trigger `foreground` is checked once more when the read of the return finds another network",
       "evidence": [
-        "Changed: docs/lifecycle.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/src/utils/Reach.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/src/utils/Reach.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
@@ -281,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3c5980f0ab75da4d04fd9938cb536a9a6fb974506e02075a7aaa6029b565f330",
+      "fingerprint": "69ea212d957e592001ebeff07228a8ea7f77706b4a5c556d6aa1e0e1350b57be",
       "snapshot": {
         "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
         "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
@@ -289,11 +289,11 @@
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
-        "docs/endpoints.md": "c4610dda547287dc6d21578bed048b072b596cdcdec0097d64f9bcf1f321f1a1",
+        "docs/endpoints.md": "06bda2ae861539ef78a600f49c7efa389382c441f18ca5ee230ff08ccf56e956",
         "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
-        "docs/monitoring.md": "216a106e7941d6443629ba81f7989b225221b62d92fd2921c42276ce7a0b0555",
+        "docs/monitoring.md": "a3794edddbeebaf000da1a58d2be9497b9710a8b7507f40ccfbcb4e5be10254f",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
         "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
@@ -323,17 +323,17 @@
         "packages/adapters/http/src/http.ts": "1ddd4ee0fa3b069e6dba281d15e174f3221dd934c2c40dd105265b318cfce245",
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
         "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7",
-        "packages/adapters/netinfo/README.md": "c51592fc79a59d12e5360ddde26516ce9b538f19965011bb0bb573414ec99f3e",
+        "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec",
-        "packages/core/skills/endpoint-checks/SKILL.md": "8ac7c13939cae73746d6b882ab60bc358f7372d17967476e9d6b3ac382cfc7b4",
+        "packages/core/skills/endpoint-checks/SKILL.md": "e6190317b9710d6d6fa948e04f1300bad80be28145d1ce55a57087ce829efff2",
         "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
-        "packages/core/skills/reach-runtime/SKILL.md": "24543c8f577494e345b39fc7aa8ecc6bc8d1a63f04efe18a0ea8e663752f85ff",
-        "packages/core/skills/reach-runtime/references/activity.md": "8f739baec6000216445c1c60a6e30e74b8c13de7d052f53751d09dd348e264d7",
+        "packages/core/skills/reach-runtime/SKILL.md": "661e4b495fba72e1e302f435128917311ab827270153d5afb3ab2a768adcc664",
+        "packages/core/skills/reach-runtime/references/activity.md": "3060718f674dd126b2fd75efb7ec534ea1bd487a90e6b49c5326fad26a241dd9",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
@@ -363,7 +363,7 @@
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
         "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
-        "packages/core/src/utils/Reach.ts": "7c2c4f2b4bbc6ea37e6a428d01b34474c48f0b8046fd60775564a1dbe0b62ad1",
+        "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590",
         "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
         "packages/core/src/utils/any.ts": "1672ddc6b1cb3deedea7f2b179f2aa2973f717c944d68b29d85695a44fe8242b",
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
@@ -400,11 +400,11 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
       "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "reason": "The sources and the tasks of the skills are the same",
       "evidence": [
-        "Changed: packages/adapters/expo-network/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+        "Changed: docs/endpoints.md, docs/monitoring.md, packages/adapters/netinfo/README.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/src/utils/Reach.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -516,15 +516,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "9805e7c758c20c5d4f6bf00747ad0354fcc0ff77d5ebd005e20749e1935e1583",
+      "fingerprint": "a958632c9322b88e95c18ba23d40fd752081bc06294dff6933502482ff6a40a3",
       "snapshot": {
-        "CHANGELOG.md": "04eb121fda1272768ec1d7779236d0efada4953b79136017340d770db763fe44"
+        "CHANGELOG.md": "af68c2084f6ea108860f6fd8da31677c7ba3a726601070a35782f8dccd8b00b4"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: CHANGELOG.md at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: CHANGELOG.md at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -2664,15 +2664,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
-      "fingerprint": "05e4f2f568d88853af2f510a319ab2d7847189b2744bce100a2168afccb1bfed",
+      "fingerprint": "55baf8af25f98a71386cdd855fde91f04863f4fc4552a7c04ec618c8dee94e7e",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "9b47976cd850fbf266fb14df023258813afffffb38fac0fc62c87e49fff9d004"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "33cb450cc67176167f7c5dcf476e7244ff04614cbbf1c41258f3233359e35952"
       },
-      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
       "outcome": "no-change",
-      "reason": "The same behavior without a promise inside, and tests",
+      "reason": "Inside the core; what can be seen of it is in reach-runtime and endpoint-checks",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
@@ -2928,15 +2928,15 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "23aa071124f9c3b42636f23a87a62c6c6839f0dd35751bedb058020aa2a1f33e",
+      "fingerprint": "ae6cb4bc8dc2b30b283f1bfe68a411b30e317d16fed824aab8ec25d518c1f9a3",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "fbb1bbddb017e232c19f21c3f0d2a6dffdf91507b0168b7942e503b4bee90fec"
+        "packages/core/src/utils/monitoring.test.ts": "c1a09f43ddfa7502a3551eb9fc81a2b64d20ce1f4e06c1701a5b252ae72167e9"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
+      "head": "f68232f4a88211e70b2dbb985e0cd3c50d89b5d2",
       "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+        "Changed: packages/core/src/utils/monitoring.test.ts at f68232f4a88211e70b2dbb985e0cd3c50d89b5d2"
       ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
@@ -3648,15 +3648,15 @@
       ]
     },
     "source:packages/core/src/types/internal/EndpointEnvironment.ts": {
-      "fingerprint": "db650da73b30e0ab04076f82d8ce92504a2d7b0ada9bad3780c78ca1f03b66bb",
+      "fingerprint": "7bd7c4371f802320d4fdd417119c7522ac6bb361e2900370a210bbf097de7a86",
       "snapshot": {
-        "packages/core/src/types/internal/EndpointEnvironment.ts": "633feedc2bdb17804796f2bcf36c9a7331999dd59d27800e40097b8060ffd61f"
+        "packages/core/src/types/internal/EndpointEnvironment.ts": "e71b347bfd8592af573ebe4ed9086e646676080cb58ab95e5bab3528abe08977"
       },
-      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
       "outcome": "no-change",
-      "reason": "The same behavior without a promise inside, and tests",
+      "reason": "Inside the core; what can be seen of it is in reach-runtime and endpoint-checks",
       "evidence": [
-        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
+        "Changed: packages/core/src/types/internal/EndpointEnvironment.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "source:packages/core/src/utils/constants/network.ts": {
@@ -3672,15 +3672,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": {
-      "fingerprint": "3d75a7a6b73aec6ac2b9fd43deb4953b1003da5e80e37b2d1cba6e36dcfc043e",
+      "fingerprint": "dfb8fcb5e735287f2e660fc1e5f116ca4350c04025cfb0e1006fe962d7ff2556",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": "dff0c68b325ccf58bbdac0eacaffdd7bfbc2f710f18c4324625e0f11b4ebefca"
+        "packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": "0e0031371603175426ef99bc5e93ea78a9f16b9a8b95bcfb7a1da56fa435f772"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "outcome": "no-change",
+      "reason": "Inside the core; what can be seen of it is in reach-runtime and endpoint-checks",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointMonitor.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointMonitor.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.ts": {
@@ -3744,15 +3744,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/runtime/NetworkRuntime.ts": {
-      "fingerprint": "1b39d89424cadf311a2a9d5c5efc79d5037474683d4d02ba99ca5282434afcbd",
+      "fingerprint": "39bcb0a9b197772ab1ac4c79c3df48fbd2885a60fcb67f6d8ee133b651588cb1",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "7e48fc4e6a0215229c97a33774af671388452867b94b89442e5c6d28845899fa"
+        "packages/core/src/utils/internal/runtime/NetworkRuntime.ts": "fb2bc584ab682d72e36bdea12964ba084d923ff5c35beb697c7458bb71a538ce"
       },
-      "head": "4ed7c71b420d31976250ba2512d1ca34636d253c",
+      "head": "f68232f4a88211e70b2dbb985e0cd3c50d89b5d2",
       "outcome": "no-change",
-      "reason": "The same behavior without a promise inside, and tests",
+      "reason": "Inside the core; what can be seen of it is in reach-runtime and endpoint-checks",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at 4ed7c71b420d31976250ba2512d1ca34636d253c"
+        "Changed: packages/core/src/utils/internal/runtime/NetworkRuntime.ts at f68232f4a88211e70b2dbb985e0cd3c50d89b5d2"
       ]
     },
     "source:packages/solid/src/primitives/edges.test.ts": {
@@ -3816,15 +3816,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "4f94b85085215ce3cd24f997c7b25264779200eb5bc179d77a3519479cf260c8",
+      "fingerprint": "6fbe3d22d8cc851058d94bc6f72731833968d643029ca5ed72655da3b42fe220",
       "snapshot": {
-        "scripts/mutants.mjs": "e127126ff72f56228d86ebb10f725c867ea51e9c71b8209c12717728ed7d84ab"
+        "scripts/mutants.mjs": "9c7229d620bc8c376e4a6b3e31644183ddaf69ab6139e4d9ece144f9bc1671ad"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "f68232f4a88211e70b2dbb985e0cd3c50d89b5d2",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 3482778b0d67019652ee7ca35834684b5197d508"
+        "Changed: scripts/mutants.mjs at f68232f4a88211e70b2dbb985e0cd3c50d89b5d2"
       ]
     },
     "source:scripts/mutate.config.mjs": {

@@ -54,7 +54,7 @@ A false reachability while connected can be a failed check or one NetInfo skippe
 ## Behavior
 
 - Anywhere but iOS and Android, the web included, the adapter is unavailable: the runtime starts with every fact `unsupported`, for the reason `source-unavailable`. NetInfo's web module reads the browser under other names; use [the browser adapter](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/browser) there.
-- The adapter subscribes before its first `fetch()`, so a change that arrives during that read wins over it.
+- The adapter subscribes before its first `fetch()`, so a change that arrives during that read wins over its answer. NetInfo also tells its listeners what a read of its own found. When that read began before the change, the older state stands until the next event (read in the source of NetInfo 12.0.1).
 - Releasing removes only the adapter's own listener. Other NetInfo listeners in your application stay.
 - `refresh()` calls `NetInfo.refresh()`.
 - `native` is the NetInfo module you passed.

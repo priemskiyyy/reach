@@ -18,7 +18,7 @@ export type EndpointEnvironment = {
     advanceGeneration: () => void;
     refresh: () => Promise<RefreshResult>;
     /** Reads a running source from now on, never satisfied by a read that began before this call. */
-    reread: () => void;
+    reread: () => Promise<unknown>;
   };
   /** Checks physically running, abandoned ones included, and the most allowed. */
   capacity: { outstanding: number; detached: number; max: number };

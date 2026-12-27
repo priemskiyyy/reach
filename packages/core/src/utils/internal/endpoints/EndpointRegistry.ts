@@ -37,6 +37,8 @@ export class EndpointRegistry {
   #activity: ObservableValue<Activity> | null;
   #lastActivity: Activity = "unknown";
   #subscriptions: (() => void)[] = [];
+  /** The return to the foreground whose read is unanswered. */
+  #returning: symbol | null = null;
 
   constructor(
     definitions: Record<string, EndpointDefinition>,
@@ -110,6 +112,19 @@ export class EndpointRegistry {
     }
   };
 
+  handleNetworkChange = () => {
+    this.offer("network-change");
+
+    // The read of a return found another network, which ended the check that the return had started.
+    if (this.#returning === null) {
+      return;
+    }
+
+    for (const { monitor } of this.#entries.values()) {
+      monitor.offerReturn();
+    }
+  };
+
   /** The runtime stopped: every check ends and nothing waits on a timer. */
   stop = (transaction: Transaction, error: ReachError) => {
     const subscriptions = this.#subscriptions;
@@ -117,6 +132,7 @@ export class EndpointRegistry {
     this.#subscriptions = [];
     // Nobody tells of it any more, so the next session starts without what it was.
     this.#lastActivity = "unknown";
+    this.#returning = null;
     this.revoke(transaction, "runtime-stopped", error);
 
     for (const { monitor } of this.#entries.values()) {
@@ -254,6 +270,8 @@ export class EndpointRegistry {
       return;
     }
 
+    this.#returning = null;
+
     if (next !== "foreground") {
       for (const { monitor } of this.#entries.values()) {
         monitor.pause();
@@ -272,8 +290,18 @@ export class EndpointRegistry {
 
     network.advanceGeneration();
 
+    const returning = Symbol("returning");
+
+    this.#returning = returning;
+
+    const settled = () => {
+      if (this.#returning === returning) {
+        this.#returning = null;
+      }
+    };
+
     // One that fails puts its failure into the state.
-    network.reread();
+    network.reread().then(settled, settled);
 
     for (const { monitor } of this.#entries.values()) {
       monitor.offer("foreground");

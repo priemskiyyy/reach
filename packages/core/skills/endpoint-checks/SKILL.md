@@ -248,12 +248,12 @@ export const watchApi = () => network.endpoint("api").monitor();
 | `whenOffline`          | `skip`                        | whether a native report of no path skips automatic checks                              |
 | `allowWithoutActivity` | `false`                       | allow an `interval` with no activity source to pause it                                |
 
-| Trigger          | Checks when                                                      |
-| ---------------- | ---------------------------------------------------------------- |
-| `start`          | the first monitor is held, or the runtime starts while monitored |
-| `network-change` | a new generation begins                                          |
-| `scope-change`   | the scope key changes                                            |
-| `foreground`     | the app returns to the foreground                                |
+| Trigger          | Checks when                                                                                         |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| `start`          | the first monitor is held, or the runtime starts while monitored                                    |
+| `network-change` | a new generation begins                                                                             |
+| `scope-change`   | the scope key changes                                                                               |
+| `foreground`     | the app returns to the foreground, and once more when the read of that return finds another network |
 
 The `foreground` trigger without an activity source throws `INVALID_CONFIGURATION` at construction. So does an `interval` without one, unless `allowWithoutActivity` is set. Read [activity sources](../reach-runtime/references/activity.md) in reach-runtime for the React Native version.
 

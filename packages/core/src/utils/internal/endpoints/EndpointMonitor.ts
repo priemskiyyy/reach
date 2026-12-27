@@ -104,6 +104,15 @@ export class EndpointMonitor {
     });
   };
 
+  /** Offers the return to the foreground again, unless the network change it found is a trigger too. */
+  offerReturn = () => {
+    if (this.#isTriggeredBy("network-change")) {
+      return;
+    }
+
+    this.offer("foreground");
+  };
+
   /** Drops every pending automatic start, as the background and a stop do. */
   pause = () => {
     this.#cancelTimers();
