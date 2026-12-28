@@ -4,7 +4,7 @@ description: "What is verified for Reach and how: the specification's cases in t
 
 # Verification matrix
 
-Reach claims only what has been verified, and says how. Most of it is verified in process. One run by hand on an Android emulator and an iOS simulator, on 2026-10-02, is recorded below, and no physical device has been used. What still needs a device or a real browser is listed here until someone runs it.
+Reach claims only what has been verified, and says how. Most of it is verified in process. Two runs by hand are recorded below: an Android emulator and an iOS simulator on 2026-10-02, and [two phones](#run-on-two-phones) on 2026-12-28. What still needs a device or a real browser is listed here until someone runs it.
 
 ## Verified in the repository
 
@@ -25,9 +25,9 @@ Reach claims only what has been verified, and says how. Most of it is verified i
 
 ## Not yet verified
 
-The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-simulator) observed some of this once, on one emulator and one simulator. Nothing here has been run on a physical device.
+The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-simulator) observed some of this once, on one emulator and one simulator. [Two phones](#run-on-two-phones) showed a part of it.
 
-- Any physical device, real cellular, captive portals, a VPN and OEM battery managers.
+- Real cellular, captive portals, a VPN and OEM battery managers.
 - Network transitions on iOS, Low Data Mode, and whether events still arrive after a restart on iOS.
 - `@priemskiyyy/reach-expo-network`, on either platform. By reading its iOS source, its events may not come back once the last lease was released.
 - Real browser `pagehide`, `freeze` and Network Information events, and the browser adapter on a device.
@@ -114,6 +114,14 @@ Physical devices, real cellular, captive portals, VPN, OEM battery managers, net
 
 One emulator, one simulator and one build do not make a timing guarantee. A time in the tables is what one run showed.
 
+## Run on two phones
+
+On 2026-12-28 the same example ran by hand, as Release builds, on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15), against the fixture server on a computer. Cleartext HTTP was allowed in the Android build, because that server has no certificate.
+
+- **Android.** Wi-Fi off read as offline and Wi-Fi on as online again. Wi-Fi that was lost in the background read as offline on the return. The endpoint was `unavailable` when its server stopped, `available` when it was back, and unknown after a sign-out. A start in airplane mode read as offline with an endpoint that was never checked, and as online after it.
+- **iPhone.** The type was Wi-Fi, the endpoint `available`, and both stayed so after the background. No network change was made.
+- **Not seen.** Mobile data, because the Android phone had no SIM card, and `@priemskiyyy/reach-expo-network`.
+
 ## Ten minutes with a real phone
 
 Everything else on this page waits until somebody has done this once, on an iPhone and on an Android phone with a SIM card. Take the [Expo example](https://github.com/priemskiyyy/reach/tree/main/examples/expo#readme) as a Release build, with the fixture server on a computer in the same Wi-Fi. Write down the phone, the OS version and what each step showed.
@@ -133,7 +141,7 @@ With `@priemskiyyy/reach-expo-network`, on iOS, do one more: release the last le
 
 ## The native checklist
 
-A device verification records the OS and its version, the device model, the provider and its release, and the build configuration, then the result of each of these. The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-simulator) covers part of it, noted beside each item. Nothing is marked for a physical device.
+A device verification records the OS and its version, the device model, the provider and its release, and the build configuration, then the result of each of these. The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-simulator) covers part of it, noted beside each item. What the [two phones](#run-on-two-phones) showed is not marked.
 
 - Wi-Fi without internet. Seen on an Android emulator through an unreachable Private DNS.
 - Cellular fallback while Wi-Fi fails. Seen on an Android emulator: Wi-Fi off with mobile data on gave Cellular within 1 s. Real cellular was not run.

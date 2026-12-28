@@ -39,7 +39,7 @@ Paste this into the GitHub release notes. [The verification matrix](docs/verific
 
 Against the rule above, as of 2026-10-02:
 
-- `@priemskiyyy/reach-netinfo` meets it on an Android emulator and an iOS simulator only. It has not been run on a physical device.
+- `@priemskiyyy/reach-netinfo` meets it. Since 2026-12-28 it has also run on [an iPhone and an Android phone](docs/verification.md#run-on-two-phones), without mobile data.
 - `@priemskiyyy/reach-expo-network` does not meet it. It was not run on any platform. The example is on Expo SDK 57, the adapter's peer is `expo-network` 58.0.1 or later, and `npm view expo-network dist-tags` showed 58.x on the `next` tag only, with `latest` at 57.0.2.
 
 ## npm trusted publishers
