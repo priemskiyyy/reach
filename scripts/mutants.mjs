@@ -15,6 +15,10 @@ const SCHEDULER =
 const LISTENERS = "packages/core/src/utils/internal/observable/Listeners.ts";
 const STORE = "packages/core/src/utils/internal/observable/ValueStore.ts";
 const DERIVED = "packages/core/src/utils/internal/observable/DerivedValue.ts";
+
+const CONDITION =
+  "packages/core/src/utils/internal/conditions/deriveCondition.ts";
+
 const EXPIRED = "packages/core/src/utils/internal/endpoints/isExpired.ts";
 
 export const mutants = [
@@ -328,6 +332,44 @@ export const mutants = [
     find: "    network.reread().then(settled, settled);",
     replace: "",
     describes: "a return to the foreground that reads nothing",
+  },
+  // What a listener does while the change that it hears of is still being made.
+  {
+    file: REGISTRY,
+    find: "        if (this.#lastActivity !== next) {",
+    replace: "        if (false) {",
+    describes: "monitors paused by a background that a listener has ended",
+  },
+  {
+    file: MONITOR,
+    find: '    if (outcome === "overtaken") {\n      this.#scheduleInterval();\n',
+    replace: '    if (outcome === "overtaken") {\n',
+    describes: "an interval that ends with a check a new key overtook",
+  },
+  {
+    file: RECORD,
+    find: "    this.#endForeign(flight);\n\n    if (flight.settled) {\n      this.#release(flight);",
+    replace: "    if (flight.settled) {\n      this.#release(flight);",
+    describes: "a request for a key that a listener of its start replaced",
+  },
+  {
+    file: CONDITION,
+    find: "        return EVALUATION_ERROR_CONDITION_STATE;\n      }\n",
+    replace:
+      "        report(untold);\n        untold = null;\n\n        return EVALUATION_ERROR_CONDITION_STATE;\n      }\n",
+    describes: "an onError called in the middle of the read that failed",
+  },
+  {
+    file: DERIVED,
+    find: "    return this.#tell() ? this.#readOnce() : value;",
+    replace: "    this.#tell();\n\n    return value;",
+    describes: "a read that answers what its onError has already repaired",
+  },
+  {
+    file: DERIVED,
+    find: "    if (this.#announced !== next) {\n      return;\n    }\n",
+    replace: "",
+    describes: "listeners told once more of what an onError brought them",
   },
   {
     file: REGISTRY,

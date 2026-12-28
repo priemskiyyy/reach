@@ -12,6 +12,7 @@ const EVERYWHERE: Act[] = [
   "refresh",
   "sign in",
   "sign out",
+  "sign in untold",
   "to the background",
   "to the foreground",
   "wifi",

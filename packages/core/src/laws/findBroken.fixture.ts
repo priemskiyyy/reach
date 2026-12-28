@@ -5,6 +5,12 @@ import { READ_FIELD } from "src/world/readField.fixture";
 
 type Law = { says: string; holds: (app: App) => boolean };
 
+/** Reach can apply a new key only once it is told or reads it, so until then this need not hold. */
+const onceTold =
+  (holds: Law["holds"]): Law["holds"] =>
+  (app) =>
+    app.isUntold() || holds(app);
+
 const waiting = ({ callers }: App, kind: string) =>
   callers.filter((caller) => caller.kind === kind && caller.settled === 0)
     .length;
@@ -53,19 +59,21 @@ const LAWS: Law[] = [
   {
     // docs/internals/architecture.md: listeners are notified of every change.
     says: "who listens has heard what a read answers",
-    holds: ({ heard }) =>
+    holds: onceTold(({ heard }) =>
       heard.every(({ last, get }) => Object.is(last, get())),
+    ),
   },
   {
     // docs/endpoints.md: a caller who asks while a check runs joins it.
     says: "one request runs at a time, and only while the endpoint says so",
-    holds: (app) =>
-      running(app).length === (app.api.state.get().checking ? 1 : 0),
+    holds: onceTold(
+      (app) => running(app).length === (app.api.state.get().checking ? 1 : 0),
+    ),
   },
   {
     // docs/endpoints.md: a caller waits for a check, or for a source that opens.
     says: "nobody waits for a check that does not run",
-    holds: (app) => {
+    holds: onceTold((app) => {
       if (app.api.state.get().checking) {
         return true;
       }
@@ -74,7 +82,7 @@ const LAWS: Law[] = [
         waiting(app, "check") === 0 ||
         app.reach.status.get().state === "starting"
       );
-    },
+    }),
   },
   {
     // docs/monitoring.md: demand is held, and automatic checks wait for the foreground.
