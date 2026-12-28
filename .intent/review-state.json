@@ -516,16 +516,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "a958632c9322b88e95c18ba23d40fd752081bc06294dff6933502482ff6a40a3",
+      "fingerprint": "456b67d104d1a8dfefbc42e2bc6129105a26459eb1fb8eff9781636032cb2e2b",
       "snapshot": {
-        "CHANGELOG.md": "af68c2084f6ea108860f6fd8da31677c7ba3a726601070a35782f8dccd8b00b4"
+        "CHANGELOG.md": "6da2c338c0293a993a3ff0e6e1432590157105692aaf1e9f8179f204677cda6b"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
-      "evidence": [
-        "Changed: CHANGELOG.md at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "86d36b9bdbd229cbd01f4c649f8eec4d187a37ed2081a27c28630b3f3ebe8583",
@@ -2580,16 +2578,14 @@
       ]
     },
     "source:packages/core/src/utils/createCondition.test.ts": {
-      "fingerprint": "5b43215760e3f87afbe58717d1dbdd9433517441bd5b40a2166bbbbd63dbd0b0",
+      "fingerprint": "332920745bb28395b4cc25c5cd09576c9e4eef443040027ceb7710c70255d981",
       "snapshot": {
-        "packages/core/src/utils/createCondition.test.ts": "f0f71ea567d489ac09aadca50342d2397c04d553ebe7aad375dda740ce002c6a"
+        "packages/core/src/utils/createCondition.test.ts": "2e845c8b7398e5768d30fe5bec41d762217932cbccb21ae480337e5a18ee7bf8"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: packages/core/src/utils/createCondition.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/utils/createCondition.test.ts"]
     },
     "source:packages/core/src/utils/diagnostics.test.ts": {
       "fingerprint": "426a7e3ffbb89f337b2a11dd822a9701c6484bdd5429009ec8bec98275a91d7e",
@@ -2652,27 +2648,27 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRecord.ts": {
-      "fingerprint": "51b66ebab69b6dada367713b823add3349b03e82e6312606cc189490c9b38ec7",
+      "fingerprint": "9dc852f05760c1140d72c20ae96652c871a6c7a6d8267c7916ea179587ad70d1",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRecord.ts": "974086abcf377a5c7690bbf3e2c10a4df3bbb2959c59805a9bdd6da6967aa26b"
+        "packages/core/src/utils/internal/endpoints/EndpointRecord.ts": "083322de83f985ae4f538121e8ee82e247c17f9baeccd495f4611452a9a7d8fb"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
+      "outcome": "no-change",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRecord.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRecord.ts"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
-      "fingerprint": "55baf8af25f98a71386cdd855fde91f04863f4fc4552a7c04ec618c8dee94e7e",
+      "fingerprint": "dca2009995c1ce3278eb5e3cb5506c6431f83fa5cb37530e73a277b0db393b47",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "33cb450cc67176167f7c5dcf476e7244ff04614cbbf1c41258f3233359e35952"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "e6cfedf6effa8ae93ce7a99fe661b88d52118621fba2d86e8440820139a4863d"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Inside the core; what can be seen of it is in reach-runtime and endpoint-checks",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
@@ -2808,15 +2804,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/observable/DerivedValue.ts": {
-      "fingerprint": "c48cdc62be6a270ee7f45cbafab5ba032c2b65e309e3c4ffcdf2ee0f091cb4f7",
+      "fingerprint": "260ce4608c234e9ed028bbeb1067c3102071ebbe6532b3c7ec3fa710be70db6d",
       "snapshot": {
-        "packages/core/src/utils/internal/observable/DerivedValue.ts": "86aa5bfa40953d1262436a5f723c51bce7895b9ec56ae592bf50800a42bee759"
+        "packages/core/src/utils/internal/observable/DerivedValue.ts": "3502717ad1b8dafef25654240563fac5157056f467be8a6e5412d8d06b12ba39"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/observable/DerivedValue.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Changed: packages/core/src/utils/internal/observable/DerivedValue.ts"
       ]
     },
     "source:packages/core/src/utils/internal/observable/Listeners.test.ts": {
@@ -2928,16 +2924,14 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "ae6cb4bc8dc2b30b283f1bfe68a411b30e317d16fed824aab8ec25d518c1f9a3",
+      "fingerprint": "491bd29c612f7c20db30256721af5d3441e764f342a3b7d4298339017cc04a6c",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "c1a09f43ddfa7502a3551eb9fc81a2b64d20ce1f4e06c1701a5b252ae72167e9"
+        "packages/core/src/utils/monitoring.test.ts": "9f4af1f1239977d9126bb65252f79a9273f3685353203b169e916fd4638e9edb"
       },
-      "head": "f68232f4a88211e70b2dbb985e0cd3c50d89b5d2",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
-      "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at f68232f4a88211e70b2dbb985e0cd3c50d89b5d2"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/utils/monitoring.test.ts"]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
       "fingerprint": "81673e9b95b5d8570f137988ce2a35ebe714f4747420ecb6b8fa688daa004575",
@@ -2964,16 +2958,14 @@
       ]
     },
     "source:packages/core/src/utils/scopes.test.ts": {
-      "fingerprint": "08c00996a818c5fe0c9f0aa5aaf3e15936e27508aa97749e6d9fa21a505a4e2f",
+      "fingerprint": "ae68847de529b8937d1994c6bfb0d9d3424db559b415f2f2817cc13e7a31e3c8",
       "snapshot": {
-        "packages/core/src/utils/scopes.test.ts": "30ce2a8a63204a4de6c03dd5aa3306819f96e5672d20ea865cd78c534281bc41"
+        "packages/core/src/utils/scopes.test.ts": "a7c6d6e4ebc1e48eed59cb8ae5aad6ea54e6c395cac3461823f7674a4ec46aeb"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
-      "evidence": [
-        "Changed: packages/core/src/utils/scopes.test.ts at 3482778b0d67019652ee7ca35834684b5197d508"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/utils/scopes.test.ts"]
     },
     "source:packages/core/src/world/createRandom.fixture.ts": {
       "fingerprint": "bb3080116b8daecf3493eb9ff6547efb457b5104d61c955f2925475071223a2a",
@@ -3528,28 +3520,24 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "bffc39c9971c2f79015984bbc8984ba9898141f4c1d7e0f4bad1453fbc8884aa",
+      "fingerprint": "9a937e8acf935b53f4dccdff4eee55c7facf0941a7d5d69ed25e28da419bbf4d",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "0034cb996e771391440c6e1c145a76f7eca1a4f6698db4a0964369b846365fa5"
+        "packages/core/src/laws/createApp.fixture.ts": "e47d99069d22f47a4a81a63c6ccfab41c396fd0fd9e621267c03b4e45643eca6"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
-      "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at 3482778b0d67019652ee7ca35834684b5197d508"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/laws/createApp.fixture.ts"]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
-      "fingerprint": "c847cbada675b7dabd7b4c1d9b007c7b99e5b0cdd4f3047933a3d59537ee08cf",
+      "fingerprint": "bb2aba99dba2f09a70aeb08202aa834bc43039f518b979c1f527a19b71f3217d",
       "snapshot": {
-        "packages/core/src/laws/findBroken.fixture.ts": "bfd2f10a43c216064f7b190acae21da24c66f161c72f19bcd30927d6f5ad8e95"
+        "packages/core/src/laws/findBroken.fixture.ts": "9d5315d27914dcb98778d84910d44daf41deeb988d2a21f7a461ae5f229d0fca"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
-      "evidence": [
-        "Changed: packages/core/src/laws/findBroken.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
-      ]
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
+      "outcome": "no-change",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/laws/findBroken.fixture.ts"]
     },
     "source:packages/core/src/laws/listOrders.fixture.ts": {
       "fingerprint": "b32f805c960201f085b8990c7600d0575049a60e70d660cb74f4c427c2a0ad69",
@@ -3576,28 +3564,24 @@
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
-      "fingerprint": "c843fdcbb0b7467ee3418ed6ed0e9e5583f8017241919dc0a33798adcc843ea1",
+      "fingerprint": "d867c9579ca106b57a269e3a68ce5ba1bc4de14498be1e640bef6bcba26aeb26",
       "snapshot": {
-        "packages/core/src/laws/playStory.fixture.ts": "97cd561977334c6c00f48044b42c9fe952f03442277b5d0af5aee85de1c6bebc"
+        "packages/core/src/laws/playStory.fixture.ts": "1162390c64c04668b79c2abab9d6d3d046db428fa2af3107caf1a565a6608203"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
-      "evidence": [
-        "Changed: packages/core/src/laws/playStory.fixture.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
-      ]
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
+      "outcome": "no-change",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/laws/playStory.fixture.ts"]
     },
     "source:packages/core/src/laws/types/Act.ts": {
-      "fingerprint": "bb837744587baa6941362d5d566b4e50ba3c8e277bcfe8663f4315bdd9522131",
+      "fingerprint": "319f6f82f9d11e4c3672b6b16305f14af2fdd6a4d46307d482fbbefbd58c0b8d",
       "snapshot": {
-        "packages/core/src/laws/types/Act.ts": "789d2db2d615f9e8ab71ae469650e3dde3907f43e4a62847ca39b911386a890e"
+        "packages/core/src/laws/types/Act.ts": "bf2252e4c274fe05c50421ce7fa822555d188618f99b4d5268e9fcc6b7d68c80"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
-      "evidence": [
-        "Changed: packages/core/src/laws/types/Act.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
-      ]
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
+      "outcome": "no-change",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/laws/types/Act.ts"]
     },
     "source:packages/core/src/laws/types/App.ts": {
       "fingerprint": "e76e65c18bfbaa56ac5e91a5376d4aa7f75fc3ecf4bdddc46099dc69c4a7a921",
@@ -3672,15 +3656,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": {
-      "fingerprint": "dfb8fcb5e735287f2e660fc1e5f116ca4350c04025cfb0e1006fe962d7ff2556",
+      "fingerprint": "26fb7c4134c9b70fdba7050c8bd9bcda1efb9f61675e721f15376fcc5c4dc2d0",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": "0e0031371603175426ef99bc5e93ea78a9f16b9a8b95bcfb7a1da56fa435f772"
+        "packages/core/src/utils/internal/endpoints/EndpointMonitor.ts": "9d302aed882d37b6e45b1a0414c9e199abd86bdbda46dba664a5855f96f8cc7e"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Inside the core; what can be seen of it is in reach-runtime and endpoint-checks",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointMonitor.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
+        "Changed: packages/core/src/utils/internal/endpoints/EndpointMonitor.ts"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.ts": {
@@ -3816,16 +3800,14 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "6fbe3d22d8cc851058d94bc6f72731833968d643029ca5ed72655da3b42fe220",
+      "fingerprint": "c7290c26b3822f23dabaa03b558a51885b0bf946ff07b487b7962c4e4a85263b",
       "snapshot": {
-        "scripts/mutants.mjs": "9c7229d620bc8c376e4a6b3e31644183ddaf69ab6139e4d9ece144f9bc1671ad"
+        "scripts/mutants.mjs": "53e565623646405808aeae4981db082f5c12d9f94cda577cb89698ee5cf3d767"
       },
-      "head": "f68232f4a88211e70b2dbb985e0cd3c50d89b5d2",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
-      "evidence": [
-        "Changed: scripts/mutants.mjs at f68232f4a88211e70b2dbb985e0cd3c50d89b5d2"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "56a0cfb12b893132641e686fa1174989a20159f19613a8cb09d2c46d98a8fc40",
@@ -3864,16 +3846,14 @@
       ]
     },
     "source:packages/core/src/laws/listActs.fixture.ts": {
-      "fingerprint": "638ff3761a246eda6c4d53233ebb4f2a9f7934830761c1fcd7b746308fcb77d2",
+      "fingerprint": "c2879911349b80821e59639f88edcb2a90d9bb4fe04e8628ce99538405857a35",
       "snapshot": {
-        "packages/core/src/laws/listActs.fixture.ts": "17494bb7c26f9a6d97b639e996291cbdb64b576e851bf80ed9dbf774c6eb0306"
+        "packages/core/src/laws/listActs.fixture.ts": "d89b797a21a6018b7930118d7964bcfe8dc673e0ef78241069808e15d891b55c"
       },
-      "head": "3482778b0d67019652ee7ca35834684b5197d508",
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
       "outcome": "no-change",
-      "reason": "Tests, scripts and workflows. No API and no behavior of a skill changed",
-      "evidence": [
-        "Changed: packages/core/src/laws/listActs.fixture.ts at 3482778b0d67019652ee7ca35834684b5197d508"
-      ]
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": ["Changed: packages/core/src/laws/listActs.fixture.ts"]
     },
     "source:packages/core/src/laws/races.tear.ts": {
       "fingerprint": "f2dbe3f7120058e8b5909d406a06ccc659e0b9a82c461c72c74ba6f4df15fd9d",
@@ -4041,6 +4021,18 @@
       "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
       "evidence": [
         "Changed: evals/run.mjs at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+      ]
+    },
+    "source:packages/core/src/utils/internal/conditions/deriveCondition.ts": {
+      "fingerprint": "174247539365d7ec0710743c44468460e7ed94a195d317c540185febae5c0f82",
+      "snapshot": {
+        "packages/core/src/utils/internal/conditions/deriveCondition.ts": "b2bf38f6e601d17cfb8a2214de928310ba0a7381ba640d3cc07a46198b3b16fd"
+      },
+      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
+      "outcome": "no-change",
+      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/conditions/deriveCondition.ts"
       ]
     }
   }
