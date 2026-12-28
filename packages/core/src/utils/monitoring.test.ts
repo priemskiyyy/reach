@@ -8,6 +8,7 @@ import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
 import type { Activity } from "src/types/Activity";
 import type { ProbeContext } from "src/types/ProbeContext";
 import type { ProbeResult } from "src/types/ProbeResult";
+import { assertUnreachable } from "src/utils/internal/common/assertUnreachable";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { Reach } from "src/utils/Reach";
 import {
@@ -828,11 +829,17 @@ test("a source that answers at once ends a read that the return started again", 
             throw new Error("no permission");
           }
 
-          emit(
-            createObservation({
-              connection: { type: observed("wifi", "native-path") },
-            }),
-          );
+          if (answer === "at once") {
+            emit(
+              createObservation({
+                connection: { type: observed("wifi", "native-path") },
+              }),
+            );
+
+            return;
+          }
+
+          return assertUnreachable(answer);
         },
       }),
     },
