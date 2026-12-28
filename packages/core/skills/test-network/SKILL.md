@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach deterministic tests that drive a real Reach through the mock network, mock endpoint and test clock from @priemskiyyy/reach/mock, cover the unknown case of every decision, and leave no session, timer or lease behind."
   type: core
   library: "@priemskiyyy/reach"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock.ts
   - src/mock/createMockNetwork.ts

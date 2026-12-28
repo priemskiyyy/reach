@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach-expo-network",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expo Network source for Reach: native path and Android validation reports from expo-network on iOS and Android, mapped per platform, over the module you pass in.",
   "type": "module",
   "license": "MIT",

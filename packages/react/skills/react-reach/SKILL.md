@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: react
   library: "@priemskiyyy/reach-react"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/index.ts
   - src/context/ReachProvider.tsx

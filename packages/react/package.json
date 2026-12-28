@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React bindings for Reach: hooks that read network state, conditions and endpoints without starting anything, and a provider that can hold a runtime lease.",
   "type": "module",
   "license": "MIT",

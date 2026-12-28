@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach that endpoint checks happen only on demand, through check() or a held monitor(), with results that expire, end on network and account changes and never become network facts, so agents stop polling, retrying in loops or expecting observers to check."
   type: core
   library: "@priemskiyyy/reach"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/EndpointDefinition.ts
   - src/types/EndpointHandle.ts

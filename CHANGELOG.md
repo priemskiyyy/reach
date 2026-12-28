@@ -1,23 +1,59 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/reach 0.1.1 - 2026-12-29
 
-- Core: `refresh()` answers `updated` or `unchanged` when a newer report says the same as the refresh, and `superseded` only when it says something else. With NetInfo, which tells its listeners what a refresh read, it was always `superseded`.
-- Core: a return to the foreground reads the source again although a refresh from before is still unanswered. Who waits for that one gets the new read.
-- Core: after a network change every monitored endpoint is checked, also when aborted checks have not given their slots back yet.
-- Core: a source that fails before its first report leaves a fact it never observes `unsupported`, and not `error`.
-- Core: when a listener disposes, the listeners behind it still hear the last value. A listener hears a result expire whatever the origin of the clock.
-- Core: a check never answers for a scope key that has changed without a notification, each new key triggers `scope-change` once, no automatic check starts on the activity of the session before, and the cleanups of a scope run after its session ended.
-- Core: an endpoint with the trigger `foreground` and without `network-change` is checked once more when the read of a return finds another network. That change ended the check of the return, and the endpoint stayed unknown.
-- Core: monitoring goes on when a listener brings the application back to the foreground while the background is still ending its checks. The endpoints after that one stayed paused for good.
-- Core: an interval goes on after a check that never started because a listener changed the scope key first.
-- Core: a check whose scope key a listener changes as it starts sends nothing, also when the scope does not tell of its change.
-- Core: the `onError` of `createCondition` is called once the read is over, so it may repair what broke the evaluator or read the condition itself. That threw "A derived value depends on itself.", and the listeners did not hear of the next failure.
-- Conformance suite: catches an adapter that answers a change of its host with an error or a gap, so an adapter of your own can fail where it passed. It takes an adapter whose methods use `this`.
-- Solid, Svelte: a provider with `start` keeps its lease when a signal changes that the scope or the activity reads.
-- Vue, Svelte: a selection follows the refs and the state that its selector reads.
-- Solid, Vue, Svelte: a change that the subscription itself brings is read. In Solid, a mount hook of the component reads the real value.
-- React: a condition or an observable whose methods use `this` works.
+- `refresh()` answers `updated` or `unchanged` when a newer report says the same as the refresh, and `superseded` only when it says something else. With NetInfo, which tells its listeners what a refresh read, it was always `superseded`.
+- A return to the foreground reads the source again although a refresh from before is still unanswered. Who waits for that one gets the new read.
+- After a network change every monitored endpoint is checked, also when aborted checks have not given their slots back yet.
+- A source that fails before its first report leaves a fact it never observes `unsupported`, and not `error`.
+- When a listener disposes, the listeners behind it still hear the last value. A listener hears a result expire whatever the origin of the clock.
+- A check never answers for a scope key that has changed without a notification, each new key triggers `scope-change` once, no automatic check starts on the activity of the session before, and the cleanups of a scope run after its session ended.
+- An endpoint with the trigger `foreground` and without `network-change` is checked once more when the read of a return finds another network. That change ended the check of the return, and the endpoint stayed unknown.
+- Monitoring goes on when a listener brings the application back to the foreground while the background is still ending its checks. The endpoints after that one stayed paused for good.
+- An interval goes on after a check that never started because a listener changed the scope key first.
+- A check whose scope key a listener changes as it starts sends nothing, also when the scope does not tell of its change.
+- The `onError` of `createCondition` is called once the read is over, so it may repair what broke the evaluator or read the condition itself. That threw "A derived value depends on itself.", and the listeners did not hear of the next failure.
+- The conformance suite catches an adapter that answers a change of its host with an error or a gap, so an adapter of your own can fail where it passed. It takes an adapter whose methods use `this`.
+
+## @priemskiyyy/reach-solid 0.1.1 - 2026-12-29
+
+- A provider with `start` keeps its lease when a signal changes that the scope or the activity reads.
+- A change that the subscription itself brings is read. In Solid, a mount hook of the component reads the real value.
+
+## @priemskiyyy/reach-svelte 0.1.1 - 2026-12-29
+
+- A provider with `start` keeps its lease when a signal changes that the scope or the activity reads.
+- A selection follows the refs and the state that its selector reads.
+- A change that the subscription itself brings is read. In Solid, a mount hook of the component reads the real value.
+
+## @priemskiyyy/reach-vue 0.1.1 - 2026-12-29
+
+- A selection follows the refs and the state that its selector reads.
+- A change that the subscription itself brings is read. In Solid, a mount hook of the component reads the real value.
+
+## @priemskiyyy/reach-react 0.1.1 - 2026-12-29
+
+- A condition or an observable whose methods use `this` works.
+
+## @priemskiyyy/reach-browser 0.1.1 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/reach-expo-network 0.1.1 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/reach-http 0.1.1 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/reach-netinfo 0.1.1 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/reach-tanstack-query 0.1.1 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/reach 0.1.0 - 2026-12-14
 

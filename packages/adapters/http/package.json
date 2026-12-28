@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach-http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTTP endpoint checks for Reach through your own client: the request resolves with parsed data, your test reads it typed, and nothing is fetched until a check is demanded.",
   "type": "module",
   "license": "MIT",

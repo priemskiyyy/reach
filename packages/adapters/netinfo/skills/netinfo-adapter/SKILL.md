@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the conservative NetInfo mapping, so React Native code stops treating isInternetReachable false as offline, stops reading NetInfo beside Reach, and decides on unknown for the facts NetInfo cannot report."
   type: core
   library: "@priemskiyyy/reach-netinfo"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/netInfo.ts
   - src/utils/readNetInfoStatus.ts
