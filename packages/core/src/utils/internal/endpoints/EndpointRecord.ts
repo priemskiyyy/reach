@@ -426,6 +426,9 @@ export class EndpointRecord {
       }),
     );
 
+    // One of the listeners may have changed the key, and the source of it need not say so.
+    this.#endForeign(flight);
+
     if (flight.settled) {
       this.#release(flight);
 
