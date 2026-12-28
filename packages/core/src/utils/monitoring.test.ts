@@ -1267,3 +1267,47 @@ test("T044 T117 five returns to the foreground while the source hangs are one an
   lease.release();
   expect(clock.pendingTimers()).toBe(0);
 });
+
+test("T115 monitoring goes on when a listener brings the application back while the background ends the first check", () => {
+  const activity = new ValueStore<Activity>("foreground");
+  const clock = createTestClock();
+  const first = createClient();
+  const monitoring = { interval: 5_000 };
+  let seconds = 0;
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    activity: activity.observable,
+    endpoints: {
+      first: { check: first.check, staleAfter: 30_000, monitoring },
+      second: {
+        check: () => {
+          seconds += 1;
+
+          return { verdict: "pass", response: "received" };
+        },
+        staleAfter: 30_000,
+        monitoring,
+      },
+    },
+  });
+
+  reach.start();
+  reach.endpoint("first").monitor();
+  reach.endpoint("second").monitor();
+  reach.diagnostics.events.subscribe(({ type }) => {
+    if (type === "check-aborted") {
+      activity.update("foreground");
+    }
+  });
+  activity.update("background");
+
+  expect(activity.get()).toBe("foreground");
+
+  const before = seconds;
+
+  clock.advance(10_000);
+
+  expect(seconds).toBeGreaterThan(before);
+});

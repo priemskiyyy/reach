@@ -274,6 +274,11 @@ export class EndpointRegistry {
 
     if (next !== "foreground") {
       for (const { monitor } of this.#entries.values()) {
+        // A check that this ends has listeners, and one may have brought the application back.
+        if (this.#lastActivity !== next) {
+          return;
+        }
+
         monitor.pause();
       }
 
