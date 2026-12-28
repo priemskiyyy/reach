@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach-netinfo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NetInfo source for Reach: React Native's connection, reachability and Android metering reports, mapped conservatively, over the NetInfo module you pass in and never configure.",
   "type": "module",
   "license": "MIT",

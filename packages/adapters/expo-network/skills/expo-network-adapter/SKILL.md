@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach the per-platform Expo Network mapping, so Expo code stops treating its false answers as offline, stops requiring cost facts it never reports, and picks NetInfo where a feature needs metering or the SDK is older than 58."
   type: core
   library: "@priemskiyyy/reach-expo-network"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/expoNetwork.ts
   - src/utils/readExpoInternet.ts

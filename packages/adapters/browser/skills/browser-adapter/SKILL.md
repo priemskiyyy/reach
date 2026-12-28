@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach what a browser can and cannot tell, so web code stops treating navigator.onLine as internet, stops requiring facts the web never reports, and checks its own endpoint for whether the service answers."
   type: core
   library: "@priemskiyyy/reach-browser"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/browser.ts
   - src/utils/readBrowserObservation.ts

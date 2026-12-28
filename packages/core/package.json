@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reactive network state and conditions with explicit uncertainty, scoped endpoint checks and deterministic ownership, over one connectivity adapter.",
   "type": "module",
   "license": "MIT",

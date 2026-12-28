@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach agents to decide with three-valued conditions and one written choice for unknown per feature, instead of coercing network facts into a single isOnline Boolean."
   type: core
   library: "@priemskiyyy/reach"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/all.ts
   - src/utils/any.ts

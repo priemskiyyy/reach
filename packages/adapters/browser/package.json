@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browser source for Reach: navigator.onLine as a connection hint, Network Information type and data-saver preference where the browser has them, and page restoration as an observation gap.",
   "type": "module",
   "license": "MIT",

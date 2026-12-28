@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach the ownership of one Reach: who creates, starts, releases and disposes it, what its state and evidence mean, and how code outside components observes it through subscriptions instead of polling or copying values."
   type: core
   library: "@priemskiyyy/reach"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Reach.ts
   - src/types/ReachOptions.ts
