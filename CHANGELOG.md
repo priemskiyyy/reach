@@ -9,6 +9,10 @@
 - Core: when a listener disposes, the listeners behind it still hear the last value. A listener hears a result expire whatever the origin of the clock.
 - Core: a check never answers for a scope key that has changed without a notification, each new key triggers `scope-change` once, no automatic check starts on the activity of the session before, and the cleanups of a scope run after its session ended.
 - Core: an endpoint with the trigger `foreground` and without `network-change` is checked once more when the read of a return finds another network. That change ended the check of the return, and the endpoint stayed unknown.
+- Core: monitoring goes on when a listener brings the application back to the foreground while the background is still ending its checks. The endpoints after that one stayed paused for good.
+- Core: an interval goes on after a check that never started because a listener changed the scope key first.
+- Core: a check whose scope key a listener changes as it starts sends nothing, also when the scope does not tell of its change.
+- Core: the `onError` of `createCondition` is called once the read is over, so it may repair what broke the evaluator or read the condition itself. That threw "A derived value depends on itself.", and the listeners did not hear of the next failure.
 - Conformance suite: catches an adapter that answers a change of its host with an error or a gap, so an adapter of your own can fail where it passed. It takes an adapter whose methods use `this`.
 - Solid, Svelte: a provider with `start` keeps its lease when a signal changes that the scope or the activity reads.
 - Vue, Svelte: a selection follows the refs and the state that its selector reads.
