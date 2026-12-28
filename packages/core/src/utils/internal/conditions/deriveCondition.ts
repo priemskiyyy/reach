@@ -26,6 +26,7 @@ export const deriveCondition = (
 ): Condition => {
   // A throwing source is read again on every read; it is reported once, not on each.
   let failing = false;
+  let untold: ReachError | null = null;
 
   return new DerivedValue({
     sources,
@@ -43,18 +44,28 @@ export const deriveCondition = (
 
         failing = true;
 
-        const failure = new ReachError({
+        untold = new ReachError({
           code: "EVALUATION_ERROR",
           message: "A condition's evaluator or one of its sources threw.",
           cause: error,
         });
 
-        isolate(() => report(failure), reportUnhandledError);
-
         return EVALUATION_ERROR_CONDITION_STATE;
       }
     },
     isEqual: isSameConditionState,
+    tell: () => {
+      const failure = untold;
+
+      if (failure === null) {
+        return false;
+      }
+
+      untold = null;
+      isolate(() => report(failure), reportUnhandledError);
+
+      return true;
+    },
     listeners,
   }).observable;
 };

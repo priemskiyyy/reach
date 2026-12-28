@@ -8,6 +8,7 @@ import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
 import type { Activity } from "src/types/Activity";
 import type { ProbeContext } from "src/types/ProbeContext";
 import type { ProbeResult } from "src/types/ProbeResult";
+import { assertUnreachable } from "src/utils/internal/common/assertUnreachable";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { Reach } from "src/utils/Reach";
 import {
@@ -828,11 +829,17 @@ test("a source that answers at once ends a read that the return started again", 
             throw new Error("no permission");
           }
 
-          emit(
-            createObservation({
-              connection: { type: observed("wifi", "native-path") },
-            }),
-          );
+          if (answer === "at once") {
+            emit(
+              createObservation({
+                connection: { type: observed("wifi", "native-path") },
+              }),
+            );
+
+            return;
+          }
+
+          return assertUnreachable(answer);
         },
       }),
     },
@@ -1266,4 +1273,48 @@ test("T044 T117 five returns to the foreground while the source hangs are one an
 
   lease.release();
   expect(clock.pendingTimers()).toBe(0);
+});
+
+test("T115 monitoring goes on when a listener brings the application back while the background ends the first check", () => {
+  const activity = new ValueStore<Activity>("foreground");
+  const clock = createTestClock();
+  const first = createClient();
+  const monitoring = { interval: 5_000 };
+  let seconds = 0;
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    activity: activity.observable,
+    endpoints: {
+      first: { check: first.check, staleAfter: 30_000, monitoring },
+      second: {
+        check: () => {
+          seconds += 1;
+
+          return { verdict: "pass", response: "received" };
+        },
+        staleAfter: 30_000,
+        monitoring,
+      },
+    },
+  });
+
+  reach.start();
+  reach.endpoint("first").monitor();
+  reach.endpoint("second").monitor();
+  reach.diagnostics.events.subscribe(({ type }) => {
+    if (type === "check-aborted") {
+      activity.update("foreground");
+    }
+  });
+  activity.update("background");
+
+  expect(activity.get()).toBe("foreground");
+
+  const before = seconds;
+
+  clock.advance(10_000);
+
+  expect(seconds).toBeGreaterThan(before);
 });

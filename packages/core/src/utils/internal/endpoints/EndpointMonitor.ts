@@ -205,7 +205,10 @@ export class EndpointMonitor {
       return;
     }
 
+    // The change that overtook it need not be a trigger, and the interval has to come again.
     if (outcome === "overtaken") {
+      this.#scheduleInterval();
+
       return;
     }
 

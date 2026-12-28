@@ -240,3 +240,72 @@ test("a failing evaluation is reported once until it recovers", () => {
 
   expect(onError).toHaveBeenCalledTimes(2);
 });
+
+test("an onError that repairs what broke the evaluation is no error, and a later failure is told as well", () => {
+  const reported: unknown[] = [];
+
+  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((task) => {
+    try {
+      task();
+    } catch (error) {
+      reported.push(error);
+    }
+  });
+
+  const limit = new ValueStore<number | null>(1);
+  let isRepaired = false;
+
+  const condition = createCondition({
+    sources: { limit: limit.observable },
+    evaluate: ({ limit: current }) => {
+      if (current === null) {
+        throw new Error("the settings are broken");
+      }
+
+      return current > 0 ? "met" : "unmet";
+    },
+    onError: () => {
+      if (isRepaired) {
+        return;
+      }
+
+      isRepaired = true;
+      limit.update(0);
+    },
+  });
+
+  const heard: string[] = [];
+
+  condition.subscribe(() => heard.push(condition.get().status));
+  limit.update(null);
+
+  expect(heard).toEqual(["unmet"]);
+  expect(reported).toEqual([]);
+
+  limit.update(null);
+
+  expect(heard).toEqual(["unmet", "unknown"]);
+});
+
+test("an onError reads the condition that failed, and a read answers what it repaired", () => {
+  const limit = new ValueStore<number | null>(null);
+  const seen: string[] = [];
+
+  const condition = createCondition({
+    sources: { limit: limit.observable },
+    evaluate: ({ limit: current }) => {
+      if (current === null) {
+        throw new Error("the settings are broken");
+      }
+
+      return "met";
+    },
+    onError: () => {
+      seen.push(condition.get().status);
+      limit.update(1);
+    },
+  });
+
+  expect(condition.get().status).toBe("met");
+  expect(seen).toEqual(["unknown"]);
+});

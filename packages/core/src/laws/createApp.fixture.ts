@@ -16,7 +16,9 @@ import type { ObservationInput } from "src/mock/types/ObservationInput";
 import type { Activity } from "src/types/Activity";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { RuntimeLease } from "src/types/RuntimeLease";
+import { createCondition } from "src/utils/createCondition";
 import { assertUnreachable } from "src/utils/internal/common/assertUnreachable";
+import { Listeners } from "src/utils/internal/observable/Listeners";
 import { ValueStore } from "src/utils/internal/observable/ValueStore";
 import { Reach } from "src/utils/Reach";
 
@@ -37,13 +39,19 @@ const NO_PATH: ObservationInput = {
 };
 
 /**
- * One application that listens to everything Reach can tell, over a mock source and one monitored,
- * scoped endpoint. Each callback has a number, and the one that the story names does something itself.
+ * One application that listens to everything Reach can tell, over a mock source and two monitored,
+ * scoped endpoints: `api` that is checked on every trigger and answers when the story says so, and
+ * `web` that has an interval alone and answers at once. Each callback has a number, and the one that
+ * the story names does something itself.
  */
 export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
   const clock = createTestClock({ now: 1_000 });
   const mock = createMockNetwork({ initial: WIFI, open });
-  const account = new ValueStore<string | null>("ada");
+  const accountListeners = new Listeners();
+  const account = new ValueStore<string | null>("ada", accountListeners);
+
+  // A key may change without a word, and what a condition is made of may not.
+  const toldAccount = new ValueStore<string | null>("ada");
   const activity = new ValueStore<Activity>("foreground");
   const problems: string[] = [];
   const callers: Caller[] = [];
@@ -52,6 +60,8 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
   const heard: { name: string; last: unknown; get: () => unknown }[] = [];
   let callbacks = 0;
   let checks = 0;
+  let webChecks = 0;
+  let isUntold = false;
   let isDisposed = false;
   let planned: Act | null = null;
 
@@ -108,10 +118,25 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
           return probe.definition.check(context);
         },
       },
+      web: {
+        staleAfter: STALE_AFTER,
+        scope: account.observable,
+        monitoring: {
+          on: ["start"],
+          interval: INTERVAL,
+          minInterval: MIN_INTERVAL,
+        },
+        check: () => {
+          webChecks += 1;
+
+          return { verdict: "pass", response: "received" };
+        },
+      },
     },
   });
 
   const api = reach.endpoint("api");
+  const web = reach.endpoint("web");
 
   const listen = (name: string, value: ObservableValue<unknown>) => {
     const entry = { name, last: value.get(), get: value.get };
@@ -126,7 +151,22 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
   listen("state", reach.state);
   listen("status", reach.status);
   listen("endpoint", api.state);
+  listen("web", web.state);
   listen("condition", reach.condition({ internet: "online" }));
+  listen(
+    "policy",
+    createCondition({
+      sources: { account: toldAccount.observable },
+      evaluate: ({ account: name }) => {
+        if (name === null) {
+          throw new Error("a policy that was written for somebody");
+        }
+
+        return name === "ada" ? "met" : "unmet";
+      },
+      onError: handleCallback,
+    }),
+  );
   reach.diagnostics.events.subscribe(handleCallback);
 
   const wait = (
@@ -162,6 +202,18 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
     wait("ready", () => lease.ready);
   };
 
+  // It tells of a change that it kept to itself before, also when that leads back to the one it told last.
+  const tellAccount = (name: string | null) => {
+    if (name === account.get() && !isUntold) {
+      return;
+    }
+
+    isUntold = false;
+    account.set(name);
+    toldAccount.update(name);
+    accountListeners.notify();
+  };
+
   const perform = (act: Act): void => {
     const unanswered = probe.calls.find((call) => !call.settled());
 
@@ -178,7 +230,18 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
         ?.controller.abort();
     } else if (act === "monitor") {
       if (!isDisposed) {
-        monitors.push(api.monitor());
+        const releases = [api.monitor()];
+
+        monitors.push(() => {
+          for (const release of releases) {
+            release();
+          }
+        });
+
+        // A callback inside of the first may have ended everything.
+        if (!isDisposed) {
+          releases.push(web.monitor());
+        }
       }
     } else if (act === "stop monitoring") {
       monitors.shift()?.();
@@ -187,9 +250,12 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
     } else if (act === "refresh") {
       wait("refresh", (signal) => reach.refresh({ signal }));
     } else if (act === "sign in") {
-      account.update(account.get() === "bob" ? "ada" : "bob");
+      tellAccount(account.get() === "bob" ? "ada" : "bob");
+    } else if (act === "sign in untold") {
+      isUntold = true;
+      account.set(account.get() === "bob" ? "ada" : "bob");
     } else if (act === "sign out") {
-      account.update(null);
+      tellAccount(null);
     } else if (act === "to the background") {
       activity.update("background");
     } else if (act === "to the foreground") {
@@ -258,6 +324,9 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
     source: mock.stats,
     callbacks: () => callbacks,
     checks: () => checks,
+    webChecks: () => webChecks,
+    /** Whether the account has changed and its source has told nobody yet. */
+    isUntold: () => isUntold,
     isDisposed: () => isDisposed,
     /** The next callback, whichever it is, does this. */
     plan: (act: Act) => {

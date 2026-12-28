@@ -666,3 +666,67 @@ test("T128 signing out offers monitoring nothing to check", async () => {
   expect(probe.calls).toHaveLength(0);
   expect(reach.diagnostics.get().counters.skippedChecks).toBe(0);
 });
+
+test("T130 a check is never sent for a key that a listener of its start replaced, also from a scope that tells nobody", () => {
+  const { reach, probe, scope, api } = createScopedReach("ada");
+
+  reach.start();
+  reach.diagnostics.events.subscribe(({ type }) => {
+    if (type === "check-started") {
+      scope.set("bob");
+    }
+  });
+  api.check().catch(() => {});
+
+  expect(probe.calls).toHaveLength(0);
+  expect(api.state.get().checking).toBe(false);
+  expect(reach.diagnostics.get().checks).toEqual({
+    outstanding: 0,
+    detached: 0,
+  });
+});
+
+test("an interval goes on after a check whose key a listener changed before it was sent", async () => {
+  const account = new ValueStore<string | null>("ada");
+  const clock = createTestClock();
+
+  const probe = createMockEndpoint({
+    staleAfter: 30_000,
+    scope: account.observable,
+    monitoring: {
+      on: ["start"],
+      interval: 5_000,
+      allowWithoutActivity: true,
+    },
+  });
+
+  const reach = new Reach({
+    adapter: createMockNetwork({ initial: CONNECTED_WIFI }).adapter,
+    clock,
+    endpoints: { api: probe.definition },
+  });
+
+  const api = reach.endpoint("api");
+
+  api.monitor();
+  reach.start();
+  probe.pass();
+  await settle();
+
+  api.state.subscribe(() => {
+    if (api.state.get().scope === "unavailable") {
+      account.update("a guest");
+    }
+  });
+  account.set(null);
+  clock.advance(5_000);
+
+  expect(probe.calls).toHaveLength(1);
+
+  clock.advance(5_000);
+
+  expect(probe.calls.map(({ context }) => context.scope)).toEqual([
+    "ada",
+    "a guest",
+  ]);
+});
