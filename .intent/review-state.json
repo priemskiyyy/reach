@@ -2924,14 +2924,16 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "491bd29c612f7c20db30256721af5d3441e764f342a3b7d4298339017cc04a6c",
+      "fingerprint": "cce2135a2591f70e983bbffdee05bb39d37e7e7f2f227d98b5520209c9545126",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "9f4af1f1239977d9126bb65252f79a9273f3685353203b169e916fd4638e9edb"
+        "packages/core/src/utils/monitoring.test.ts": "bbb21160fefaf0b5f40e363d0402b0351cd5c99a539900d2da32703c7f645a46"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
+      "head": "f28c85078280e65361f0c0dbba32bcea123de289",
       "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
-      "evidence": ["Changed: packages/core/src/utils/monitoring.test.ts"]
+      "reason": "Only a test changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/monitoring.test.ts at f28c85078280e65361f0c0dbba32bcea123de289"
+      ]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
       "fingerprint": "81673e9b95b5d8570f137988ce2a35ebe714f4747420ecb6b8fa688daa004575",
