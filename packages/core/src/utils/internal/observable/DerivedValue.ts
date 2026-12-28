@@ -10,6 +10,8 @@ type DerivedValueOptions<TValue> = {
   compute: () => TValue;
   /** Keeps the previous value's identity when the next one is equal to it. */
   isEqual?: (previous: TValue, next: TValue) => boolean;
+  /** Tells what a read came upon, and answers whether there was anything to tell. */
+  tell?: () => boolean;
   /** Where the derived value's own listeners are registered, and their errors reported. */
   listeners?: Listeners;
 };
@@ -43,6 +45,7 @@ export class DerivedValue<TValue> {
   #sources: ObservableValue<unknown>[];
   #compute: () => TValue;
   #isEqual: (previous: TValue, next: TValue) => boolean;
+  #tell: () => boolean;
   #cache: Cache<TValue> | null = null;
   #reading = false;
   #listeners: Listeners;
@@ -53,29 +56,21 @@ export class DerivedValue<TValue> {
     sources,
     compute,
     isEqual = Object.is,
+    tell = () => false,
     listeners = new Listeners(),
   }: DerivedValueOptions<TValue>) {
     this.#sources = [...new Set(sources)];
     this.#compute = compute;
     this.#isEqual = isEqual;
+    this.#tell = tell;
     this.#listeners = listeners;
   }
 
+  // Told once the read is over: who hears it may read this value itself, or change a source.
   get = (): TValue => {
-    if (this.#reading) {
-      throw new ReachError({
-        code: "EVALUATION_ERROR",
-        message: "A derived value depends on itself.",
-      });
-    }
+    const value = this.#readOnce();
 
-    this.#reading = true;
-
-    try {
-      return this.#read();
-    } finally {
-      this.#reading = false;
-    }
+    return this.#tell() ? this.#readOnce() : value;
   };
 
   subscribe = (listener: () => void) => {
@@ -101,6 +96,23 @@ export class DerivedValue<TValue> {
     get: this.get,
     subscribe: this.subscribe,
   });
+
+  #readOnce() {
+    if (this.#reading) {
+      throw new ReachError({
+        code: "EVALUATION_ERROR",
+        message: "A derived value depends on itself.",
+      });
+    }
+
+    this.#reading = true;
+
+    try {
+      return this.#read();
+    } finally {
+      this.#reading = false;
+    }
+  }
 
   #read() {
     const inputs = readInputs(this.#sources);
@@ -153,14 +165,25 @@ export class DerivedValue<TValue> {
   }
 
   #handleSourceChange = () => {
-    const value = this.get();
+    const value = this.#readOnce();
     const announced = this.#announced;
 
     if (announced !== null && Object.is(announced.value, value)) {
+      this.#tell();
+
       return;
     }
 
-    this.#announced = { value };
+    const next = { value };
+
+    this.#announced = next;
+    this.#tell();
+
+    // Who was told has changed a source, and the listeners have heard the newer value.
+    if (this.#announced !== next) {
+      return;
+    }
+
     this.#listeners.notify();
   };
 }
