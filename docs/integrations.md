@@ -8,31 +8,26 @@ A condition is an `ObservableValue` of `{ status, reasons }`, a `get` and a `sub
 
 ## Pulse: the activity source
 
-Pulse knows whether the app is in the foreground. Reach needs exactly that to gate automatic checks, and nothing more:
+Pulse knows whether the app is in the foreground. Reach needs exactly that to gate automatic checks, and takes the state of a Pulse as it is:
 
 ```ts
 import { Pulse } from "@priemskiyyy/pulse";
-import { browser as pageLifecycle } from "@priemskiyyy/pulse/browser";
+import { browser as page } from "@priemskiyyy/pulse/browser";
 import { Reach } from "@priemskiyyy/reach";
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 
-const pulse = new Pulse({ adapter: pageLifecycle() });
-
-// Only the phase: whether the user is interacting says nothing about the network.
-const activity: ObservableValue<Activity> = {
-  get: () => pulse.state.get().phase,
-  subscribe: pulse.state.subscribe,
-};
+const pulse = new Pulse({ adapter: page() });
 
 pulse.start();
 
-const network = new Reach({ adapter: browser(), activity });
+const network = new Reach({ adapter: browser(), activity: pulse.state });
 
 network.start();
 ```
 
-Pulse's `phase` is `foreground`, `background` or `unknown`, the same three values as Reach's activity, and Pulse's `unknown` stays unknown here too. In React Native, give Pulse its React Native adapter and nothing else changes.
+Reach reads only the `phase`: `foreground`, `background` or `unknown`. Whether the user is interacting says nothing about the network, so a change of the `interaction` alone does nothing. In React Native, give Pulse [its React Native adapter](react-native.md#pulse-as-the-activity-source) and nothing else changes.
+
+Reach does not depend on Pulse. `activity` is typed by its shape, and any observable whose value has such a `phase` fits.
 
 ## Silo: a preference is policy
 

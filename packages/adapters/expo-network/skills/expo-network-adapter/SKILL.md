@@ -31,7 +31,7 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 
 ## Rules
 
-- Pass the `expo-network` namespace, `Platform.OS` and an `AppState` activity source (see Setup).
+- Pass the `expo-network` namespace, `Platform.OS` and the state of a Pulse as the activity source (see Setup).
 - Decide from conditions and your endpoint, never from `useNetworkState` beside the Reach (see Decide on the platform's own evidence).
 - Never gate a feature on cost facts; on Android, use `netInfo()` when a feature needs metering (see What each platform reports).
 - Require `{ internet: "online" }` only for Android's validated answer, and check your endpoint on iOS (see Decide on the platform's own evidence).
@@ -40,18 +40,31 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 ## Setup
 
 ```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
+
+export const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+
+pulse.start();
+```
+
+```ts
 // src/network.ts
 import { Reach } from "@priemskiyyy/reach";
 import { expoNetwork } from "@priemskiyyy/reach-expo-network";
 import { http } from "@priemskiyyy/reach-http";
 import * as Network from "expo-network";
 import { Platform } from "react-native";
-import { appActivity } from "src/appActivity";
 import { client } from "src/client";
+import { pulse } from "src/pulse";
 
 export const network = new Reach({
   adapter: expoNetwork({ sdk: Network, platform: Platform.OS }),
-  activity: appActivity,
+  activity: pulse.state,
   endpoints: {
     api: http({
       request: ({ signal }) => client.health.get({ signal }),
@@ -64,7 +77,7 @@ export const network = new Reach({
 network.start();
 ```
 
-- `sdk` is the module namespace, and `platform` is `Platform.OS`. `src/appActivity.ts` is the `AppState` activity source from reach-runtime's activity reference.
+- `sdk` is the module namespace, and `platform` is `Platform.OS`. The Pulse, from the package `@priemskiyyy/pulse`, reads React Native's `AppState`; see reach-runtime's activity reference.
 - Only `ios` and `android` are mapped. Anywhere else, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`. Use `browser()` from `@priemskiyyy/reach-browser` for a web build.
 - The adapter never calls the IP address or airplane mode helpers.
 - The mapping was read from the sources of `expo-network` 58.0.1 and is tested against a fake modeled on them. The adapter has not been run on a device, emulator or simulator, so check the behavior your feature depends on, on your own devices, before relying on it.
@@ -248,7 +261,7 @@ A refresh is a read, and an iOS `NONE` read is ambiguous. Wait for the live even
 ## Completion
 
 - Read `package.json`. The project is on Expo SDK 58 with `expo-network` 58.0.1 or later. If it is on SDK 57, switch to `@priemskiyyy/reach-netinfo`.
-- Read `src/network.ts`. The Reach uses `expoNetwork({ sdk: Network, platform: Platform.OS })` with an `AppState` activity source. If the activity source is missing, add it from reach-runtime's activity reference.
+- Read `src/network.ts`. The Reach uses `expoNetwork({ sdk: Network, platform: Platform.OS })` with `activity: pulse.state`. If the activity source is missing, add it from reach-runtime's activity reference.
 - Search for `useNetworkState`, `getNetworkStateAsync` and `isInternetReachable`. None is read beside the Reach. If one is, replace it with a condition.
 - No feature requires metered, expensive, constrained or, on iOS, internet without an explicit `unknown` choice. If one does, map `unknown` or check the endpoint.
 - Run the feature on a real iPhone and a real Android phone, online and offline. If it behaves differently from this skill, trust the device and report the difference.

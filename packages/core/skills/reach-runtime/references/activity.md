@@ -1,6 +1,6 @@
 # Activity sources
 
-`activity` is an observable of the app's lifecycle phase: `foreground`, `background` or `unknown`. Reach reads it while the runtime runs. The value at adoption is the baseline, and only a later change to `foreground` is a return.
+`activity` is an observable of `{ phase }`, the app's lifecycle phase: `foreground`, `background` or `unknown`. Pass the state of a Pulse from `@priemskiyyy/pulse`: `activity: pulse.state`. Reach reads it while the runtime runs, and only the `phase`. The value at adoption is the baseline, and only a later change to `foreground` is a return.
 
 With an activity source:
 
@@ -13,73 +13,48 @@ Until the read after a return answers, facts stay `current` with the values they
 ## On the web
 
 ```ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser as page } from "@priemskiyyy/pulse/browser";
 import { Reach } from "@priemskiyyy/reach";
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 
-const pageActivity = {
-  get: () =>
-    document.visibilityState === "visible" ? "foreground" : "background",
-  subscribe: (listener) => {
-    document.addEventListener("visibilitychange", listener);
+const pulse = new Pulse({ adapter: page() });
 
-    return () => {
-      document.removeEventListener("visibilitychange", listener);
-    };
-  },
-} satisfies ObservableValue<Activity>;
+pulse.start();
 
 export const network = new Reach({
   adapter: browser(),
-  activity: pageActivity,
+  activity: pulse.state,
 });
 ```
 
-Reach reads `activity` once the runtime runs, which on a server includes a runtime over the unavailable browser source. There a `get` that throws counts as `unknown` and a `subscribe` that throws is reported as a listener error, so start the Reach on the client only.
+On a server the Pulse finds no page, and its phase stays `unknown`.
 
 ## In React Native
 
 ```ts
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
-import { AppState } from "react-native";
-import type { AppStateStatus } from "react-native";
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
 
-const ACTIVITIES = {
-  active: "foreground",
-  background: "background",
-  inactive: "background",
-  extension: "background",
-  unknown: "unknown",
-} satisfies Record<AppStateStatus, Activity>;
+export const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
 
-// React Native types the current state as a plain string from 0.87, and a later release can add a status.
-const isStatus = (state: string): state is AppStateStatus =>
-  Object.prototype.hasOwnProperty.call(ACTIVITIES, state);
-
-const readActivity = (state: string | null | undefined): Activity => {
-  if (state === null || state === undefined || !isStatus(state)) {
-    return "unknown";
-  }
-
-  return ACTIVITIES[state];
-};
-
-export const appActivity = {
-  get: () => readActivity(AppState.currentState),
-  subscribe: (listener) => {
-    const subscription = AppState.addEventListener("change", listener);
-
-    return () => {
-      subscription.remove();
-    };
-  },
-} satisfies ObservableValue<Activity>;
+pulse.start();
 ```
 
-Pass `activity: appActivity` to the Reach beside `netInfo()` or `expoNetwork()`. Reach's foreground is eligibility for automatic checks, not a promise that the OS keeps the app running; background work belongs to a background task library.
+Pass `activity: pulse.state` to the Reach beside `netInfo()` or `expoNetwork()`. In a React Native for Web build, give the Pulse its `browser()` adapter: the React Native one is unavailable there, and automatic checks would wait for ever. On iOS, a system dialog or the control center makes the app `inactive`, which is still the `foreground` of a Pulse: it pauses nothing and is no return. Reach's foreground is eligibility for automatic checks, not a promise that the OS keeps the app running; background work belongs to a background task library.
+
+## A source of your own
+
+Any `{ get, subscribe }` whose `get` answers an object with a `phase` fits, such as a fake in a test. Reach compares the phase, so `get` may answer a new object each time. A `get` that throws counts as `unknown`, and a `subscribe` that throws is reported as a listener error.
 
 ## Mistakes
 
+- **Starting the Pulse late, or never.** Until `pulse.start()` the phase is `unknown`, which holds every automatic check. Start it before the Reach, because the first `foreground` after that is a return.
+- **Passing the Pulse, or its phase.** `activity` takes `pulse.state`. A source of a bare `"foreground"` text, as in Reach 0.1, does not compile.
 - **Reporting user idleness as background.** Whether the user is interacting says nothing about the network. Report the app's lifecycle phase only, and keep `unknown` when the platform cannot say.
 - **An `interval` without activity.** It fails at construction. Pass an activity source, or set `allowWithoutActivity: true` when polling in the background is acceptable.
 - **A `subscribe` that never removes its listener.** Reach calls the returned function when the runtime stops; it must remove exactly the listener it added.

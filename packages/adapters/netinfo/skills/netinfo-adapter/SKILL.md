@@ -32,7 +32,7 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 
 ## Rules
 
-- Pass NetInfo's module, `Platform.OS` and an `AppState` activity source (see Setup).
+- Pass NetInfo's module, `Platform.OS` and the state of a Pulse as the activity source (see Setup).
 - Decide from conditions, never from `useNetInfo` or NetInfo listeners beside the Reach (see Decide from conditions, not from NetInfo).
 - Read `isInternetReachable: false` as unknown, never as offline (see What NetInfo's answers become).
 - Map unknown explicitly for metering and low data mode in every feature (see Decide from conditions, not from NetInfo).
@@ -42,20 +42,33 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 ## Setup
 
 ```ts
+// src/pulse.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { reactNative } from "@priemskiyyy/pulse/react-native";
+import { AppState, Platform } from "react-native";
+
+export const pulse = new Pulse({
+  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+});
+
+pulse.start();
+```
+
+```ts
 // src/network.ts
 import { Reach } from "@priemskiyyy/reach";
 import { netInfo } from "@priemskiyyy/reach-netinfo";
 import NetInfo from "@react-native-community/netinfo";
 import { Platform } from "react-native";
-import { appActivity } from "src/appActivity";
+import { pulse } from "src/pulse";
 
 export const network = new Reach({
   adapter: netInfo({ sdk: NetInfo, platform: Platform.OS }),
-  activity: appActivity,
+  activity: pulse.state,
 });
 ```
 
-`src/appActivity.ts` is the `AppState` activity source from reach-runtime's activity reference, so endpoint checks follow the app's foreground. Start the Reach in the entry file, after any `NetInfo.configure` (see Configure and refresh NetInfo).
+The Pulse reads React Native's `AppState`, so endpoint checks follow the app's foreground. It is a package of its own, `@priemskiyyy/pulse`; see reach-runtime's activity reference. Start the Reach in the entry file, after any `NetInfo.configure` (see Configure and refresh NetInfo).
 
 | Option     | Default    | Means                                                                               |
 | ---------- | ---------- | ----------------------------------------------------------------------------------- |
@@ -302,12 +315,12 @@ import { http } from "@priemskiyyy/reach-http";
 import { netInfo } from "@priemskiyyy/reach-netinfo";
 import NetInfo from "@react-native-community/netinfo";
 import { Platform } from "react-native";
-import { appActivity } from "src/appActivity";
 import { client } from "src/client";
+import { pulse } from "src/pulse";
 
 export const network = new Reach({
   adapter: netInfo({ sdk: NetInfo, platform: Platform.OS }),
-  activity: appActivity,
+  activity: pulse.state,
   endpoints: {
     api: http({
       request: ({ signal }) => client.health.get({ signal }),
@@ -318,7 +331,7 @@ export const network = new Reach({
 });
 ```
 
-Without `activity`, Reach treats the app as always in the foreground. A network change in the background still triggers monitored checks, and a return to the foreground is not a gap. An `interval` or the `foreground` trigger throws `INVALID_CONFIGURATION` at construction. Source: docs/react-native.md#appstate-as-the-activity-source.
+Without `activity`, Reach treats the app as always in the foreground. A network change in the background still triggers monitored checks, and a return to the foreground is not a gap. An `interval` or the `foreground` trigger throws `INVALID_CONFIGURATION` at construction. Source: docs/react-native.md#pulse-as-the-activity-source.
 
 ### MEDIUM: Expecting `internet: "ignore"` to stop NetInfo's requests
 
@@ -330,7 +343,7 @@ It changes what Reach reads, not what NetInfo does. Turn NetInfo's reachability 
 
 ## Completion
 
-- Read `src/network.ts`. The Reach uses `netInfo({ sdk: NetInfo, platform: Platform.OS })` with an `AppState` activity source, and the browser adapter on a web build. If the activity source is missing, add it from reach-runtime's activity reference.
+- Read `src/network.ts`. The Reach uses `netInfo({ sdk: NetInfo, platform: Platform.OS })` with `activity: pulse.state`, and the browser adapter on a web build. If the activity source is missing, add it from reach-runtime's activity reference.
 - Search for `useNetInfo`, `NetInfo.fetch` and `isInternetReachable`. None is read beside the Reach. If one is, replace it with a condition.
 - Each feature that depends on metering or low data mode maps `unknown` explicitly. If one tests `=== "met"` alone, give it a table and a user exit.
 - `NetInfo.configure` runs before `network.start()`. If it runs later, move it, or restart the runtime after it.

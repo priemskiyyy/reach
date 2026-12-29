@@ -25,7 +25,7 @@ The React example runs a simulated phone and the API inside the page, with real 
 
 ## The Expo app
 
-The Expo example reads the real phone through NetInfo and checks a fixture server over HTTP, with `AppState` as the activity source. On the web, NetInfo is unavailable, so every fact is unsupported and the app says so instead of failing.
+The Expo example reads the real phone through NetInfo and checks a fixture server over HTTP, with a Pulse over `AppState` as the activity source. On the web, NetInfo is unavailable, so every fact is unsupported and the app says so instead of failing.
 
 ## Where the code is
 

@@ -386,7 +386,7 @@ skills:
         status: active
       - mistake: "Omitting the activity source"
         mechanism: "Without `activity`, Reach treats the app as always in the foreground: a network change in the background still triggers monitored checks, a return to the foreground is not a gap, and an `interval` or the `foreground` trigger throws `INVALID_CONFIGURATION` at construction. Pass the `AppState` activity source from reach-runtime's activity reference."
-        source: "docs/react-native.md#appstate-as-the-activity-source"
+        source: "docs/react-native.md#pulse-as-the-activity-source"
         priority: HIGH
         status: active
       - mistake: 'Expecting `internet: "ignore"` to stop NetInfo''s requests'
@@ -700,7 +700,7 @@ cross_references:
     reason: On the web, an endpoint is the only evidence that a service is reachable.
   - from: netinfo-adapter
     to: reach-runtime
-    reason: The AppState activity source lives in reach-runtime's activity reference.
+    reason: The Pulse as the activity source is explained in reach-runtime's activity reference.
   - from: expo-network-adapter
     to: netinfo-adapter
     reason: NetInfo covers Expo SDK 57 and metering on Android.

@@ -7,26 +7,19 @@ description: "Monitoring in Reach: demand that checks an endpoint on start, netw
 Nothing checks an endpoint unless something asks. `check()` asks once. `monitor()` asks for as long as you hold it, and the endpoint's `monitoring` policy says when to check:
 
 ```ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser as page } from "@priemskiyyy/pulse/browser";
 import { Reach } from "@priemskiyyy/reach";
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 import { http } from "@priemskiyyy/reach-http";
 
-const activity = {
-  get: () =>
-    document.visibilityState === "visible" ? "foreground" : "background",
-  subscribe: (listener) => {
-    document.addEventListener("visibilitychange", listener);
+const pulse = new Pulse({ adapter: page() });
 
-    return () => {
-      document.removeEventListener("visibilitychange", listener);
-    };
-  },
-} satisfies ObservableValue<Activity>;
+pulse.start();
 
 const network = new Reach({
   adapter: browser(),
-  activity,
+  activity: pulse.state,
   endpoints: {
     api: http({
       request: ({ signal }) => client.health.get({ signal }),

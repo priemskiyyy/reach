@@ -222,32 +222,25 @@ export const confirmNetwork = async () => {
 Use this when endpoints are monitored, or when a return to the app must not trust old results.
 
 ```ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser as page } from "@priemskiyyy/pulse/browser";
 import { Reach } from "@priemskiyyy/reach";
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 
-const pageActivity = {
-  get: () =>
-    document.visibilityState === "visible" ? "foreground" : "background",
-  subscribe: (listener) => {
-    document.addEventListener("visibilitychange", listener);
+const pulse = new Pulse({ adapter: page() });
 
-    return () => {
-      document.removeEventListener("visibilitychange", listener);
-    };
-  },
-} satisfies ObservableValue<Activity>;
+pulse.start();
 
 export const network = new Reach({
   adapter: browser(),
-  activity: pageActivity,
+  activity: pulse.state,
 });
 ```
 
 - With `activity`, automatic endpoint checks run only in the foreground.
 - A return to the foreground counts as a gap: the generation advances, every older endpoint result ends, the source is read again, and endpoints monitored with the `foreground` trigger check once, and once more when that read finds another network.
 
-Read [activity sources](references/activity.md) before passing one: it has the React Native `AppState` version and the mistakes a source must avoid.
+Read [activity sources](references/activity.md) before passing one: it has the React Native version and the mistakes a source must avoid.
 
 ### Dispose only when the application ends
 

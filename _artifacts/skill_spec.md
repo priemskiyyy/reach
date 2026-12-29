@@ -122,14 +122,14 @@ Reach keeps one application-owned model of network evidence: what a source repor
 
 ### netinfo-adapter (6 failure modes)
 
-| #   | Mistake                                                   | Priority | Source                                               |
-| --- | --------------------------------------------------------- | -------- | ---------------------------------------------------- |
-| 1   | Treating a false reachability as offline                  | CRITICAL | src/utils/readNetInfoInternet.ts                     |
-| 2   | Reading NetInfo beside Reach                              | HIGH     | docs/adapters.md#what-the-table-means-for-you        |
-| 3   | Expecting metering on iOS                                 | HIGH     | src/utils/getNetInfoCapabilities.ts                  |
-| 4   | Omitting the activity source                              | HIGH     | docs/react-native.md#appstate-as-the-activity-source |
-| 5   | Expecting `internet: "ignore"` to stop NetInfo's requests | MEDIUM   | packages/adapters/netinfo/README.md#options          |
-| 6   | Requiring low data mode                                   | MEDIUM   | src/utils/readNetInfoObservation.ts                  |
+| #   | Mistake                                                   | Priority | Source                                            |
+| --- | --------------------------------------------------------- | -------- | ------------------------------------------------- |
+| 1   | Treating a false reachability as offline                  | CRITICAL | src/utils/readNetInfoInternet.ts                  |
+| 2   | Reading NetInfo beside Reach                              | HIGH     | docs/adapters.md#what-the-table-means-for-you     |
+| 3   | Expecting metering on iOS                                 | HIGH     | src/utils/getNetInfoCapabilities.ts               |
+| 4   | Omitting the activity source                              | HIGH     | docs/react-native.md#pulse-as-the-activity-source |
+| 5   | Expecting `internet: "ignore"` to stop NetInfo's requests | MEDIUM   | packages/adapters/netinfo/README.md#options       |
+| 6   | Requiring low data mode                                   | MEDIUM   | src/utils/readNetInfoObservation.ts               |
 
 ### expo-network-adapter (5 failure modes)
 
@@ -212,7 +212,7 @@ Reach keeps one application-owned model of network evidence: what a source repor
 | endpoint-checks       | http-endpoint   | Most endpoints are defined with `http()`, whose request must reject on unhealthy answers.                      |
 | network-conditions    | endpoint-checks | An endpoint's `available` condition is unknown until something checks it.                                      |
 | browser-adapter       | endpoint-checks | On the web, an endpoint is the only evidence that a service is reachable.                                      |
-| netinfo-adapter       | reach-runtime   | The `AppState` activity source lives in reach-runtime's activity reference.                                    |
+| netinfo-adapter       | reach-runtime   | The Pulse as the activity source is explained in reach-runtime's activity reference.                           |
 | expo-network-adapter  | netinfo-adapter | NetInfo covers Expo SDK 57 and metering on Android.                                                            |
 | write-adapter         | test-network    | The conformance suite proves the adapter; the mock network tests the application.                              |
 | test-network          | react-reach     | Component tests render the binding's provider over a Reach built on the mock network.                          |
@@ -244,11 +244,11 @@ Reach keeps one application-owned model of network evidence: what a source repor
 
 ## Composition Opportunities
 
-| Library                 | Integration points                                            | Composition skill needed?                         |
-| ----------------------- | ------------------------------------------------------------- | ------------------------------------------------- |
-| TanStack Query          | `onlineManager.setEventListener` with `toOnlineEventListener` | yes, tanstack-query-online                        |
-| React Native `AppState` | the activity source                                           | no, covered by reach-runtime's activity reference |
-| Your HTTP client        | `http({ request })`                                           | no, covered by http-endpoint                      |
+| Library          | Integration points                                            | Composition skill needed?                         |
+| ---------------- | ------------------------------------------------------------- | ------------------------------------------------- |
+| TanStack Query   | `onlineManager.setEventListener` with `toOnlineEventListener` | yes, tanstack-query-online                        |
+| Pulse            | the activity source                                           | no, covered by reach-runtime's activity reference |
+| Your HTTP client | `http({ request })`                                           | no, covered by http-endpoint                      |
 
 ## Coverage and batch history
 

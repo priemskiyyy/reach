@@ -1,5 +1,13 @@
 # Changelog
 
+## @priemskiyyy/reach - Unreleased
+
+- **Breaking:** `activity` takes the state of a Pulse as it is, `activity: pulse.state`. The type `Activity` is now an object, `{ phase: "foreground" | "background" | "unknown" }`, and no longer the bare text.
+
+  To change over, delete your mapping of `AppState` or of the page's visibility, install `@priemskiyyy/pulse`, and start a Pulse before the Reach. The docs show it [for React Native](docs/react-native.md#pulse-as-the-activity-source) and [for the web](docs/integrations.md#pulse-the-activity-source). To keep a source of your own, let its `get` answer `{ phase }`.
+
+  One thing is different from the mapping of `AppState` that the docs had: `inactive` on iOS, such as a system dialog or the control center, is now the foreground. It no longer pauses automatic checks, and the end of it is no return that ends older results.
+
 ## @priemskiyyy/reach 0.1.1 - 2026-12-29
 
 - `refresh()` answers `updated` or `unchanged` when a newer report says the same as the refresh, and `superseded` only when it says something else. With NetInfo, which tells its listeners what a refresh read, it was always `superseded`.
