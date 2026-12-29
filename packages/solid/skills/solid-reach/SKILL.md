@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: solid
   library: "@priemskiyyy/reach-solid"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/index.ts
   - src/context/ReachProvider.ts

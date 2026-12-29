@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: vue
   library: "@priemskiyyy/reach-vue"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/index.ts
   - src/context/ReachProvider.ts

@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach agents to build an http() endpoint whose request rejects on every answer that is not healthy, passes the signal on, keeps preparation out of the request, and whose test is a pure, typed reading of parsed data."
   type: core
   library: "@priemskiyyy/reach-http"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/http.ts
   - src/types/HttpEndpointOptions.ts
