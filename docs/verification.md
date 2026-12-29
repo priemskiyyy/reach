@@ -27,7 +27,7 @@ Reach claims only what has been verified, and says how. Most of it is verified i
 
 The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-simulator) observed some of this once, on one emulator and one simulator. [Two phones](#run-on-two-phones) showed a part of it.
 
-- Real cellular, captive portals, a VPN and OEM battery managers.
+- Real cellular, a real captive portal, a VPN and OEM battery managers.
 - Network transitions on iOS, Low Data Mode, and whether events still arrive after a restart on iOS.
 - `@priemskiyyy/reach-expo-network`, on either platform. By reading its iOS source, its events may not come back once the last lease was released.
 - Real browser `pagehide`, `freeze` and Network Information events, and the browser adapter on a device.
@@ -38,18 +38,18 @@ The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-
 
 The specification's cases T135 to T144 cannot be proved in process. Where they stand:
 
-| Case | Scenario                                           | Status                                                                                                              |
-| ---- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| T135 | A captive portal answers with a redirect or HTML   | Simulated in the example: the client fails to parse, the check fails, nothing says portal                           |
-| T136 | Wi-Fi is associated but the internet fails         | Simulated in the example. Seen on an Android emulator with an unreachable Private DNS, see the run. Not on a device |
-| T137 | Airplane mode with Wi-Fi turned back on            | Seen on an Android emulator: Wi-Fi stayed up. Not on a physical device                                              |
-| T138 | A private API reachable only through a VPN         | Needs a device; a manual check never requires public internet evidence                                              |
-| T139 | A VPN toggles while the type stays Wi-Fi           | Needs a device; undetectable switches are a documented limit                                                        |
-| T140 | A same-type Wi-Fi switch the SDK does not show     | Needs a device; simulated in the example through `invalidate()`                                                     |
-| T141 | A service worker answers the health request        | Needs a browser; excluding the route is documented, `no-store` is not claimed to bypass it                          |
-| T142 | CORS or CSP blocks the endpoint                    | Needs a browser; a blocked request is a failed check, never a server outage                                         |
-| T143 | A native HTTP option differs from browser behavior | Needs a device                                                                                                      |
-| T144 | A native source stopped and started repeatedly     | Five lease cycles on an emulator and a simulator, see the run. Not on a physical device                             |
+| Case | Scenario                                           | Status                                                                                                                                                                               |
+| ---- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| T135 | A captive portal answers with a redirect or HTML   | Simulated in the example, and on [two phones](#an-internet-that-does-not-answer) with a server that played one: the client fails to parse, the check fails, nothing says portal      |
+| T136 | Wi-Fi is associated but the internet fails         | Simulated in the example. Seen on an Android emulator with an unreachable Private DNS, and on [two phones](#an-internet-that-does-not-answer) with a server in place of the internet |
+| T137 | Airplane mode with Wi-Fi turned back on            | Seen on an Android emulator: Wi-Fi stayed up. Not on a physical device                                                                                                               |
+| T138 | A private API reachable only through a VPN         | Needs a device; a manual check never requires public internet evidence                                                                                                               |
+| T139 | A VPN toggles while the type stays Wi-Fi           | Needs a device; undetectable switches are a documented limit                                                                                                                         |
+| T140 | A same-type Wi-Fi switch the SDK does not show     | Needs a device; simulated in the example through `invalidate()`                                                                                                                      |
+| T141 | A service worker answers the health request        | Needs a browser; excluding the route is documented, `no-store` is not claimed to bypass it                                                                                           |
+| T142 | CORS or CSP blocks the endpoint                    | Needs a browser; a blocked request is a failed check, never a server outage                                                                                                          |
+| T143 | A native HTTP option differs from browser behavior | Needs a device                                                                                                                                                                       |
+| T144 | A native source stopped and started repeatedly     | Five lease cycles on an emulator and a simulator, see the run. Not on a physical device                                                                                              |
 
 ## Run on an Android emulator and an iOS simulator
 
@@ -131,6 +131,28 @@ On 2026-12-29 the example ran on both phones as Release builds of commit `41e8d3
 | Notification Centre or the notification shade over the app for 18 s, then closed | The check of the interval came, and closing it made none                                                | The same              |
 | 19 s in the background                                                           | One check 0.8 s after the command for the home screen, which takes about a second itself, and then none | No check              |
 | Back in the app                                                                  | One check after 0.8 s, with the time of the command that opened it                                      | One check after 0.2 s |
+
+### An internet that does not answer
+
+On 2026-12-29 both phones also ran Release builds of commit `9a3b5fa` with a lab screen in place of the example's own, and with two Reaches over the same NetInfo: one with `internet: "reported"`, the default, and one with `"ignore"`. A server on the computer stood in for the internet. `NetInfo.configure` pointed `reachabilityUrl` at it, asked again 10 s after a good answer instead of 60, and on Android set `useNativeReachability: false`, so that NetInfo asked by itself there as it does on iOS. The same server answered for the endpoint.
+
+The times count from the change on the server until `reported` changed. How long it takes depends on when NetInfo asks next.
+
+| The server                          | `internet.status` becomes `unknown`, `source-ambiguous` | `online` again after the server answers |
+| ----------------------------------- | ------------------------------------------------------- | --------------------------------------- |
+| Answers 200 with a sign-in page     | iPhone 8.1 s, Galaxy 8.8 s                              | 1.3 s, 1.9 s                            |
+| Redirects to that page              | 2.3 s, 3.1 s                                            | 2.6 s, 3.3 s                            |
+| Answers 503                         | 3.7 s, 4.3 s                                            | 3.9 s, 4.7 s                            |
+| Takes the request and never answers | 19.8 s, 20.7 s                                          | 12.9 s, 13.7 s                          |
+| Is frozen with `kill -STOP`         | 14.9 s, 15.7 s                                          | At once after `kill -CONT`              |
+
+In every row, on both phones:
+
+- the connection stayed `connected` and `wifi`, in the same generation, and the internet was never `offline`;
+- `internet.status` of the Reach with `"ignore"` stayed `unsupported`;
+- the endpoint became `unavailable` at its next check.
+
+Not run on a phone: a real captive portal, a loss of Wi-Fi on the iPhone, mobile data, Android's own reachability on a Wi-Fi without internet, and whether NetInfo goes on asking when every Reach ignores the answer.
 
 ## Ten minutes with a real phone
 
