@@ -44,11 +44,15 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 ```ts
 // src/pulse.ts
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { AppState, Platform } from "react-native";
 
 export const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 
 pulse.start();
@@ -159,16 +163,18 @@ import { browser } from "@priemskiyyy/reach-browser";
 import { netInfo } from "@priemskiyyy/reach-netinfo";
 import NetInfo from "@react-native-community/netinfo";
 import { Platform } from "react-native";
+import { pulse } from "src/pulse";
 
 const adapter: NetworkAdapter<unknown> =
   Platform.OS === "web"
     ? browser()
     : netInfo({ sdk: NetInfo, platform: Platform.OS });
 
-export const network = new Reach({ adapter });
+export const network = new Reach({ adapter, activity: pulse.state });
 ```
 
 - NetInfo's web module reads the browser under other names, and the adapter is unavailable there by design.
+- The Pulse of `src/pulse.ts` chooses by platform too (see Setup). `reactNative()` alone stays `unknown` on the web without an error, and no automatic check runs.
 - The adapter type is widened to `NetworkAdapter<unknown>`, because the two adapters borrow different native objects.
 
 ### Read the NetInfo module through `network.native`

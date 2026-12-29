@@ -6,6 +6,8 @@
 
   To change over, delete your mapping of `AppState` or of the page's visibility, install `@priemskiyyy/pulse`, and start a Pulse before the Reach. The docs show it [for React Native](docs/react-native.md#pulse-as-the-activity-source) and [for the web](docs/integrations.md#pulse-the-activity-source). To keep a source of your own, let its `get` answer `{ phase }`.
 
+  In the web build of a React Native app, give the Pulse `browser()` from `@priemskiyyy/pulse/browser`: `reactNative()` stays `unknown` there without an error, and no automatic check runs.
+
   One thing is different from the mapping of `AppState` that the docs had: `inactive` on iOS, such as a system dialog or the control center, is now the foreground. It no longer pauses automatic checks, and the end of it is no return that ends older results.
 
 ## @priemskiyyy/reach-browser 0.2.0 - 2026-12-30

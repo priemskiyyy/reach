@@ -35,17 +35,21 @@ On a server the Pulse finds no page, and its phase stays `unknown`.
 ```ts
 // src/pulse.ts
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { AppState, Platform } from "react-native";
 
 export const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 
 pulse.start();
 ```
 
-Pass `activity: pulse.state` to the Reach beside `netInfo()` or `expoNetwork()`. In a React Native for Web build, give the Pulse its `browser()` adapter: the React Native one is unavailable there, and automatic checks would wait for ever. On iOS, a system dialog or the control center makes the app `inactive`, which is still the `foreground` of a Pulse: it pauses nothing and is no return. Reach's foreground is eligibility for automatic checks, not a promise that the OS keeps the app running; background work belongs to a background task library.
+Pass `activity: pulse.state` to the Reach beside `netInfo()` or `expoNetwork()`. In a React Native for Web build the Pulse needs its `browser()` adapter: the React Native one is unavailable there, and automatic checks would wait for ever. On iOS, a system dialog or the control center makes the app `inactive`, which is still the `foreground` of a Pulse: it pauses nothing and is no return. Reach's foreground is eligibility for automatic checks, not a promise that the OS keeps the app running; background work belongs to a background task library.
 
 ## A source of your own
 
