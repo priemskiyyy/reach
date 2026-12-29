@@ -19,10 +19,10 @@
       "evidence": ["packages/adapters/browser/skills/browser-adapter/SKILL.md"]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "08816af96059c7180ad47147ce3272e944931c57b958670c1426641c2fa2b520",
+      "fingerprint": "d515f7ff2c6b6db83209fd8433f162eb3229ecbf457f00ed618d83a43ad50e03",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
+        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "f8112c1981cf22ea2eab40c81dd37855618111ffd13d12bd6be21000d17470a7",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
@@ -31,13 +31,10 @@
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
-      "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
-      "evidence": [
-        "docs/react-native.md",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
       "fingerprint": "a8fa512cf6ca4880ba604aa3f88e61a3230c9fcd15818466af159c6143de5b19",
@@ -57,10 +54,10 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "6fbe0f7e2452d0b247b8f91e145e929102dcc527bfdc28ad9b65ce99d1ab7095",
+      "fingerprint": "b608596142c822c4577d3b51c4c8016ea0af297c8fac29de35f674eecea6339a",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
+        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "8b6d297d26aef75157a01d82ab2caf0823b671d100a249f862c27eee921c25e3",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
@@ -69,13 +66,10 @@
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
-      "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
-      "evidence": [
-        "docs/react-native.md",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
       "fingerprint": "8c2c2c07ac8053aafaffe0e11f0e8d8be2579586df9be94484c2c5e277f7098d",
@@ -120,13 +114,13 @@
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "c28d90f98cf04ddf060c6e1ce608d1f36ec7d20444c92f94b211c907ff4c1c8c",
+      "fingerprint": "f3264ab6421cec3329d4c66a306146a922b040ef00a6bb554c856140a1219cd6",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
-        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
+        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "packages/core/skills/reach-runtime/SKILL.md": "60c857e7a73ccae8c6f5ee93b578748951ea51950288bee3d27fe6658c3deb35",
         "packages/core/skills/reach-runtime/references/activity.md": "c68539a0911381b21cfc023bf41b0ee2e465a34c6def9c4b239de1f61793df72",
@@ -140,15 +134,10 @@
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
-      "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
-      "evidence": [
-        "docs/react-native.md",
-        "packages/core/skills/reach-runtime/SKILL.md",
-        "packages/core/skills/reach-runtime/references/activity.md",
-        "packages/core/src/types/ReachOptions.ts"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
       "fingerprint": "07d787011ea1f025a12f8870796e9ee3dae553b4dcf876813b51e2460d3e0d01",
@@ -285,7 +274,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "893f1689d77c78ea05c20a544dd3dfc27fdcfa162f17fd7d35a72fbcb8d7ae68",
+      "fingerprint": "57eb4a9995131cada56f0bc3505d14155c7484987939653c23700e37950eacbd",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9e5a39038966e01e0f1480fd267cb68cde641974b5744caf0e10748f9ee96a94",
         "_artifacts/skill_spec.md": "f3f224b1b05ef8061a30b3a195c1880f26ce02863ac8b789ba54178bc9d4a00c",
@@ -299,7 +288,7 @@
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
         "docs/monitoring.md": "3712e879ef12972e18150b107c3d53cef35454cec5c30c7853eb458101bb4982",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
-        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
+        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
@@ -404,34 +393,20 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
-      "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
-      "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "docs/monitoring.md",
-        "docs/react-native.md",
-        "packages/adapters/browser/skills/browser-adapter/SKILL.md",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md",
-        "packages/core/skills/endpoint-checks/SKILL.md",
-        "packages/core/skills/reach-runtime/SKILL.md",
-        "packages/core/skills/reach-runtime/references/activity.md",
-        "packages/core/src/types/ReachOptions.ts"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["docs/react-native.md"]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "5efdc56015aa6c7ab56fbb242ced71d37da72ac579d47c62fc37770828db2c76",
+      "fingerprint": "62f35d508e0484a233b9673bbd5e779057e0d359718219554e76bf60b5abb76c",
       "snapshot": {
-        "CONTRIBUTING.md": "a52910f6322321616c634cf6b725a4095607b4f965d2e0aa2311f3ad6e87fd3b"
+        "CONTRIBUTING.md": "57c63a1a36d5ac9833b80a6bd99ccbf3793b476e859c2d5fd902ca145644b87a"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
-      "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
-      "evidence": [
-        "Changed: CONTRIBUTING.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "updated",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "evidence": ["CONTRIBUTING.md"]
     },
     "source:.github/workflows/docs.test.yml": {
       "fingerprint": "77f16d9aac15e4e7133c85c330b5c6d44a55c9075584b16138eabeda4d289cda",
@@ -600,16 +575,14 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "a24b91e9f939ea7349190014a5a2b16325cb31c601e61fe2df8eba35093d50de",
+      "fingerprint": "305e7bfa8483b8bfd91f9053256d70ae3d42becb28ec8218dd8901525d20051d",
       "snapshot": {
-        "README.md": "ededd05693721b49bef1f4b8d6c45182d39e9cc41c594f3cee619ccd68de8500"
+        "README.md": "9093326424e9881344512b08081f36088a4feed77ddae403897a774d6e1f15e7"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
-      "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
-      "evidence": [
-        "Changed: README.md at 3db081b7b6abbfc031264176069fc60532aee64b"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "updated",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "evidence": ["README.md"]
     },
     "source:RELEASING.md": {
       "fingerprint": "e7bdc683771c7a219f61d5ff074619766ef0c5494370cdbcbbcb58dd67a4f086",
@@ -624,16 +597,14 @@
       ]
     },
     "source:docs/decisions.md": {
-      "fingerprint": "13a5d97015aff71d4c34a2c43d8d04bcbc098d58b73b29ec5f5ea0db5f455f32",
+      "fingerprint": "ab584fb326ab84c9471bb31bf1d5436e45e44458d2b136e1050450c07e3628df",
       "snapshot": {
-        "docs/decisions.md": "a59c2042007cababc2f8dde000cc850d8c7e26274474f8bcf73bb6718c3bf5d4"
+        "docs/decisions.md": "5d062b9b6ab0150bfa94755753c9b276ae50e29dcdb4ec8bf0e2125da65c1e1b"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
-      "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
-      "evidence": [
-        "Changed: docs/decisions.md at 3db081b7b6abbfc031264176069fc60532aee64b"
-      ]
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "updated",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "evidence": ["docs/decisions.md"]
     },
     "source:docs/tsconfig.json": {
       "fingerprint": "85d1635e5ce6ac67e33f0326fc05fbcfc12dc367a9ef970a629d8c859569aefe",
@@ -648,13 +619,13 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "f6196d7f3b94e46867f9c8ac32d1b2ab611a7b36ab12a52ba95025aa3c6b2dc0",
+      "fingerprint": "a8642ae053a54bfa9f41a77ea35782a86905c8e86eeb2b1dd721c75bdd9824d8",
       "snapshot": {
-        "docs/verification.md": "cbb258798dfc50f2333e794bc46672a7f1b5a27ec02b554d3b55d450393c4726"
+        "docs/verification.md": "792705c1c3a6b030f27a4b16983d02a0b49a6ba95d89f55c88fe5c1035fa16d4"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
       "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
       "evidence": ["docs/verification.md"]
     },
     "source:eslint.config.js": {
@@ -4050,13 +4021,13 @@
       "evidence": ["docs/integrations.md"]
     },
     "source:examples/expo/README.md": {
-      "fingerprint": "a3584b396e6ecde9663966c7093419c8e06f42421568af944fc1e257b7f7d30b",
+      "fingerprint": "c99be513bd5371ba606c4566ae339148c96ec6fea00b8cf3e766c212f8020e85",
       "snapshot": {
-        "examples/expo/README.md": "267091211bb3d5bab520a4d8ea537c3d42eb5010643d30eab8cd544026de2a18"
+        "examples/expo/README.md": "7f07620a397b0838fa9c16c6a73fac2b9ee994ed046b2362e70f8e34285c6442"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
       "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
       "evidence": ["examples/expo/README.md"]
     },
     "source:examples/expo/src/network/pulse.ts": {
@@ -4158,6 +4129,16 @@
       "outcome": "updated",
       "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": ["scripts/verify-lint-rules.mjs"]
+    },
+    "source:examples/README.md": {
+      "fingerprint": "4076142f9a0b890c973ce2745aa704245b9d13140e9f08c90ea86e1226871a9a",
+      "snapshot": {
+        "examples/README.md": "a4d17eb5f5620c7f8916f3f8b5167039152d99e374e2bb092172f6bcfc52d1b3"
+      },
+      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "outcome": "updated",
+      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "evidence": ["examples/README.md"]
     }
   }
 }
