@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach a one-time bootstrap that feeds a network condition, never an endpoint, to TanStack Query's online manager with a deliberate choice for unknown, so Query neither pauses forever nor ignores a known disconnection."
   type: composition
   library: "@priemskiyyy/reach-tanstack-query"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/toOnlineEventListener.ts
   - src/types/OnlineEventListenerOptions.ts

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/reach-svelte",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Svelte bindings for Reach: utilities that read network state, conditions and endpoints without starting anything, and a provider that can hold a runtime lease.",
   "type": "module",
   "license": "MIT",
@@ -41,7 +41,7 @@
     "test:unit": "vitest run --root ../.. --project svelte --project svelte-ssr"
   },
   "peerDependencies": {
-    "@priemskiyyy/reach": ">=0.1.0 <0.2",
+    "@priemskiyyy/reach": ">=0.2.0 <0.3",
     "svelte": ">=5.57.0 <6"
   },
   "devDependencies": {

@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach adapters that are cold until opened, subscribe before they read, report every fact on every emit, never claim more than the source said, keep slow reads ordered, and prove all of it with the conformance suite."
   type: core
   library: "@priemskiyyy/reach"
-  library_version: "0.1.1"
+  library_version: "0.2.0"
 sources:
   - src/types/NetworkAdapter.ts
   - src/types/NetworkAdapterContext.ts
