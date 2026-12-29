@@ -7,7 +7,7 @@ import type { DarkroomRuntime } from "example-shared/darkroom/runtime/types/Dark
 import type { DarkroomServices } from "example-shared/darkroom/runtime/types/DarkroomServices";
 
 const FOREGROUND: ObservableValue<Activity> = {
-  get: () => "foreground",
+  get: () => ({ phase: "foreground" }),
   subscribe: () => () => {},
 };
 

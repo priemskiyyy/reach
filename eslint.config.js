@@ -133,6 +133,7 @@ const sdks = {
     "react-native",
     "@react-native-community/netinfo",
     "expo-network",
+    "@priemskiyyy/pulse",
     "@tanstack/query-core",
     "@tanstack/react-query",
   ],
@@ -140,6 +141,7 @@ const sdks = {
     "react-native/*",
     "@react-native-community/netinfo/*",
     "expo-network/*",
+    "@priemskiyyy/pulse/*",
   ],
   message:
     "No runtime code imports a provider SDK; the application passes it in, and the type is structural.",

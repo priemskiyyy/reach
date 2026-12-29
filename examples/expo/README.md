@@ -17,7 +17,7 @@ How it fits together:
 
 - `src/network/reach.ts` declares the one Reach: NetInfo as the source, and the API through `@priemskiyyy/reach-http`, scoped to the signed-in account and monitored on start, network changes, a new account and the return to the foreground. The conditions are the shared Darkroom ones.
 - `src/network/readHealth.ts` is the app's own client: real `fetch` with the check's signal, the account in a header, an error status as a rejection, and the body parsed with Zod at the boundary.
-- `src/network/appActivity.ts` turns `AppState` into Reach's activity, so the API is checked on its own only while the app is active.
+- `src/network/pulse.ts` is a Pulse over `AppState`, and over the page on the web. Its state is Reach's activity, so the API is checked on its own only while the app is in the foreground.
 - `index.tsx` starts the Reach once, holds one monitor for the life of the app, and wraps it in `ReachProvider`.
 - The cards read `useNetwork`, `useCondition` and `useEndpoint`: the facts with their evidence, the conditions with their reasons, what each backup would decide, and the API's last answer against whether it still counts.
 - The Unmetered condition asks for `metered: false` and `constrained: false`. NetInfo reports no data preference on either platform, so `constrained` is unsupported and the condition is Unknown on unmetered Wi-Fi. It is Unmet only when Android reports the connection as metered.

@@ -17,7 +17,7 @@ const WIFI: Truth = { path: "wifi", reachable: true, metered: false };
 const createRig = (initial: Truth, on: MonitorTrigger[]) => {
   const world = createWorld(initial);
   const probe = createMockEndpoint({ staleAfter: 30_000, monitoring: { on } });
-  const activity = new ValueStore<Activity>("foreground");
+  const activity = new ValueStore<Activity>({ phase: "foreground" });
 
   const reach = new Reach({
     adapter: world.adapter,
@@ -26,7 +26,12 @@ const createRig = (initial: Truth, on: MonitorTrigger[]) => {
     endpoints: { api: probe.definition },
   });
 
-  return { world, probe, reach, setActivity: activity.update };
+  return {
+    world,
+    probe,
+    reach,
+    setActivity: (phase: Activity["phase"]) => activity.update({ phase }),
+  };
 };
 
 test("a path that came back while the app was suspended is checked on the resume", async () => {

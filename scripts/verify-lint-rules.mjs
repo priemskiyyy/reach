@@ -90,6 +90,16 @@ const syntax = [
 const boundaries = [
   ['import { useState } from "react";', "no-restricted-imports", CORE],
   ['import { AppState } from "react-native";', "no-restricted-imports", CORE],
+  [
+    'import { Pulse } from "@priemskiyyy/pulse";',
+    "no-restricted-imports",
+    CORE,
+  ],
+  [
+    'import { browser } from "@priemskiyyy/pulse/browser";',
+    "no-restricted-imports",
+    CORE,
+  ],
   ['import { expect } from "vitest";', "no-restricted-imports", MOCK],
   [
     'import { render } from "@testing-library/react";',

@@ -44,7 +44,7 @@ type EndpointReachOptions = {
     staleAfter?: number;
   };
   network?: MockNetworkOptions;
-  activity?: Activity;
+  activity?: Activity["phase"];
   maxOutstandingChecks?: number;
 };
 
@@ -58,7 +58,10 @@ export const createEndpointReach = ({
   const mock = createMockNetwork({ initial: CONNECTED_WIFI, ...network });
   const probe = createMockEndpoint({ staleAfter: 30_000, ...endpoint });
   const clock = createTestClock({ now: 1_000 });
-  const activityStore = new ValueStore<Activity>(activity ?? "unknown");
+
+  const activityStore = new ValueStore<Activity>({
+    phase: activity ?? "unknown",
+  });
 
   const reach = new Reach({
     adapter: mock.adapter,
@@ -74,6 +77,6 @@ export const createEndpointReach = ({
     probe,
     clock,
     api: reach.endpoint("api"),
-    setActivity: activityStore.update,
+    setActivity: (phase: Activity["phase"]) => activityStore.update({ phase }),
   };
 };

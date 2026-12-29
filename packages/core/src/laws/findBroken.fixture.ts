@@ -92,7 +92,9 @@ const LAWS: Law[] = [
         return true;
       }
 
-      return app.monitors.length > 0 && app.activity.get() === "foreground";
+      return (
+        app.monitors.length > 0 && app.activity.get().phase === "foreground"
+      );
     },
   },
   {

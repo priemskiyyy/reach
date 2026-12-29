@@ -21,9 +21,9 @@ type Entry = {
   handle: EndpointHandle;
 };
 
-const readActivity = (activity: ObservableValue<Activity>): Activity => {
+const readPhase = (activity: ObservableValue<Activity>): Activity["phase"] => {
   try {
-    return activity.get();
+    return activity.get().phase;
   } catch {
     // A failing source is no evidence of the foreground.
     return "unknown";
@@ -35,7 +35,7 @@ export class EndpointRegistry {
   #entries = new Map<string, Entry>();
   #environment: EndpointEnvironment;
   #activity: ObservableValue<Activity> | null;
-  #lastActivity: Activity = "unknown";
+  #lastPhase: Activity["phase"] = "unknown";
   #subscriptions: (() => void)[] = [];
   /** The return to the foreground whose read is unanswered. */
   #returning: symbol | null = null;
@@ -131,7 +131,7 @@ export class EndpointRegistry {
 
     this.#subscriptions = [];
     // Nobody tells of it any more, so the next session starts without what it was.
-    this.#lastActivity = "unknown";
+    this.#lastPhase = "unknown";
     this.#returning = null;
     this.revoke(transaction, "runtime-stopped", error);
 
@@ -171,7 +171,7 @@ export class EndpointRegistry {
       return true;
     }
 
-    return this.#lastActivity === "foreground";
+    return this.#lastPhase === "foreground";
   };
 
   #createHandle(
@@ -231,7 +231,7 @@ export class EndpointRegistry {
     }
 
     // The value at adoption is its baseline, never a trigger of its own.
-    this.#lastActivity = readActivity(activity);
+    this.#lastPhase = readPhase(activity);
     this.#subscribe(activity, () => this.#handleActivity(activity));
   }
 
@@ -261,10 +261,10 @@ export class EndpointRegistry {
   }
 
   #handleActivity(activity: ObservableValue<Activity>) {
-    const next = readActivity(activity);
-    const previous = this.#lastActivity;
+    const next = readPhase(activity);
+    const previous = this.#lastPhase;
 
-    this.#lastActivity = next;
+    this.#lastPhase = next;
 
     if (next === previous) {
       return;
@@ -275,7 +275,7 @@ export class EndpointRegistry {
     if (next !== "foreground") {
       for (const { monitor } of this.#entries.values()) {
         // A check that this ends has listeners, and one may have brought the application back.
-        if (this.#lastActivity !== next) {
+        if (this.#lastPhase !== next) {
           return;
         }
 

@@ -23,7 +23,7 @@ const createCountingActivity = () => {
   let subscribers = 0;
 
   const activity: ObservableValue<Activity> = {
-    get: () => "foreground",
+    get: () => ({ phase: "foreground" }),
     subscribe: () => {
       subscribers += 1;
 

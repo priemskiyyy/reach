@@ -21,8 +21,12 @@ export const createSync = ({
   outbox,
 }: SyncOptions) => {
   const activity: ObservableValue<Activity> = {
-    get: () =>
-      page.document.visibilityState === "visible" ? "foreground" : "background",
+    get: () => ({
+      phase:
+        page.document.visibilityState === "visible"
+          ? "foreground"
+          : "background",
+    }),
     subscribe: (listener) => {
       page.document.addEventListener("visibilitychange", listener);
 

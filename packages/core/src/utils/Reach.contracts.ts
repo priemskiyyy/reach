@@ -1,8 +1,10 @@
 // Typechecked, never run: each `@ts-expect-error` is a rule the types enforce
 // so that Reach does not check it again at runtime.
+import type { Pulse } from "@priemskiyyy/pulse";
 import { expectTypeOf } from "vitest";
 
 import { MOCK_CAPABILITIES } from "src/mock/utils/constants/capabilities";
+import type { Activity } from "src/types/Activity";
 import type { ConditionStatus } from "src/types/ConditionStatus";
 import type { EndpointState } from "src/types/EndpointState";
 import type { FieldObservation } from "src/types/FieldObservation";
@@ -159,3 +161,26 @@ export const badPolicy = new Reach({
     },
   },
 });
+
+declare const pulse: Pulse;
+
+// A declaration that did not resolve would be `any` and fit everything.
+expectTypeOf(pulse).not.toBeAny();
+
+// The state of the real Pulse is an activity source as it is.
+expectTypeOf(pulse.state).toExtend<ObservableValue<Activity>>();
+
+export const observed = new Reach({ adapter, activity: pulse.state });
+
+// @ts-expect-error The source is the state of the Pulse, not the Pulse itself.
+new Reach({ adapter, activity: pulse });
+
+declare const barePhase: ObservableValue<Activity["phase"]>;
+
+// @ts-expect-error An activity is an object with a phase, never the phase alone.
+new Reach({ adapter, activity: barePhase });
+
+declare const appState: ObservableValue<{ phase: "active" | "inactive" }>;
+
+// @ts-expect-error A state of React Native's AppState is not a phase.
+new Reach({ adapter, activity: appState });
