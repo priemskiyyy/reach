@@ -42,11 +42,15 @@ Read `@priemskiyyy/reach#reach-runtime` and `@priemskiyyy/reach#network-conditio
 ```ts
 // src/pulse.ts
 import { Pulse } from "@priemskiyyy/pulse";
+import { browser } from "@priemskiyyy/pulse/browser";
 import { reactNative } from "@priemskiyyy/pulse/react-native";
 import { AppState, Platform } from "react-native";
 
 export const pulse = new Pulse({
-  adapter: reactNative({ appState: AppState, platform: Platform.OS }),
+  adapter:
+    Platform.OS === "web"
+      ? browser()
+      : reactNative({ appState: AppState, platform: Platform.OS }),
 });
 
 pulse.start();
@@ -78,7 +82,7 @@ network.start();
 ```
 
 - `sdk` is the module namespace, and `platform` is `Platform.OS`. The Pulse, from the package `@priemskiyyy/pulse`, reads React Native's `AppState`; see reach-runtime's activity reference.
-- Only `ios` and `android` are mapped. Anywhere else, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`. Use `browser()` from `@priemskiyyy/reach-browser` for a web build.
+- Only `ios` and `android` are mapped. Anywhere else, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`. Use `browser()` from `@priemskiyyy/reach-browser` for a web build. The Pulse has a `browser()` of its own, as above: `reactNative()` alone stays `unknown` on the web without an error, and no automatic check runs.
 - The adapter never calls the IP address or airplane mode helpers.
 - The mapping was read from the sources of `expo-network` 58.0.1 and is tested against a fake modeled on them. The adapter has not been run on a device, emulator or simulator, so check the behavior your feature depends on, on your own devices, before relying on it.
 
