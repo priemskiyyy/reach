@@ -192,27 +192,20 @@ Use this when a screen or a service needs the endpoint checked for as long as it
 
 ```ts
 // src/network.ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser as page } from "@priemskiyyy/pulse/browser";
 import { Reach } from "@priemskiyyy/reach";
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 import { http } from "@priemskiyyy/reach-http";
 import { client } from "src/client";
 
-const activity = {
-  get: () =>
-    document.visibilityState === "visible" ? "foreground" : "background",
-  subscribe: (listener) => {
-    document.addEventListener("visibilitychange", listener);
+const pulse = new Pulse({ adapter: page() });
 
-    return () => {
-      document.removeEventListener("visibilitychange", listener);
-    };
-  },
-} satisfies ObservableValue<Activity>;
+pulse.start();
 
 export const network = new Reach({
   adapter: browser(),
-  activity,
+  activity: pulse.state,
   endpoints: {
     api: http({
       request: ({ signal }) => client.health.get({ signal }),

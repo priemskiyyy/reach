@@ -131,25 +131,18 @@ export const followOfflineBanner = (show: (visible: boolean) => void) => {
 Use this when endpoints are monitored, or a decision must not use results from before the page was hidden.
 
 ```ts
+import { Pulse } from "@priemskiyyy/pulse";
+import { browser as page } from "@priemskiyyy/pulse/browser";
 import { Reach } from "@priemskiyyy/reach";
-import type { Activity, ObservableValue } from "@priemskiyyy/reach";
 import { browser } from "@priemskiyyy/reach-browser";
 
-const pageActivity = {
-  get: () =>
-    document.visibilityState === "visible" ? "foreground" : "background",
-  subscribe: (listener) => {
-    document.addEventListener("visibilitychange", listener);
+const pulse = new Pulse({ adapter: page() });
 
-    return () => {
-      document.removeEventListener("visibilitychange", listener);
-    };
-  },
-} satisfies ObservableValue<Activity>;
+pulse.start();
 
 export const network = new Reach({
   adapter: browser(),
-  activity: pageActivity,
+  activity: pulse.state,
 });
 ```
 
