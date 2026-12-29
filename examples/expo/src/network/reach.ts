@@ -11,7 +11,7 @@ import { createDarkroomConditions } from "example-shared/darkroom/network/create
 import type { AccountId } from "example-shared/darkroom/users/types/AccountId";
 import { createValueStore } from "example-shared/utils/createValueStore";
 import { Platform } from "react-native";
-import { appActivity } from "src/network/appActivity";
+import { pulse } from "src/network/pulse";
 import { readHealth } from "src/network/readHealth";
 
 /** Who is signed in; the API is checked for this account and no other. */
@@ -37,7 +37,7 @@ export const reach = new Reach({
       },
     }),
   },
-  activity: appActivity,
+  activity: pulse.state,
 });
 
 export const api = reach.endpoint("api");

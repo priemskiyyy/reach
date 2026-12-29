@@ -22,7 +22,7 @@ export type ReachOptions<TNative, TName extends string> = {
   adapter: NetworkAdapter<TNative>;
   /** Named checks; each name becomes a valid argument of `reach.endpoint()`. */
   endpoints?: Record<TName, EndpointDefinition>;
-  /** Admits automatic checks only in the foreground; without it, they run whenever the runtime does. */
+  /** Admits automatic checks only in the foreground, such as `pulse.state` of a Pulse; without it, they run whenever the runtime does. */
   activity?: ObservableValue<Activity>;
   timeouts?: {
     /** Milliseconds the adapter may take to open, 10,000 by default. */

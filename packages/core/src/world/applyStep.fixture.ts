@@ -16,7 +16,10 @@ const applyActivity = async (
 ) => {
   const { world, reach, probe, api, activity } = rig;
   const running = rig.lease !== null && !rig.disposed;
-  const returning = activity.get() !== "foreground" && step.to === "foreground";
+
+  const returning =
+    activity.get().phase !== "foreground" && step.to === "foreground";
+
   const before = probe.calls.length;
 
   const owed =
@@ -31,7 +34,7 @@ const applyActivity = async (
     world.mark("foreground");
   }
 
-  activity.update(step.to);
+  activity.update({ phase: step.to });
 
   if (!owed) {
     return;
@@ -100,7 +103,8 @@ export const applyStep = async (rig: Rig, step: Step) => {
   }
 
   if (step.kind === "change") {
-    const heard = step.notify || (!STRICT && activity.get() !== "background");
+    const heard =
+      step.notify || (!STRICT && activity.get().phase !== "background");
 
     world.change(step.truth, { notify: heard });
 

@@ -25,6 +25,9 @@ importers:
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       '@react-native-community/netinfo':
         specifier: 12.0.1
         version: 12.0.1(react-native@0.87.1(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
@@ -136,6 +139,9 @@ importers:
       '@expo/metro-runtime':
         specifier: 57.0.16
         version: 57.0.16(@expo/log-box@57.0.4)(expo@57.0.25)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.2.3))(react@19.2.3)
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       '@priemskiyyy/reach':
         specifier: workspace:*
         version: link:../../packages/core
@@ -240,6 +246,9 @@ importers:
 
   examples/shared:
     dependencies:
+      '@priemskiyyy/pulse':
+        specifier: 0.1.1
+        version: 0.1.1
       '@priemskiyyy/reach':
         specifier: workspace:*
         version: link:../../packages/core
@@ -1381,6 +1390,9 @@ packages:
     resolution: {integrity: sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@priemskiyyy/pulse@0.1.1':
+    resolution: {integrity: sha512-352ABN7oMxeBoQK8DoaRo1xPjiv78+PZDuKwRZF2GHLwCEMe5RHIy0IQRZBFTOjbofBLHzhOCyCER6MypI61tg==}
 
   '@publint/pack@0.1.7':
     resolution: {integrity: sha512-4EDEmvxWtgsCnnVeBvtFIFZtUhPPt1+bA9JrSwU4Sa//6oKtzCSlGGXYJr44OD9aGISymbieJ4mCKHUygUDU+g==}
@@ -6700,6 +6712,8 @@ snapshots:
   '@playwright/test@1.63.0':
     dependencies:
       playwright: 1.63.0
+
+  '@priemskiyyy/pulse@0.1.1': {}
 
   '@publint/pack@0.1.7':
     dependencies:

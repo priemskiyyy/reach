@@ -16,7 +16,7 @@ import {
 /** One Reach over a fake world with one monitored endpoint, as the script's setup says. */
 export const createRig = (script: Step[]): Rig => {
   const world = createWorld(INITIAL);
-  const activity = new ValueStore<Activity>("foreground");
+  const activity = new ValueStore<Activity>({ phase: "foreground" });
   const setup = script.find((step) => step.kind === "setup");
 
   const probe = createMockEndpoint({

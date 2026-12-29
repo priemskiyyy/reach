@@ -7,31 +7,10 @@ declare module "react-native" {
 
   export const AppState: {
     currentState: string | null | undefined;
+    isAvailable: boolean;
     addEventListener: (
-      type: "change",
+      type: "change" | "focus" | "blur",
       listener: (state: AppStateStatus) => void,
     ) => { remove: () => void };
   };
-}
-
-// Pulse is a sibling library, not installed here; snippets read its lifecycle phase.
-declare module "@priemskiyyy/pulse" {
-  type LifecycleState = {
-    phase: "foreground" | "background" | "unknown";
-    interaction: "available" | "unavailable" | "unknown";
-  };
-
-  export class Pulse {
-    constructor(options: { adapter: object });
-    state: {
-      get: () => LifecycleState;
-      subscribe: (listener: () => void) => () => void;
-    };
-    start: () => void;
-    dispose: () => void;
-  }
-}
-
-declare module "@priemskiyyy/pulse/browser" {
-  export const browser: () => object;
 }

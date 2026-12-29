@@ -20,6 +20,7 @@
     "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
+    "@priemskiyyy/pulse": "0.1.1",
     "@priemskiyyy/reach": "workspace:*",
     "@priemskiyyy/reach-browser": "workspace:*",
     "@priemskiyyy/reach-http": "workspace:*",

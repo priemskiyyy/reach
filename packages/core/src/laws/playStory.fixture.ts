@@ -11,7 +11,7 @@ const END: Act = "dispose";
 const isMonitored = ({ reach, monitors, account, activity }: App) =>
   monitors.length > 0 &&
   account.get() !== null &&
-  activity.get() === "foreground" &&
+  activity.get().phase === "foreground" &&
   reach.status.get().state === "running" &&
   reach.state.get().internet.status !== "offline";
 

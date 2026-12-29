@@ -808,7 +808,7 @@ test("a return on the same network, and a change after its read, check nothing m
 
 test("a source that answers at once ends a read that the return started again", async () => {
   let answer: "held" | "at once" | "error" = "held";
-  const activity = new ValueStore<Activity>("foreground");
+  const activity = new ValueStore<Activity>({ phase: "foreground" });
   const reports: unknown[] = [];
 
   const reach = new Reach({
@@ -858,8 +858,8 @@ test("a source that answers at once ends a read that the return started again", 
   const first = reach.refresh();
 
   answer = "at once";
-  activity.update("background");
-  activity.update("foreground");
+  activity.update({ phase: "background" });
+  activity.update({ phase: "foreground" });
   expect(await first).toMatchObject({
     status: "updated",
     state: { connection: { type: "wifi" } },
@@ -870,8 +870,8 @@ test("a source that answers at once ends a read that the return started again", 
   const second = reach.refresh();
 
   answer = "error";
-  activity.update("background");
-  activity.update("foreground");
+  activity.update({ phase: "background" });
+  activity.update({ phase: "foreground" });
   await expect(second).rejects.toMatchObject({ code: "SOURCE_ERROR" });
   await settle();
   expect(reports).toEqual([]);
@@ -1060,7 +1060,7 @@ test("T044 T117 who waits for a refresh across the background gets the read of t
 
 test("T117 the answer of a read from before the background is dropped, also after the read of the return", async () => {
   const contexts: ((type: "wifi" | "cellular") => void)[] = [];
-  const activity = new ValueStore<Activity>("foreground");
+  const activity = new ValueStore<Activity>({ phase: "foreground" });
 
   const reach = new Reach({
     clock: createTestClock(),
@@ -1090,8 +1090,8 @@ test("T117 the answer of a read from before the background is dropped, also afte
 
   const refreshing = reach.refresh();
 
-  activity.update("background");
-  activity.update("foreground");
+  activity.update({ phase: "background" });
+  activity.update({ phase: "foreground" });
   contexts[1]?.("cellular");
   await refreshing;
   contexts[0]?.("wifi");
@@ -1276,7 +1276,7 @@ test("T044 T117 five returns to the foreground while the source hangs are one an
 });
 
 test("T115 monitoring goes on when a listener brings the application back while the background ends the first check", () => {
-  const activity = new ValueStore<Activity>("foreground");
+  const activity = new ValueStore<Activity>({ phase: "foreground" });
   const clock = createTestClock();
   const first = createClient();
   const monitoring = { interval: 5_000 };
@@ -1305,12 +1305,12 @@ test("T115 monitoring goes on when a listener brings the application back while 
   reach.endpoint("second").monitor();
   reach.diagnostics.events.subscribe(({ type }) => {
     if (type === "check-aborted") {
-      activity.update("foreground");
+      activity.update({ phase: "foreground" });
     }
   });
-  activity.update("background");
+  activity.update({ phase: "background" });
 
-  expect(activity.get()).toBe("foreground");
+  expect(activity.get().phase).toBe("foreground");
 
   const before = seconds;
 

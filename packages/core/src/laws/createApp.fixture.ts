@@ -52,7 +52,7 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
 
   // A key may change without a word, and what a condition is made of may not.
   const toldAccount = new ValueStore<string | null>("ada");
-  const activity = new ValueStore<Activity>("foreground");
+  const activity = new ValueStore<Activity>({ phase: "foreground" });
   const problems: string[] = [];
   const callers: Caller[] = [];
   const leases: RuntimeLease[] = [];
@@ -257,9 +257,9 @@ export const createApp = ({ open, inside }: Pick<Story, "open" | "inside">) => {
     } else if (act === "sign out") {
       tellAccount(null);
     } else if (act === "to the background") {
-      activity.update("background");
+      activity.update({ phase: "background" });
     } else if (act === "to the foreground") {
-      activity.update("foreground");
+      activity.update({ phase: "foreground" });
     } else if (act === "wifi") {
       mock.emit(WIFI);
     } else if (act === "no path") {

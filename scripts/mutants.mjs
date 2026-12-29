@@ -336,7 +336,7 @@ export const mutants = [
   // What a listener does while the change that it hears of is still being made.
   {
     file: REGISTRY,
-    find: "        if (this.#lastActivity !== next) {",
+    find: "        if (this.#lastPhase !== next) {",
     replace: "        if (false) {",
     describes: "monitors paused by a background that a listener has ended",
   },
@@ -392,9 +392,16 @@ export const mutants = [
   },
   {
     file: REGISTRY,
-    find: '    this.#lastActivity = "unknown";\n',
+    find: '    this.#lastPhase = "unknown";\n',
     replace: "",
     describes: "the activity of the last session believed in the next one",
+  },
+  {
+    file: REGISTRY,
+    find: "    this.#lastPhase = next;\n\n    if (next === previous) {",
+    replace: "    this.#lastPhase = next;\n\n    if (false) {",
+    describes:
+      "a focus or a system dialog taken for a return to the foreground",
   },
   {
     file: REGISTRY,
