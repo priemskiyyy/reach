@@ -3,41 +3,40 @@
   "baseline": "f8a4973d9dee91f1989b16bbe5d49b841dacd35a",
   "items": {
     "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "ccf80ca01bf8b3ba3f7785368fe4912056efe4f2d38893ccdb8399c738a4c956",
+      "fingerprint": "cf972bb4a425c170953d91b581fe3bccd2296e5d394d5495c54f8f1bd742bea7",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
-        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "fb4f00712cb81b6e9d97bdf05690faffa8901a4b4bd3de001fefebcb2f83cf54",
         "packages/adapters/browser/src/browser.ts": "8fc90c3c182182848f05d9c7a44ea890830a992e0815a5ef94c2dd0e3d0b4a18",
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: packages/adapters/browser/src/browser.ts, packages/adapters/browser/src/utils/getBrowserCapabilities.ts, packages/adapters/browser/src/utils/readBrowserObservation.ts, packages/adapters/browser/src/utils/readConnectionType.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/adapters/browser/skills/browser-adapter/SKILL.md"]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "0716e3d2aa4cc8e3cc9c46e15809e3e55492dba361174ce19eeaa10a0d5bb5ec",
+      "fingerprint": "08816af96059c7180ad47147ce3272e944931c57b958670c1426641c2fa2b520",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
+        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
         "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "f8112c1981cf22ea2eab40c81dd37855618111ffd13d12bd6be21000d17470a7",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
-      "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: packages/adapters/expo-network/README.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
+        "docs/react-native.md",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
@@ -58,43 +57,45 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "6891d0cc6d6e66bd4d5f1b6923ef369a1eb0a9dcc40e82b8121e7d56f6bf2948",
+      "fingerprint": "6fbe0f7e2452d0b247b8f91e145e929102dcc527bfdc28ad9b65ce99d1ab7095",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
+        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
         "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "8b6d297d26aef75157a01d82ab2caf0823b671d100a249f862c27eee921c25e3",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
-      "outcome": "no-change",
-      "reason": "The README explains which of two readings stands after a change during the first read; the skill never said anything about that order",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: packages/adapters/netinfo/README.md at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
+        "docs/react-native.md",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md"
       ]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
-      "fingerprint": "22a92338bab1cf78aeec989959c6e97a8114ad95439db457535544e3102c269d",
+      "fingerprint": "8c2c2c07ac8053aafaffe0e11f0e8d8be2579586df9be94484c2c5e277f7098d",
       "snapshot": {
         "docs/endpoints.md": "06bda2ae861539ef78a600f49c7efa389382c441f18ca5ee230ff08ccf56e956",
-        "docs/monitoring.md": "a3794edddbeebaf000da1a58d2be9497b9710a8b7507f40ccfbcb4e5be10254f",
+        "docs/monitoring.md": "3712e879ef12972e18150b107c3d53cef35454cec5c30c7853eb458101bb4982",
         "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
-        "packages/core/skills/endpoint-checks/SKILL.md": "e6190317b9710d6d6fa948e04f1300bad80be28145d1ce55a57087ce829efff2",
+        "packages/core/skills/endpoint-checks/SKILL.md": "3dc1ec92ce0d50591feed409a4536cce9edb9cf45b6b696977042373bcd72867",
         "packages/core/src/types/EndpointDefinition.ts": "5a3e9befb0995fa7c27d88e351cc98b4ed52462c178477f524cda03360315b13",
         "packages/core/src/types/EndpointHandle.ts": "01ab50ea806e8605f76e12ebe5be302bb924c3648b29ab626a4abeffe8618453",
         "packages/core/src/types/EndpointState.ts": "0cf15d9e53cd4783c4c147cd6669103c9eaa1c4f48d21d0d94a56b31f4f1cf61",
         "packages/core/src/types/MonitoringPolicy.ts": "9eb3c728d06df3614690cacd6baf27eac40086889ca3b3076f07298e75226478",
         "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
       "outcome": "updated",
-      "reason": "The table of triggers says when `foreground` checks once more",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: docs/endpoints.md, docs/monitoring.md, packages/core/skills/endpoint-checks/SKILL.md at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
+        "docs/monitoring.md",
+        "packages/core/skills/endpoint-checks/SKILL.md"
       ]
     },
     "skill:packages/core/skills/network-conditions/SKILL.md": {
@@ -119,31 +120,34 @@
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "21e6706111335ea9e8d3772f35afd5a7ad2bdf2fa3ac94571fa214b995a5a1ed",
+      "fingerprint": "c28d90f98cf04ddf060c6e1ce608d1f36ec7d20444c92f94b211c907ff4c1c8c",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
-        "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
+        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
-        "packages/core/skills/reach-runtime/SKILL.md": "661e4b495fba72e1e302f435128917311ab827270153d5afb3ab2a768adcc664",
-        "packages/core/skills/reach-runtime/references/activity.md": "3060718f674dd126b2fd75efb7ec534ea1bd487a90e6b49c5326fad26a241dd9",
+        "packages/core/skills/reach-runtime/SKILL.md": "60c857e7a73ccae8c6f5ee93b578748951ea51950288bee3d27fe6658c3deb35",
+        "packages/core/skills/reach-runtime/references/activity.md": "c68539a0911381b21cfc023bf41b0ee2e465a34c6def9c4b239de1f61793df72",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
         "packages/core/src/types/Evidence.ts": "7149cecfc7012b623b82d9da8c637f0a809af46997a07c165e5b55da1950cff6",
         "packages/core/src/types/NetworkState.ts": "b288abd5d00a27a471563e45327b59db76d36e1f9eacaee8698426050d20e78a",
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
-        "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
+        "packages/core/src/types/ReachOptions.ts": "101b040ca3b45485e0621857984bfaa6378fbe98c4801530c74ebcd04159c337",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
       "outcome": "updated",
-      "reason": "The skill and its reference on activity say that an endpoint with the trigger `foreground` is checked once more when the read of the return finds another network",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/src/utils/Reach.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
+        "docs/react-native.md",
+        "packages/core/skills/reach-runtime/SKILL.md",
+        "packages/core/skills/reach-runtime/references/activity.md",
+        "packages/core/src/types/ReachOptions.ts"
       ]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
@@ -281,10 +285,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "69ea212d957e592001ebeff07228a8ea7f77706b4a5c556d6aa1e0e1350b57be",
+      "fingerprint": "893f1689d77c78ea05c20a544dd3dfc27fdcfa162f17fd7d35a72fbcb8d7ae68",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "dd3e1ba5e3e66b21f2f9b3226c52f94a2cc5009b4b0160d7f8992ed2d8f4642a",
-        "_artifacts/skill_spec.md": "5c0ae8df35693cd4e9c17ebc0e5b752edfb6012ee7ee319fc54d05ffbda16eb6",
+        "_artifacts/domain_map.yaml": "9e5a39038966e01e0f1480fd267cb68cde641974b5744caf0e10748f9ee96a94",
+        "_artifacts/skill_spec.md": "f3f224b1b05ef8061a30b3a195c1880f26ce02863ac8b789ba54178bc9d4a00c",
         "_artifacts/skill_tree.yaml": "f9077349a3a541b233666ea38f7389c357ec9f745b4218f33e501f8ef02e5c85",
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
@@ -293,9 +297,9 @@
         "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
-        "docs/monitoring.md": "a3794edddbeebaf000da1a58d2be9497b9710a8b7507f40ccfbcb4e5be10254f",
+        "docs/monitoring.md": "3712e879ef12972e18150b107c3d53cef35454cec5c30c7853eb458101bb4982",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
-        "docs/react-native.md": "463fbf2b4e9b21555684119131e2e6101ef780da910f3f8f26845bb40689ec33",
+        "docs/react-native.md": "d5b918462ea1e1be4e4c0e132e0955d22e14a2b0ac4f50a7aa3660a891c1d72c",
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
@@ -307,38 +311,38 @@
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
         "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
-        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "2588494d84bc6fa48317ce0ce272c67f7bf906b2441b8e6143232617fa3967a5",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md": "fb4f00712cb81b6e9d97bdf05690faffa8901a4b4bd3de001fefebcb2f83cf54",
         "packages/adapters/browser/src/browser.ts": "8fc90c3c182182848f05d9c7a44ea890830a992e0815a5ef94c2dd0e3d0b4a18",
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
         "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "6931211228a9437662b740a990fb119d49ec60b77377bc4275f515d1ddc5e508",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "f8112c1981cf22ea2eab40c81dd37855618111ffd13d12bd6be21000d17470a7",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f",
-        "packages/adapters/http/skills/http-endpoint/SKILL.md": "ee196c25965221b0255a8f3ccc08f3db553e1a53a04635ebd79b9fbac4cbd3e3",
+        "packages/adapters/http/skills/http-endpoint/SKILL.md": "10004d0c7463b5b0a9bf115637c8ae0af5d13a774fae31d47563a1dff69c85bf",
         "packages/adapters/http/src/http.ts": "1ddd4ee0fa3b069e6dba281d15e174f3221dd934c2c40dd105265b318cfce245",
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
         "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7",
         "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "fdda0d41ce24ed655cbd9e605146ae8d544c6f8f4aab4bf02cfc5c53cf2ee772",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "8b6d297d26aef75157a01d82ab2caf0823b671d100a249f862c27eee921c25e3",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec",
-        "packages/core/skills/endpoint-checks/SKILL.md": "e6190317b9710d6d6fa948e04f1300bad80be28145d1ce55a57087ce829efff2",
-        "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
-        "packages/core/skills/reach-runtime/SKILL.md": "661e4b495fba72e1e302f435128917311ab827270153d5afb3ab2a768adcc664",
-        "packages/core/skills/reach-runtime/references/activity.md": "3060718f674dd126b2fd75efb7ec534ea1bd487a90e6b49c5326fad26a241dd9",
+        "packages/core/skills/endpoint-checks/SKILL.md": "3dc1ec92ce0d50591feed409a4536cce9edb9cf45b6b696977042373bcd72867",
+        "packages/core/skills/network-conditions/SKILL.md": "17e2c6411f377ae3a257f8ad57004dbfb66f434bd40bfa3b8609e0e8c1afeaf3",
+        "packages/core/skills/reach-runtime/SKILL.md": "60c857e7a73ccae8c6f5ee93b578748951ea51950288bee3d27fe6658c3deb35",
+        "packages/core/skills/reach-runtime/references/activity.md": "c68539a0911381b21cfc023bf41b0ee2e465a34c6def9c4b239de1f61793df72",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
-        "packages/core/skills/test-network/SKILL.md": "8e24f758fd3ef0eaf47331b729c2735d04197d35e96bb545973ea98d15f74c54",
-        "packages/core/skills/write-adapter/SKILL.md": "a96df72ba93240fa6f64ac87a6886899854dd3df407f49bfa1f1fc22b1263190",
+        "packages/core/skills/test-network/SKILL.md": "5657f2b9870ba507263f3b5b49f6c000092eb1612dab315360fb631eacc6cf9f",
+        "packages/core/skills/write-adapter/SKILL.md": "de92022ffca13f590776be56d405e8234b6618206e0dfd80305b7fce1120fed6",
         "packages/core/skills/write-adapter/references/conformance.md": "c1bd4665edd86828bd7665f491fc3505afbaed44134cf716bd5c8b7ebe8232de",
         "packages/core/skills/write-adapter/references/contract.md": "e59384f44c870afd82247e42d8606a5639db46fcf2d2a25b04fc4a39eb9299b2",
         "packages/core/src/mock.ts": "3039b76ff6d6de345bf6cdbe9458ebb32267f8bb848c5fd043dbed4029bb8eb9",
@@ -361,7 +365,7 @@
         "packages/core/src/types/NetworkSession.ts": "89a3c37f6e1e8af50203dab62aa20592616377a4dec9959f11d585770f36d280",
         "packages/core/src/types/NetworkState.ts": "b288abd5d00a27a471563e45327b59db76d36e1f9eacaee8698426050d20e78a",
         "packages/core/src/types/ReachErrorCode.ts": "a851b004f98b787842690013cb2decfab2692ea859d357aca11d15db0a2ee3ab",
-        "packages/core/src/types/ReachOptions.ts": "6a80ac477306e28043f14f27f132f7f42f3b523e91893262d638bd7b4891ef61",
+        "packages/core/src/types/ReachOptions.ts": "101b040ca3b45485e0621857984bfaa6378fbe98c4801530c74ebcd04159c337",
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590",
         "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
@@ -369,7 +373,7 @@
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
         "packages/core/src/utils/internal/endpoints/resolveEndpoint.ts": "7c056f0ee5ed1205d21754dc8f7a60fe8526381e02cbc758b40eca8910e7f632",
         "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d",
-        "packages/react/skills/react-reach/SKILL.md": "49c034bd98978485bdd07adfecd518895b8f9d9f8273e4ffb7458dbd1ea3e463",
+        "packages/react/skills/react-reach/SKILL.md": "8eb9d665582d956223bfb7c0aabd806b4a7da09aded86a95a31cc6c1cfd55600",
         "packages/react/skills/react-reach/references/server-rendering.md": "fc37c85b058e8af7bc524ecbee79394d08f167fc50bc200c0feb86003a0700c9",
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
@@ -379,32 +383,42 @@
         "packages/react/src/hooks/useEndpoint.ts": "99d07232f9a7847d34039f114fb137274e040130edde4301884e7e34650c8482",
         "packages/react/src/hooks/useNetwork.ts": "f09db83e365435d37f435720708f8df7174ce9288ecea2b0eb603c1997fff585",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b",
-        "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
+        "packages/solid/skills/solid-reach/SKILL.md": "75d98270aa1fbdf7935e163ede8174b307ffe90db832c6bc41eec55e51c70bae",
         "packages/solid/src/context/ReachProvider.ts": "071a16194a1451bcbb01a37463d24e0c87620364351833f072ce6f0d8e3ed977",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "7817deb29933fbe9f40d3e80547d1f6c5afab9fe727ee9cc876f755e6fc98438",
         "packages/solid/src/primitives/useNetwork.ts": "4b677955f4ef00b06a8fcd5ea41168315c0eff0991cb5d2497350bbad6b63a68",
-        "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
+        "packages/svelte/skills/svelte-reach/SKILL.md": "c09c100b1fff35a070507ea1327adcc083a373ba95b1635be426b176388e9a5b",
         "packages/svelte/src/context/ReachProvider.svelte": "1592deef854c84d3c8db1c97a35366573ce106a63c613e6b215c71be1a0b914f",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
         "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "ae12fdc7a86ddbfad902bc7812982e3e628dc393e6bacc9830c282c31b74ef6c",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9",
-        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
+        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "8f8a030770345c31e4459b24bb7fcfc25a82829f0b5def8d5e20ee2c5a5da2fc",
         "packages/tanstack-query/src/toOnlineEventListener.ts": "ffec991285b7036bf0414a0b87f112993f54f1d6f04d8d017eb6ed0a213328c1",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
         "packages/tanstack-query/src/utils/readOnline.ts": "3d500ff3319d5228965d8fc1110046a31b659a396c39e308906313efd59dd86b",
-        "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
+        "packages/vue/skills/vue-reach/SKILL.md": "6af48f0e7ab65e3a3b99d11646b10afab46c2123633f4603cf6adafb0a5dad30",
         "packages/vue/src/composables/internal/useSelectedValue.ts": "85d4bde132ba2930c7741ee3c5dbc95264f9e46bbdcae0fbf1a5340c033ebe9e",
         "packages/vue/src/composables/useNetwork.ts": "c1e305f5a67804f27515271b39b08f368a906b11f90b475af63a76dce31401a7",
         "packages/vue/src/composables/useReach.ts": "3ee7dedd19cdbedb1b58aa3a2ca864439d6a1333a23be5913f4bae003ea1be3e",
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "f11b9f717a62c5fb821b24ec6ec11ce6356d7c32",
-      "outcome": "no-change",
-      "reason": "The sources and the tasks of the skills are the same",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: docs/endpoints.md, docs/monitoring.md, packages/adapters/netinfo/README.md, packages/core/skills/endpoint-checks/SKILL.md, packages/core/skills/reach-runtime/SKILL.md, packages/core/skills/reach-runtime/references/activity.md, packages/core/src/utils/Reach.ts at f11b9f717a62c5fb821b24ec6ec11ce6356d7c32"
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "docs/monitoring.md",
+        "docs/react-native.md",
+        "packages/adapters/browser/skills/browser-adapter/SKILL.md",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md",
+        "packages/core/skills/endpoint-checks/SKILL.md",
+        "packages/core/skills/reach-runtime/SKILL.md",
+        "packages/core/skills/reach-runtime/references/activity.md",
+        "packages/core/src/types/ReachOptions.ts"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -516,14 +530,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "456b67d104d1a8dfefbc42e2bc6129105a26459eb1fb8eff9781636032cb2e2b",
+      "fingerprint": "f57b9176615ce9f94ced66239980774db009a08fb1bde157a074d2e1144e95f4",
       "snapshot": {
-        "CHANGELOG.md": "6da2c338c0293a993a3ff0e6e1432590157105692aaf1e9f8179f204677cda6b"
+        "CHANGELOG.md": "03d003c50c438f51129f64a5b1173573e366855f4f56624b0be63471fc5ffe2c"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
-      "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
-      "evidence": ["Changed: CHANGELOG.md"]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "86d36b9bdbd229cbd01f4c649f8eec4d187a37ed2081a27c28630b3f3ebe8583",
@@ -634,28 +648,24 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "7e84fed758336ebe9faa1f69db67da4d709d3992bed1db7d33138b3238ce8bd5",
+      "fingerprint": "f6196d7f3b94e46867f9c8ac32d1b2ab611a7b36ab12a52ba95025aa3c6b2dc0",
       "snapshot": {
-        "docs/verification.md": "22258b68ec46d6e125171bf49e38cd77e0d7fcb06642ff34d23d05ed7c91a3ff"
+        "docs/verification.md": "cbb258798dfc50f2333e794bc46672a7f1b5a27ec02b554d3b55d450393c4726"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
-      "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
-      "evidence": [
-        "Changed: docs/verification.md at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["docs/verification.md"]
     },
     "source:eslint.config.js": {
-      "fingerprint": "bb9f2f2b6bc5194d445085f87acf0da6555cfb95dc1aea1e0caf59ca195e1ea1",
+      "fingerprint": "1e5c9cf7e7cd01d4bcfb966202bc20ac9c629a0b988f2c25214a9a8ee4f80da4",
       "snapshot": {
-        "eslint.config.js": "9c89b8bc21c54f670330938dec3ae04fbc7aec8ef4a08dac8ea5013a54655ef1"
+        "eslint.config.js": "67a1747290599b5f98c4c05331ff635a306ba7a4619a365d6140366210ad312b"
       },
-      "head": "fc1c7a1f2df9a10272c182870fa953ad898f5a45",
-      "outcome": "no-change",
-      "reason": "Tests, an eval and the verification page. The Expo skill describes the mapping, which is the same",
-      "evidence": [
-        "Changed: eslint.config.js at fc1c7a1f2df9a10272c182870fa953ad898f5a45"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["eslint.config.js"]
     },
     "source:examples/expo/tsconfig.json": {
       "fingerprint": "ae8ab17dc5394abaf9d56be163e4ae7a1fcdabe711f02e9018ec1d09a2573d50",
@@ -898,16 +908,14 @@
       ]
     },
     "source:examples/expo/index.tsx": {
-      "fingerprint": "cb16881c32125a8cc65f6554a97a9521d3fdc951e23b0a09f2dc815c3396f25e",
+      "fingerprint": "7ca5092265fd6ec9003e7c4e91fbc42dcb32843a5f9f04a612af743787706c63",
       "snapshot": {
-        "examples/expo/index.tsx": "40af98dd85a45063b18165a7ce008df5beae7299b145dc9251c1b48d41014654"
+        "examples/expo/index.tsx": "f7c44d8fa76dfb437f7e3019b73acfbf9e19a7d863a8f2d69595018845bcc0af"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: examples/expo/index.tsx at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/expo/index.tsx"]
     },
     "source:examples/expo/src/Application.tsx": {
       "fingerprint": "4bcf9b299505e2cbc7962830e442eceab6a36847df50aede0954cfab49e5384b",
@@ -1078,28 +1086,24 @@
       ]
     },
     "source:examples/expo/src/network/appActivity.ts": {
-      "fingerprint": "d3f72ae56eda6e8f665287698dc4d26661f152e65f19dcc3c43262c0855c8c9c",
+      "fingerprint": "ee078dea85b1396a763fa9d0aac9d2ea6b543e660a04a95caf5f32fada65ab62",
       "snapshot": {
-        "examples/expo/src/network/appActivity.ts": "d7d1991233470ff689de74dbe1d908c1d8e8f2e21427195d241df4077b5ebce9"
+        "examples/expo/src/network/appActivity.ts": null
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: examples/expo/src/network/appActivity.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/expo/src/network/appActivity.ts"]
     },
     "source:examples/expo/src/network/reach.ts": {
-      "fingerprint": "44fd217a209385afdbfdf83b7b71ea6ffe9bc0228ac208c933146786df111182",
+      "fingerprint": "e17e9e075656adca4599b5e969e28af6bff121f4a33453ae86295d320b3ea963",
       "snapshot": {
-        "examples/expo/src/network/reach.ts": "f0abefea4705e56e36c283eddbcac9379ffc800deab5cc30f9f8754e1fc252fd"
+        "examples/expo/src/network/reach.ts": "b9a9ab659c7e87dc0a06a8c703404835a8450e2c30e47fa0c0878258fced74c9"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: examples/expo/src/network/reach.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/expo/src/network/reach.ts"]
     },
     "source:examples/expo/src/network/readHealth.ts": {
       "fingerprint": "904e3a9b1b4ecf912fc0e3b9498e1c3b314680a9e2d8b39714c422e58194bd0f",
@@ -1714,16 +1718,14 @@
       ]
     },
     "source:examples/shared/darkroom/network/requestChecks.test.ts": {
-      "fingerprint": "177564dccf54b096c6a408bcb8bbc7e0fdc00c3e408959197c9aec91e78df44d",
+      "fingerprint": "ee884589a6679877c86eee7e43e51132aef3da9a23d595d5ddcdd9b932964b34",
       "snapshot": {
-        "examples/shared/darkroom/network/requestChecks.test.ts": "3137c9cf0a90a2076093be01d505070f5e8b567a9fae122c891e77a6bea4a340"
+        "examples/shared/darkroom/network/requestChecks.test.ts": "3f6c44cc2c95999831b58046516fe4379fe3fb242a632ff4dfd7abea6f051575"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: examples/shared/darkroom/network/requestChecks.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/shared/darkroom/network/requestChecks.test.ts"]
     },
     "source:examples/shared/darkroom/network/requestChecks.ts": {
       "fingerprint": "6f88d731f3d7db2b4dca54580777a87e3a8d83c4da64fc1b5c7c62a13f769deb",
@@ -1774,15 +1776,15 @@
       ]
     },
     "source:examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts": {
-      "fingerprint": "cae39bf988d2859440cadba14ff4ae46d321b98fc39317c0669be22770d586be",
+      "fingerprint": "557eaf5e7333b1f9282f05661568ce2410d455e7fa535093d059ac8073974f83",
       "snapshot": {
-        "examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts": "cb95649b1a8739d10070762b4d088cd933fcac4ae6f2c00178f54a9cc6e0193c"
+        "examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts": "2caf158d17ad6a00a96349b5a8caddfa29ea6f1e29ad3ae4f72d666c988a156c"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "examples/shared/darkroom/runtime/createDarkroomRuntime.test.ts"
       ]
     },
     "source:examples/shared/darkroom/runtime/createDarkroomRuntime.ts": {
@@ -1810,16 +1812,14 @@
       ]
     },
     "source:examples/shared/darkroom/runtime/startDarkroom.ts": {
-      "fingerprint": "8718de9bb8f30948c18d5298a219d9d7f9c50237cf6fab2997fcb8fa603f6f91",
+      "fingerprint": "d20da1f743afcedca8cc053a750aee15133ea1e3facedb7a7ab8ef832b6fd3ea",
       "snapshot": {
-        "examples/shared/darkroom/runtime/startDarkroom.ts": "6446488861b2525e4122b4049388be2a47fe563ec17868954678727b9e53a401"
+        "examples/shared/darkroom/runtime/startDarkroom.ts": "e10fe70093f4bc798bce56062a4372de3242eee1d26cf5b89130d45f54d87d01"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: examples/shared/darkroom/runtime/startDarkroom.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/shared/darkroom/runtime/startDarkroom.ts"]
     },
     "source:examples/shared/darkroom/runtime/types/DarkroomServices.ts": {
       "fingerprint": "da42557f1b0cdd39877e73c8ede8a4b3a4091d6858cbf343aafea9b8205230eb",
@@ -2660,15 +2660,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": {
-      "fingerprint": "dca2009995c1ce3278eb5e3cb5506c6431f83fa5cb37530e73a277b0db393b47",
+      "fingerprint": "3765fe1ae9c2a51b18696214bc021f6b74083d73d7553c8dc9f6482954df783a",
       "snapshot": {
-        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "e6cfedf6effa8ae93ce7a99fe661b88d52118621fba2d86e8440820139a4863d"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts": "a31eec0f5ff7f2e5eaaeacb4643bfc52d556fa9349936b69531532b6d7818059"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
-      "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/endpoints/EndpointRegistry.ts"
+        "packages/core/src/utils/internal/endpoints/EndpointRegistry.ts"
       ]
     },
     "source:packages/core/src/utils/internal/endpoints/isExpired.test.ts": {
@@ -2924,28 +2924,24 @@
       ]
     },
     "source:packages/core/src/utils/monitoring.test.ts": {
-      "fingerprint": "cce2135a2591f70e983bbffdee05bb39d37e7e7f2f227d98b5520209c9545126",
+      "fingerprint": "4d4a8a5a5aaae796287c91ca881ad2c21716a7ecab3b0bb42301f45c07d2e4a5",
       "snapshot": {
-        "packages/core/src/utils/monitoring.test.ts": "bbb21160fefaf0b5f40e363d0402b0351cd5c99a539900d2da32703c7f645a46"
+        "packages/core/src/utils/monitoring.test.ts": "654c50fcb6d3f74e360ea5746e4964f850b6164b6802f226de9e1554be5de7e1"
       },
-      "head": "f28c85078280e65361f0c0dbba32bcea123de289",
-      "outcome": "no-change",
-      "reason": "Only a test changed.",
-      "evidence": [
-        "Changed: packages/core/src/utils/monitoring.test.ts at f28c85078280e65361f0c0dbba32bcea123de289"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/utils/monitoring.test.ts"]
     },
     "source:packages/core/src/utils/reentrancy.test.ts": {
-      "fingerprint": "81673e9b95b5d8570f137988ce2a35ebe714f4747420ecb6b8fa688daa004575",
+      "fingerprint": "a209921c114284341074d5b68e3ca7668b492e2e76e16fcb7850db90deac01e8",
       "snapshot": {
-        "packages/core/src/utils/reentrancy.test.ts": "83c3c7700ceca914c1a69508fa3baae43a676570d01650fbfde2e5348c5337e6"
+        "packages/core/src/utils/reentrancy.test.ts": "7c5a6ca8feb5ecdc9db5d94c77b3758522042c291b4bee5292141c71087efdc2"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
       "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
-      "evidence": [
-        "Changed: packages/core/src/utils/reentrancy.test.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
-      ]
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/utils/reentrancy.test.ts"]
     },
     "source:packages/core/src/utils/runtime.test.ts": {
       "fingerprint": "4a353c3715d3a06d1751d381b718b404f751f3b1a3cd0fe82952c7d36725cb6c",
@@ -3030,16 +3026,14 @@
       ]
     },
     "source:packages/core/src/world/world.findings.test.ts": {
-      "fingerprint": "a48a18d60f3fa27e57a9e738196b20e27d34d84abf4cbb248f92f574c5641a05",
+      "fingerprint": "baa97136db695adb625835d7b682bd4565aa42b6a5fbe75fd69fec25bcbbee0f",
       "snapshot": {
-        "packages/core/src/world/world.findings.test.ts": "880fc4cb1e2b5ad5ae4fc4c6efeaaf7f87ab6c5f450fb40912993f275df59f0f"
+        "packages/core/src/world/world.findings.test.ts": "13cbc7830a4e8c263afe4f57995be327970fa356866d71792fa9276a14230eca"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
-      "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
-      "evidence": [
-        "Changed: packages/core/src/world/world.findings.test.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/world/world.findings.test.ts"]
     },
     "source:packages/core/src/world/world.fuzz.test.ts": {
       "fingerprint": "fe4cc8cc216c6a2ded13f9f897dfec9deb536032eb76aeae9d07ea3d07381491",
@@ -3522,24 +3516,24 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "9a937e8acf935b53f4dccdff4eee55c7facf0941a7d5d69ed25e28da419bbf4d",
+      "fingerprint": "c520154b345ba77d7bba430a535dada9ae3693c951298997ea856e1a3f2a6223",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "e47d99069d22f47a4a81a63c6ccfab41c396fd0fd9e621267c03b4e45643eca6"
+        "packages/core/src/laws/createApp.fixture.ts": "04a91c4270be7391f83f34e82d67debb32098b2df15e1e25a177036cec153b57"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
-      "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
-      "evidence": ["Changed: packages/core/src/laws/createApp.fixture.ts"]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/laws/createApp.fixture.ts"]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
-      "fingerprint": "bb2aba99dba2f09a70aeb08202aa834bc43039f518b979c1f527a19b71f3217d",
+      "fingerprint": "f653cf39cfd3a3ff483aaa73145f6ea8054a1f45273bc98f48df5bc7bce1f5f9",
       "snapshot": {
-        "packages/core/src/laws/findBroken.fixture.ts": "9d5315d27914dcb98778d84910d44daf41deeb988d2a21f7a461ae5f229d0fca"
+        "packages/core/src/laws/findBroken.fixture.ts": "17cb7d59b317cf92b23d7a052bc9ed2533bdb4f6c02c20b4cc6a41d1f4654d11"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
-      "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
-      "evidence": ["Changed: packages/core/src/laws/findBroken.fixture.ts"]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/laws/findBroken.fixture.ts"]
     },
     "source:packages/core/src/laws/listOrders.fixture.ts": {
       "fingerprint": "b32f805c960201f085b8990c7600d0575049a60e70d660cb74f4c427c2a0ad69",
@@ -3566,14 +3560,14 @@
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
-      "fingerprint": "d867c9579ca106b57a269e3a68ce5ba1bc4de14498be1e640bef6bcba26aeb26",
+      "fingerprint": "816db7858e1f6fd7edc151d64a87191835f136147f0b67650a5ba957e3dafaea",
       "snapshot": {
-        "packages/core/src/laws/playStory.fixture.ts": "1162390c64c04668b79c2abab9d6d3d046db428fa2af3107caf1a565a6608203"
+        "packages/core/src/laws/playStory.fixture.ts": "5f484d01352b4c9090adf5dad2353b7e89ded4689e6751008b96a86b8221e838"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
-      "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
-      "evidence": ["Changed: packages/core/src/laws/playStory.fixture.ts"]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/laws/playStory.fixture.ts"]
     },
     "source:packages/core/src/laws/types/Act.ts": {
       "fingerprint": "319f6f82f9d11e4c3672b6b16305f14af2fdd6a4d46307d482fbbefbd58c0b8d",
@@ -3802,14 +3796,14 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "c7290c26b3822f23dabaa03b558a51885b0bf946ff07b487b7962c4e4a85263b",
+      "fingerprint": "c93810d8c465ce7c7a050f7f98d4bdf7ec3292aa87247eb90a3591c1fae3af98",
       "snapshot": {
-        "scripts/mutants.mjs": "53e565623646405808aeae4981db082f5c12d9f94cda577cb89698ee5cf3d767"
+        "scripts/mutants.mjs": "4f931b81a55da338b687caabc74988d8d8e964d2f3674b63e2ec6877ee0de8b3"
       },
-      "head": "a787151137c27168f8aaad9dd12c6ab0cb3df2b6",
-      "outcome": "no-change",
-      "reason": "What a listener or an onError does in the middle of a change no longer ends monitoring or an evaluation. The skills promise that already, and no guidance changes.",
-      "evidence": ["Changed: scripts/mutants.mjs"]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "56a0cfb12b893132641e686fa1174989a20159f19613a8cb09d2c46d98a8fc40",
@@ -4002,16 +3996,14 @@
       ]
     },
     "source:evals/notes/solution/src/createSync.ts": {
-      "fingerprint": "fe41d6fc91d699c0868373bb86fb7bfb80463368c678c4e265de524387561c3f",
+      "fingerprint": "9dc8b66e29cef27e0f4af640c627eba9825a74a0e337fd8fc2e29203d2affa13",
       "snapshot": {
-        "evals/notes/solution/src/createSync.ts": "7abe27e0f9e9fe7250b063c7e97f410eb525ea2c0da4ba59c8bd5692b4ffce0a"
+        "evals/notes/solution/src/createSync.ts": "1a0c0acdd48446608246be493bca794f8b115928823dfd38085e647ceb988534"
       },
-      "head": "db17a8ba6e72906149804eac2863063e48c55d97",
-      "outcome": "no-change",
-      "reason": "Only the solution of the eval",
-      "evidence": [
-        "Changed: evals/notes/solution/src/createSync.ts at db17a8ba6e72906149804eac2863063e48c55d97"
-      ]
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["evals/notes/solution/src/createSync.ts"]
     },
     "source:evals/run.mjs": {
       "fingerprint": "002147643a0acfd90d1b687e14693beca3d42fea13d2ae145afc3e18f4984c00",
@@ -4036,6 +4028,136 @@
       "evidence": [
         "Changed: packages/core/src/utils/internal/conditions/deriveCondition.ts"
       ]
+    },
+    "source:docs/examples.md": {
+      "fingerprint": "b8326577ffd4a53d07daeb01a2e52240ac9ff101de8e5e93bbad02d33f9a2b59",
+      "snapshot": {
+        "docs/examples.md": "28aa51157d8263e3351c0b5216a1b464ef82135d693c8b57b8b8d3532e9fa528"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["docs/examples.md"]
+    },
+    "source:docs/integrations.md": {
+      "fingerprint": "d48c42c828c79e8871f8d48821dc0a01df8659a51fcae5a67b8209e00aef6715",
+      "snapshot": {
+        "docs/integrations.md": "4d174e55a4e5c11f8a7b5e5d0254155f2db30767f38ffbca463e9950806a4e56"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["docs/integrations.md"]
+    },
+    "source:examples/expo/README.md": {
+      "fingerprint": "a3584b396e6ecde9663966c7093419c8e06f42421568af944fc1e257b7f7d30b",
+      "snapshot": {
+        "examples/expo/README.md": "267091211bb3d5bab520a4d8ea537c3d42eb5010643d30eab8cd544026de2a18"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/expo/README.md"]
+    },
+    "source:examples/expo/src/network/pulse.ts": {
+      "fingerprint": "8a3a202b4700c4907d94347083dc44ac364b402150048af912a6b721df14f893",
+      "snapshot": {
+        "examples/expo/src/network/pulse.ts": "ce96446fd4e9fc6999269f5eec67fd220d86c26c9963ad271113ba8e3d882118"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/expo/src/network/pulse.ts"]
+    },
+    "source:examples/shared/utils/createPageActivity.ts": {
+      "fingerprint": "95d4e1d5af618637061c98fabfcd49c8a6749978c6d29fadad979007d95fe9f8",
+      "snapshot": {
+        "examples/shared/utils/createPageActivity.ts": null
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["examples/shared/utils/createPageActivity.ts"]
+    },
+    "source:packages/core/src/types/Activity.ts": {
+      "fingerprint": "14f410453910b389a07c3947e59a460664e8658689aa82303074c4dda1b4c509",
+      "snapshot": {
+        "packages/core/src/types/Activity.ts": "4a21a635f20f31847218963102058b44705c661602eaa6ff0589aa97313c395f"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/types/Activity.ts"]
+    },
+    "source:packages/core/src/utils/Reach.contracts.ts": {
+      "fingerprint": "c3d9fca7b22e80a3b8cbe2a5dcfd1895f1e3b5e784e6545e948f2eeeff99bfa2",
+      "snapshot": {
+        "packages/core/src/utils/Reach.contracts.ts": "c4748d3c08b0fea0ba71099c57bc3659da135ea85624b2bf13b963424277e6a0"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/utils/Reach.contracts.ts"]
+    },
+    "source:packages/core/src/utils/Reach.fixture.ts": {
+      "fingerprint": "a4c82be0dc8d179462ee0eb30977124d357dd588f2083411cab5e108f92fe323",
+      "snapshot": {
+        "packages/core/src/utils/Reach.fixture.ts": "166b3d3870d675591b440d7bd67f6fa8d51ff40ad1588c8eb27ca5e569efff49"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/utils/Reach.fixture.ts"]
+    },
+    "source:packages/core/src/utils/pulse.test.ts": {
+      "fingerprint": "66fc7b8266ce75534e5c8f353a06b0915d15a1afea7b7bf1d89beb6df6343ad5",
+      "snapshot": {
+        "packages/core/src/utils/pulse.test.ts": "6f5b3aed7b40681a03e1af92bf6f717ed93ccecb0a2a7649e270f24e6759febd"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/utils/pulse.test.ts"]
+    },
+    "source:packages/core/src/world/applyStep.fixture.ts": {
+      "fingerprint": "46fe7e97e1f0aff338eb8f09f2d513ad459c52a95605b2a4f2113caf54bc72b5",
+      "snapshot": {
+        "packages/core/src/world/applyStep.fixture.ts": "eedfdedb74ab7352e1a38d664c402d84c8ec12f90b94c6d9a7d34bf636c95e4e"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/world/applyStep.fixture.ts"]
+    },
+    "source:packages/core/src/world/createRig.fixture.ts": {
+      "fingerprint": "e8ee7b75f6d61ec9681a1a7985f5bb14d2c313fd8789a4b9ab205fcad4527858",
+      "snapshot": {
+        "packages/core/src/world/createRig.fixture.ts": "515fb9bccfe054f7fb982dbe9bf415b37755daed56666d59faeddde8e02ab9a9"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["packages/core/src/world/createRig.fixture.ts"]
+    },
+    "source:scripts/snippets.modules.d.ts": {
+      "fingerprint": "fb7f4ef286bbdb4b3d2140b2fc09618ec377606837d2e0849914d495effbc02c",
+      "snapshot": {
+        "scripts/snippets.modules.d.ts": "f2bd3a2515d68fea1d0459116fc282b85035acf6bd9b2d55e8783c9a32ff296d"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["scripts/snippets.modules.d.ts"]
+    },
+    "source:scripts/verify-lint-rules.mjs": {
+      "fingerprint": "8af467d3329bef82f5edc5ab2592f839deff6207ea34a31285c28c371634c4c5",
+      "snapshot": {
+        "scripts/verify-lint-rules.mjs": "7509867c5e85ce5b7b102dab2445a143c7db0ad08c009617f2672b16eea732f7"
+      },
+      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
+      "outcome": "updated",
+      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
+      "evidence": ["scripts/verify-lint-rules.mjs"]
     }
   }
 }
