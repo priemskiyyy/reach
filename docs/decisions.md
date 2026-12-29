@@ -69,9 +69,9 @@ A scope source is subscribed while the runtime runs, and every read and check re
 
 ## Verified with fakes, and by hand once
 
-The adapters are tested against fakes modeled on the SDK sources and against the real SDK types. On 2026-10-02 the Expo example also ran by hand, as Release builds, on an Android emulator and an iOS simulator, over NetInfo and the HTTP endpoint; [the verification matrix](verification.md#run-on-an-android-emulator-and-an-ios-simulator) says what was seen. No physical device has been used. The documentation claims no more than each of these items says:
+The adapters are tested against fakes modeled on the SDK sources and against the real SDK types. On 2026-10-02 the Expo example also ran by hand, as Release builds, on an Android emulator and an iOS simulator, over NetInfo and the HTTP endpoint; [the verification matrix](verification.md#run-on-an-android-emulator-and-an-ios-simulator) says what was seen. It also ran on [two phones](verification.md#run-on-two-phones). The documentation claims no more than each of these items says:
 
-- Real NetInfo and Expo Network reports on a physical iOS or Android device. NetInfo's were seen on an emulator and a simulator, and Expo Network's were not seen at all.
+- Real Expo Network reports, which were not seen at all, and NetInfo's on a physical device beyond Wi-Fi and airplane mode.
 - Native start, stop and start again for Expo Network, and for NetInfo on a physical device. Five lease cycles of NetInfo ran on an emulator and a simulator, and whether events still arrive after a restart on iOS was not checked.
 - Real browser `pagehide`, `freeze` and Network Information events. Chromium's `offline` and `online` pass in a Playwright check, by hand and in CI: the example tour, `pnpm test:examples`, takes Chromium offline and back, and the browser adapter reports each change.
 - React Native HTTP clients other than `fetch` honoring abort through the HTTP endpoint. React Native's `fetch` aborted a request at its deadline on an emulator and a simulator, and Node's own `fetch` is verified: the HTTP tests abandon a real loopback connection on a timeout and on a network change.

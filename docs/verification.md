@@ -4,7 +4,7 @@ description: "What is verified for Reach and how: the specification's cases in t
 
 # Verification matrix
 
-Reach claims only what has been verified, and says how. Most of it is verified in process. Two runs by hand are recorded below: an Android emulator and an iOS simulator on 2026-10-02, and [two phones](#run-on-two-phones) on 2026-12-28. What still needs a device or a real browser is listed here until someone runs it.
+Reach claims only what has been verified, and says how. Most of it is verified in process. The runs by hand are recorded below: an Android emulator and an iOS simulator on 2026-10-02, and [two phones](#run-on-two-phones) on 2026-12-28 and [with a Pulse](#the-same-phones-with-a-pulse) on 2026-12-29. What still needs a device or a real browser is listed here until someone runs it.
 
 ## Verified in the repository
 
@@ -121,6 +121,16 @@ On 2026-12-28 the same example ran by hand, as Release builds, on an iPhone 12 P
 - **Android.** Wi-Fi off read as offline and Wi-Fi on as online again. Wi-Fi that was lost in the background read as offline on the return. The endpoint was `unavailable` when its server stopped, `available` when it was back, and unknown after a sign-out. A start in airplane mode read as offline with an endpoint that was never checked, and as online after it.
 - **iPhone.** The type was Wi-Fi, the endpoint `available`, and both stayed so after the background. No network change was made.
 - **Not seen.** Mobile data, because the Android phone had no SIM card, and `@priemskiyyy/reach-expo-network`.
+
+### The same phones with a Pulse
+
+On 2026-12-29 the example ran on both phones as Release builds of commit `41e8d3f`, where the activity comes from a Pulse. A counter in front of the fixture server saw each check. The interval was 15 s.
+
+| Step                                                                             | iPhone 12 Pro                                                                                           | Galaxy A14            |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------- |
+| Notification Centre or the notification shade over the app for 18 s, then closed | The check of the interval came, and closing it made none                                                | The same              |
+| 19 s in the background                                                           | One check 0.8 s after the command for the home screen, which takes about a second itself, and then none | No check              |
+| Back in the app                                                                  | One check after 0.8 s, with the time of the command that opened it                                      | One check after 0.2 s |
 
 ## Ten minutes with a real phone
 

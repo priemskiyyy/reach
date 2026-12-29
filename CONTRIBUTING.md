@@ -45,7 +45,7 @@ What must be true whatever happens has two homes. `packages/core/src/world` play
 
 `pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs` one at a time, in what Vitest loads and never in a file, and fails when no fixed test notices one. A fix gets a mistake of its own there. `pnpm attack` runs all of that for minutes, one after the other, and the nightly workflow runs the same command. `pnpm attack races` runs only that one.
 
-Every check in CI runs against fakes, but one: `pnpm test:examples` drives the example tour in a real Chromium. The one native run was by hand, on an Android emulator and an iOS simulator. What a device or a real browser still has to verify is listed in [the verification matrix](docs/verification.md) and [the decision record](docs/decisions.md).
+Every check in CI runs against fakes, but one: `pnpm test:examples` drives the example tour in a real Chromium. The native runs were by hand, on an Android emulator, an iOS simulator and two phones. What a device or a real browser still has to verify is listed in [the verification matrix](docs/verification.md) and [the decision record](docs/decisions.md).
 
 ## Documentation
 
