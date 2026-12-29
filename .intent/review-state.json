@@ -56,11 +56,11 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "64b69fb9ecbeda6d5c1bd53ad368d15dea3a3458fbe88bf76c8ec6d40e1700ef",
+      "fingerprint": "6cd0123382ceeebee4fac07d4c225bf83c00af1e5d27e215413932a2b8ba1dc6",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
-        "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
+        "packages/adapters/netinfo/README.md": "c7907e2b235b080e40d33ee835080d964f57b33dc5c90646128e73b39d8ac369",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "4819eaa5bf05dfd08e53600e8445dbcc388faf8e77e087a1a0c8f2abb645d87b",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
@@ -68,10 +68,10 @@
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
-      "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser().",
-      "evidence": ["packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md"]
+      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
+      "outcome": "no-change",
+      "reason": "It says nothing about what changed in these files.",
+      "evidence": ["packages/adapters/netinfo/README.md"]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
       "fingerprint": "a8f9b877219f7c7606cd2f3ea26b74137762f8a690cc514fd2d81f3561f3e34a",
@@ -273,7 +273,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f403d8ca2d479d5d2d1476bb409b9e1b5364c6c27d5b7d21f269384b5a676e5b",
+      "fingerprint": "1c5ce34e0ebbc77f1874e5e0b7bae9dac9a64189a0bc5cb06d5bb81c83e2c77a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9e5a39038966e01e0f1480fd267cb68cde641974b5744caf0e10748f9ee96a94",
         "_artifacts/skill_spec.md": "f3f224b1b05ef8061a30b3a195c1880f26ce02863ac8b789ba54178bc9d4a00c",
@@ -315,7 +315,7 @@
         "packages/adapters/http/src/http.ts": "1ddd4ee0fa3b069e6dba281d15e174f3221dd934c2c40dd105265b318cfce245",
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
         "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7",
-        "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
+        "packages/adapters/netinfo/README.md": "c7907e2b235b080e40d33ee835080d964f57b33dc5c90646128e73b39d8ac369",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "4819eaa5bf05dfd08e53600e8445dbcc388faf8e77e087a1a0c8f2abb645d87b",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
@@ -392,14 +392,10 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
+      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
       "outcome": "no-change",
       "reason": "It says nothing about what changed in these files.",
-      "evidence": [
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md",
-        "packages/core/skills/reach-runtime/references/activity.md"
-      ]
+      "evidence": ["packages/adapters/netinfo/README.md"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "62f35d508e0484a233b9673bbd5e779057e0d359718219554e76bf60b5abb76c",
@@ -600,13 +596,13 @@
       ]
     },
     "source:docs/decisions.md": {
-      "fingerprint": "ab584fb326ab84c9471bb31bf1d5436e45e44458d2b136e1050450c07e3628df",
+      "fingerprint": "e1ca5d848a17c1be833eb28e95ae4775dbcf7716c5befb4c0407426d8d009018",
       "snapshot": {
-        "docs/decisions.md": "5d062b9b6ab0150bfa94755753c9b276ae50e29dcdb4ec8bf0e2125da65c1e1b"
+        "docs/decisions.md": "52ec82b2413eb344835da8bbf759717f7b48533ff9a7ccb7d3a1488118eff88e"
       },
-      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
       "outcome": "updated",
-      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "reason": "It says what two phones showed. Nothing changes for a user.",
       "evidence": ["docs/decisions.md"]
     },
     "source:docs/tsconfig.json": {
@@ -622,13 +618,13 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "a8642ae053a54bfa9f41a77ea35782a86905c8e86eeb2b1dd721c75bdd9824d8",
+      "fingerprint": "53634acd372a5140521ba994ef2f2adb1ebca2c9da3ac20d553ae2a276025d7b",
       "snapshot": {
-        "docs/verification.md": "792705c1c3a6b030f27a4b16983d02a0b49a6ba95d89f55c88fe5c1035fa16d4"
+        "docs/verification.md": "a60e785a80d3e4ee9b4b5d8ec30deb31a4a2c04290863bd447de61d9b948be32"
       },
-      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
+      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
       "outcome": "updated",
-      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "reason": "It says what two phones showed. Nothing changes for a user.",
       "evidence": ["docs/verification.md"]
     },
     "source:eslint.config.js": {
