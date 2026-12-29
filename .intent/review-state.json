@@ -19,21 +19,21 @@
       "evidence": ["packages/adapters/browser/skills/browser-adapter/SKILL.md"]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "50c788793cb1b7e1062ea074e5be826229dee3559e39b469ce9654631715b9b2",
+      "fingerprint": "bc99f16278657842163b04a324a6ac74ba951865624022809c92e6db80119c0b",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "4bd2f01541df1a61e4c029f4420d922a8f0639c0369a321cc1a5dbcd3767ddd1",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "eb5e193d0360ba987a22d830f8bf7bb01ce6f56d1aefaedaeaf5545baf2eac1c",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "9ec08f17f355620833d689d6ec50ddda0ea1fe83",
+      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "Says that the Pulse of a web build needs browser().",
       "evidence": [
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
       ]
@@ -56,21 +56,21 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "92a6a5e9e2ba62fad55c478c255ab410b3f1b9f5a3c064e0604256d9d5333ec0",
+      "fingerprint": "64b69fb9ecbeda6d5c1bd53ad368d15dea3a3458fbe88bf76c8ec6d40e1700ef",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "63e42182d4f319a872ea75e0b5c22e0f79eee7bae79feedeed928c7ac8510f6a",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "4819eaa5bf05dfd08e53600e8445dbcc388faf8e77e087a1a0c8f2abb645d87b",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "9ec08f17f355620833d689d6ec50ddda0ea1fe83",
+      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "Says that the Pulse of a web build needs browser().",
       "evidence": ["packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md"]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
@@ -113,7 +113,7 @@
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "5c107f65c980db6a4860c73f58034460bbe24f327778c186da21e17339378877",
+      "fingerprint": "e86348b6c644b9057ced6c0167e22b9b82b01a14cd682c57ab47ed09066bb28d",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
@@ -122,7 +122,7 @@
         "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "packages/core/skills/reach-runtime/SKILL.md": "f6134d2eca909876d00a9e7c5d9e0aaa8a8d2df68e294226a7ec6febd4156e55",
-        "packages/core/skills/reach-runtime/references/activity.md": "c68539a0911381b21cfc023bf41b0ee2e465a34c6def9c4b239de1f61793df72",
+        "packages/core/skills/reach-runtime/references/activity.md": "ab7dbde60d832bb112cfcf883cf9941a923c7a0bc0d8b0814f4175d564d2fd70",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
@@ -133,10 +133,10 @@
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590"
       },
-      "head": "9ec08f17f355620833d689d6ec50ddda0ea1fe83",
+      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/core/skills/reach-runtime/SKILL.md"]
+      "reason": "Says that the Pulse of a web build needs browser().",
+      "evidence": ["packages/core/skills/reach-runtime/references/activity.md"]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
       "fingerprint": "07d787011ea1f025a12f8870796e9ee3dae553b4dcf876813b51e2460d3e0d01",
@@ -273,7 +273,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ecf57c9de8b099014ab878a3b50cece9174dd53122f30fa66245387b64fe1a8d",
+      "fingerprint": "f403d8ca2d479d5d2d1476bb409b9e1b5364c6c27d5b7d21f269384b5a676e5b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9e5a39038966e01e0f1480fd267cb68cde641974b5744caf0e10748f9ee96a94",
         "_artifacts/skill_spec.md": "f3f224b1b05ef8061a30b3a195c1880f26ce02863ac8b789ba54178bc9d4a00c",
@@ -305,7 +305,7 @@
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
         "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "4bd2f01541df1a61e4c029f4420d922a8f0639c0369a321cc1a5dbcd3767ddd1",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "eb5e193d0360ba987a22d830f8bf7bb01ce6f56d1aefaedaeaf5545baf2eac1c",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
@@ -316,7 +316,7 @@
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
         "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7",
         "packages/adapters/netinfo/README.md": "657f53b80eaaed9004f24f2c47be61097f1b6542f28371f93f41506dd13a38cf",
-        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "63e42182d4f319a872ea75e0b5c22e0f79eee7bae79feedeed928c7ac8510f6a",
+        "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "4819eaa5bf05dfd08e53600e8445dbcc388faf8e77e087a1a0c8f2abb645d87b",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
         "packages/adapters/netinfo/src/utils/getNetInfoCapabilities.ts": "f412e1348b47f95e77e69c3f937c102aab4039d2be30314b6f77e1b0737acadd",
         "packages/adapters/netinfo/src/utils/readNetInfoInternet.ts": "20d751a04c0c1ae3ba214e99f48425dacfe676805181ff69cd433ddcb29b216b",
@@ -325,7 +325,7 @@
         "packages/core/skills/endpoint-checks/SKILL.md": "61131812437119413e2aa02295747a34533705752d8f4cf02af27849369005df",
         "packages/core/skills/network-conditions/SKILL.md": "c49c76c3ce403b6960d9e9cef21ec821dbdbe576da6b797810b7ac3b7ef6b340",
         "packages/core/skills/reach-runtime/SKILL.md": "f6134d2eca909876d00a9e7c5d9e0aaa8a8d2df68e294226a7ec6febd4156e55",
-        "packages/core/skills/reach-runtime/references/activity.md": "c68539a0911381b21cfc023bf41b0ee2e465a34c6def9c4b239de1f61793df72",
+        "packages/core/skills/reach-runtime/references/activity.md": "ab7dbde60d832bb112cfcf883cf9941a923c7a0bc0d8b0814f4175d564d2fd70",
         "packages/core/skills/reach-runtime/references/diagnostics.md": "9ac9e322845b752773b340d2b78a5a506024d8e23648f10b60c4a3910a1e51cc",
         "packages/core/skills/reach-runtime/references/errors.md": "5041eede80f37baed8095b4ad77f7a82f14ef44d9045046d84f2088c9e41a0dd",
         "packages/core/skills/reach-runtime/references/native.md": "0daa433f6289adeb1f7b51806b08933619ed02712a09713a0466dfb2b004cdbe",
@@ -392,24 +392,13 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "9ec08f17f355620833d689d6ec50ddda0ea1fe83",
+      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
       "outcome": "no-change",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "It says nothing about what changed in these files.",
       "evidence": [
-        "packages/adapters/browser/skills/browser-adapter/SKILL.md",
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md",
-        "packages/adapters/http/skills/http-endpoint/SKILL.md",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md",
-        "packages/core/skills/endpoint-checks/SKILL.md",
-        "packages/core/skills/network-conditions/SKILL.md",
-        "packages/core/skills/reach-runtime/SKILL.md",
-        "packages/core/skills/test-network/SKILL.md",
-        "packages/core/skills/write-adapter/SKILL.md",
-        "packages/react/skills/react-reach/SKILL.md",
-        "packages/solid/skills/solid-reach/SKILL.md",
-        "packages/svelte/skills/svelte-reach/SKILL.md",
-        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md",
-        "packages/vue/skills/vue-reach/SKILL.md"
+        "packages/core/skills/reach-runtime/references/activity.md"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -519,13 +508,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "5a453c93aec15fbefd2920351bc030daf7cf09f7499d3d09efe782d27fa0e614",
+      "fingerprint": "1ed76184bcafb50f041ddb731344a60c93125e37d96d85bb4f4e7ac081cbc31f",
       "snapshot": {
-        "CHANGELOG.md": "e393ce544a166842e8a930a748ada40c7f4feafcf1c94b726311a6b188820ee7"
+        "CHANGELOG.md": "9e568d4c8102d4f5a9479a468cb4dbb8c89e123af653e48387ee07006b686a52"
       },
-      "head": "9ec08f17f355620833d689d6ec50ddda0ea1fe83",
+      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
       "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
+      "reason": "Says that the Pulse of a web build needs browser().",
       "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
