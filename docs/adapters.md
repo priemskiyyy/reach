@@ -6,12 +6,12 @@ description: "What each Reach source can observe, on what basis, and which one t
 
 One Reach reads one source. Choose it by platform:
 
-| Platform                  | Adapter                                              |
-| ------------------------- | ---------------------------------------------------- |
-| a browser                 | `browser()` from `@priemskiyyy/reach-browser`        |
-| React Native, Expo SDK 57 | `netInfo()` from `@priemskiyyy/reach-netinfo`        |
-| Expo SDK 58 and later     | `expoNetwork()` or `netInfo()`                       |
-| tests                     | `createMockNetwork()` from `@priemskiyyy/reach/mock` |
+| Platform              | Adapter                                              |
+| --------------------- | ---------------------------------------------------- |
+| a browser             | `browser()` from `@priemskiyyy/reach-browser`        |
+| React Native          | `netInfo()` from `@priemskiyyy/reach-netinfo`        |
+| Expo SDK 57 and later | `expoNetwork()` or `netInfo()`                       |
+| tests                 | `createMockNetwork()` from `@priemskiyyy/reach/mock` |
 
 ## What each one can tell
 

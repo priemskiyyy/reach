@@ -138,7 +138,7 @@ Reach keeps one application-owned model of network evidence: what a source repor
 | 1   | Reading `useNetworkState` beside Reach                | HIGH     | src/utils/readExpoInternet.ts               |
 | 2   | Gating a feature on metering                          | HIGH     | src/utils/getExpoCapabilities.ts            |
 | 3   | Requiring the internet on iOS                         | HIGH     | src/utils/readExpoInternet.ts               |
-| 4   | Installing it on Expo SDK 57                          | HIGH     | packages/adapters/expo-network/package.json |
+| 4   | Installing it on an Expo SDK older than 57            | HIGH     | packages/adapters/expo-network/package.json |
 | 5   | Expecting a refresh to confirm a disconnection on iOS | MEDIUM   | src/utils/trustsNoPath.ts                   |
 
 ### react-reach (8 failure modes)
@@ -213,7 +213,7 @@ Reach keeps one application-owned model of network evidence: what a source repor
 | network-conditions    | endpoint-checks | An endpoint's `available` condition is unknown until something checks it.                                      |
 | browser-adapter       | endpoint-checks | On the web, an endpoint is the only evidence that a service is reachable.                                      |
 | netinfo-adapter       | reach-runtime   | The Pulse as the activity source is explained in reach-runtime's activity reference.                           |
-| expo-network-adapter  | netinfo-adapter | NetInfo covers Expo SDK 57 and metering on Android.                                                            |
+| expo-network-adapter  | netinfo-adapter | NetInfo covers older Expo SDKs and metering on Android.                                                        |
 | write-adapter         | test-network    | The conformance suite proves the adapter; the mock network tests the application.                              |
 | test-network          | react-reach     | Component tests render the binding's provider over a Reach built on the mock network.                          |
 | tanstack-query-online | browser-adapter | The condition to pass depends on what the platform's adapter reports.                                          |

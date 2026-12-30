@@ -26,7 +26,7 @@ On the web NetInfo is not a native source, so the adapter is unavailable and Rea
 
 ## Using Expo Network instead
 
-`@priemskiyyy/reach-expo-network` maps `expo-network` 58, which ships with Expo SDK 58. On that SDK, install `expo-network` and swap the adapter in `src/network/reach.ts`; nothing else changes:
+`@priemskiyyy/reach-expo-network` maps `expo-network` of Expo SDK 57 and later. Install `expo-network` and swap the adapter in `src/network/reach.ts`; nothing else changes:
 
 ```ts
 import { expoNetwork } from "@priemskiyyy/reach-expo-network";

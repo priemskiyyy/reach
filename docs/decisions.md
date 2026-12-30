@@ -54,7 +54,7 @@ Parts of the specification that no source, adapter or binding used, removed rath
 - Three cases of the specification's stock fetch helper follow from that choice. An opaque response (T072) and a missing `fetch` (T075) are the client's to handle. A preparation that throws inside `request` (T074) is a rejected request, so a failure, because nothing tells it apart from a network error. What can fail before any request is sent, such as a missing token, belongs in the endpoint's `scope`: a `null` key refuses the check and leaves the endpoint unknown.
 - The native adapters take the SDK and `Platform.OS` as options instead of importing them, so no package imports `react-native`, NetInfo or Expo. Anywhere but iOS and Android they are unavailable; the browser adapter is the web integration.
 - The HTTP `request` receives the check's own context, `{ signal, scope }`, rather than a type of its own.
-- The Expo Network mapping was read from the iOS and Android sources of `expo-network` 58.0.1, which is the oldest version the peer range admits.
+- The Expo Network mapping was read from the iOS and Android sources of `expo-network` 58.0.1. On 2026-12-30 those of 57.0.3 and 58.0.6 were compared with it, and the peer range starts at 57. One answer is different: on 57, a read on Android before 10 answers `UNKNOWN` when there is no network, which Reach already takes as `unknown`.
 
 ## Endpoint scope
 
