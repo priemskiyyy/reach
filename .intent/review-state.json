@@ -39,20 +39,20 @@
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
-      "fingerprint": "a8fa512cf6ca4880ba604aa3f88e61a3230c9fcd15818466af159c6143de5b19",
+      "fingerprint": "2d231bcdee935ae936759d57cf44a0e93e2cc64d1373daec572a968a3a2b9be7",
       "snapshot": {
         "docs/http.md": "fc7f286b832426dfea4735d7090845c763abd1fa053d362632db5c268cec28f4",
         "docs/troubleshooting.md": "9da2a4c86b527e4053757698f6d34331db95f8ae31cf6173c30b72c72e826a73",
-        "packages/adapters/http/skills/http-endpoint/SKILL.md": "ee196c25965221b0255a8f3ccc08f3db553e1a53a04635ebd79b9fbac4cbd3e3",
+        "packages/adapters/http/skills/http-endpoint/SKILL.md": "05cd8c5a3b6b4924cf10d438093a65790922615382b24c4d9a4acc1493e7acd3",
         "packages/adapters/http/src/http.ts": "1ddd4ee0fa3b069e6dba281d15e174f3221dd934c2c40dd105265b318cfce245",
         "packages/adapters/http/src/types/HttpEndpointOptions.ts": "28039c1cbff1dd3db75852f433de53b0fbff05e10e176c53909b7c9e537e6918",
         "packages/adapters/http/src/utils/sendRequest.ts": "4eb45dca182fa59f16af0a4d6dc5400ff963ebb59c57cff8e0e3daf81f024dd7"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/adapters/http/src/http.ts, packages/adapters/http/src/utils/sendRequest.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
@@ -92,12 +92,12 @@
       "evidence": ["packages/core/skills/endpoint-checks/SKILL.md"]
     },
     "skill:packages/core/skills/network-conditions/SKILL.md": {
-      "fingerprint": "cc67507925d5943de4a417deeeca658ece2cdbb1bd4b624a0dd5f215d8b91333",
+      "fingerprint": "a35604e5b70d1ab54521498d6af9e8eb442112ca1828e1930b8764371f3a9bfc",
       "snapshot": {
         "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
         "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
-        "packages/core/skills/network-conditions/SKILL.md": "c9342f7d84e5f45c5d1effe35b00cba168075270a79899ce066d6b1d94f0745d",
+        "packages/core/skills/network-conditions/SKILL.md": "c49c76c3ce403b6960d9e9cef21ec821dbdbe576da6b797810b7ac3b7ef6b340",
         "packages/core/src/types/ConditionState.ts": "3ddc85bd923d666776427f1441eb2ff161a24cfb0ad4e60e61fad9bbd0b4b2ad",
         "packages/core/src/types/NetworkRequirements.ts": "d73fd40cba5364b4583f0917e1e7b50b41772d07106dfa2f9e2d4263f6fbe454",
         "packages/core/src/utils/all.ts": "67381a2df13cfc7a0c773a9484ec23d27884786d167dc95d7bfa89626ed027b2",
@@ -105,11 +105,11 @@
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
         "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d"
       },
-      "head": "50cc4b6db4150f4b3ee8168d3d49cc2183d5cade",
-      "outcome": "updated",
-      "reason": "Dispatches on closed unions cover every variant: the diagnostics reporting table names every event type, each met-only check says why it ignores unknown, the tanstack-query skill lists all three unknown choices, and the duplicated react mistake is gone",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/core/skills/network-conditions/SKILL.md at 1c8ef8b767779c38cde35df3f6b1eee975f6057b"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
@@ -139,27 +139,27 @@
       "evidence": ["packages/core/skills/reach-runtime/references/activity.md"]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
-      "fingerprint": "07d787011ea1f025a12f8870796e9ee3dae553b4dcf876813b51e2460d3e0d01",
+      "fingerprint": "bf9c2ebebb1fe8eac964cf38523b936ad6c8967e54716e2dde17cbed230606a6",
       "snapshot": {
         "docs/testing.md": "8ab0ea02994efd14a7c4da9b4fd6baeee3f21858f2b126d389cd6fef62f9cc0f",
-        "packages/core/skills/test-network/SKILL.md": "8e24f758fd3ef0eaf47331b729c2735d04197d35e96bb545973ea98d15f74c54",
+        "packages/core/skills/test-network/SKILL.md": "ca348123b2eeec4255a26db60d079f01373054c9017b66b35a1d6ecc30e6439e",
         "packages/core/src/mock.ts": "3039b76ff6d6de345bf6cdbe9458ebb32267f8bb848c5fd043dbed4029bb8eb9",
         "packages/core/src/mock/createMockEndpoint.ts": "fe44fca1bfaab78d7ff8438a667a792af74803545fcff0d8aed35aa349040617",
         "packages/core/src/mock/createMockNetwork.ts": "3ff1e75cf8e0c83f5a9be22e06e94a433ce0ee8847c30e24883841dbefc71275",
         "packages/core/src/mock/createTestClock.ts": "4fdca1ac7af5b0213080acf4f4de4d94a3770e3137f1efbd9db6e3df92f074ae"
       },
-      "head": "37ccdaf733a9f761536bfcafca4063b78c152f86",
-      "outcome": "updated",
-      "reason": "Style and format pass: each skill opens with its rules, every high mistake shows its fix in code, and components act on network changes by subscribing",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/core/skills/test-network/SKILL.md at 37ccdaf733a9f761536bfcafca4063b78c152f86"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "dd9bd258762e1d3cdc112c8be1852fd0dc30c82f3773c08e9870bc2bdab24ccd",
+      "fingerprint": "1b6f3ff9b0f49390fae2a5f2b3588225d0160fba744e1f5eb583b16a3e3c19be",
       "snapshot": {
         "docs/writing-an-adapter.md": "61540bd59f336e2fd82341da9247c6889705db9e94148a3b6329c21049293d13",
-        "packages/core/skills/write-adapter/SKILL.md": "a96df72ba93240fa6f64ac87a6886899854dd3df407f49bfa1f1fc22b1263190",
+        "packages/core/skills/write-adapter/SKILL.md": "4ac9e3336bea246612d0ae215f876edb7dbc9291ff64e05758d87b26cf605043",
         "packages/core/skills/write-adapter/references/conformance.md": "c1bd4665edd86828bd7665f491fc3505afbaed44134cf716bd5c8b7ebe8232de",
         "packages/core/skills/write-adapter/references/contract.md": "e59384f44c870afd82247e42d8606a5639db46fcf2d2a25b04fc4a39eb9299b2",
         "packages/core/src/testing/testNetworkAdapter.ts": "94b287ae60b196268aa56df32f93acf923579099c709dd5da625ad56a2540abb",
@@ -170,19 +170,19 @@
         "packages/core/src/types/NetworkObservation.ts": "6c1a4990284cef083367c3b29cd3480c2f90b3fd3034c608c0b0f4dd0fa8d35f",
         "packages/core/src/types/NetworkSession.ts": "89a3c37f6e1e8af50203dab62aa20592616377a4dec9959f11d585770f36d280"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/references/conformance.md, packages/core/src/testing/testNetworkAdapter.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/react/skills/react-reach/SKILL.md": {
-      "fingerprint": "e45699795700baf751b9439196b0cda828ce3bffdb6254d2d0d4e93afcde90a2",
+      "fingerprint": "cea3b2998449c2b8ee097abe59d928c860aca8e598ea912f5a478d99537b978a",
       "snapshot": {
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
-        "packages/react/skills/react-reach/SKILL.md": "49c034bd98978485bdd07adfecd518895b8f9d9f8273e4ffb7458dbd1ea3e463",
+        "packages/react/skills/react-reach/SKILL.md": "3550e0e0856b942cc844c26d973063001e1420554521b28acc0f6d5d60857c01",
         "packages/react/skills/react-reach/references/server-rendering.md": "fc37c85b058e8af7bc524ecbee79394d08f167fc50bc200c0feb86003a0700c9",
         "packages/react/skills/react-reach/references/testing.md": "5a342b890f97133276fcc9675c98a5d6d145f26415ae2c95d892c659031f1dd8",
         "packages/react/src/constants/serverSnapshots.ts": "3fc39f2599ab28124f840349a53579507b2c25a36b72699fa5a5673f2d827ca0",
@@ -193,83 +193,83 @@
         "packages/react/src/hooks/useNetwork.ts": "f09db83e365435d37f435720708f8df7174ce9288ecea2b0eb603c1997fff585",
         "packages/react/src/index.ts": "9b0b49ded0b1b0c4476f9c63999d7b09aeb886ed18ccba732be2d1fad5a5e75b"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/solid/skills/solid-reach/SKILL.md": {
-      "fingerprint": "22d30c240df23225df4c7729868180ca0b65ea5bb6eca376d85810342c1c3cf4",
+      "fingerprint": "15fde8d9a0ecd78200237568d4935f7fdc31878caa9bd6f389bd12576bab917a",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
-        "packages/solid/skills/solid-reach/SKILL.md": "42a9b30b527b6943f348c47d36dfcfe1ac4e902bac49420ad79a86a2e01d2cdf",
+        "packages/solid/skills/solid-reach/SKILL.md": "a9c69c91545763bdb86eba05fb57a219059b6f1dc7f135d41f9e3f9ad78482b8",
         "packages/solid/src/context/ReachProvider.ts": "071a16194a1451bcbb01a37463d24e0c87620364351833f072ce6f0d8e3ed977",
         "packages/solid/src/index.ts": "5ea9e2164e0c5b8a09558022127cbca38405a8aa507aeb7ad688a06dbdb5c9ca",
         "packages/solid/src/primitives/internal/useSelectedValue.ts": "7817deb29933fbe9f40d3e80547d1f6c5afab9fe727ee9cc876f755e6fc98438",
         "packages/solid/src/primitives/useNetwork.ts": "4b677955f4ef00b06a8fcd5ea41168315c0eff0991cb5d2497350bbad6b63a68"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/solid/src/context/ReachProvider.ts, packages/solid/src/primitives/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/svelte/skills/svelte-reach/SKILL.md": {
-      "fingerprint": "e4043e5de94f2413fb6d09f90259f9bfd41b22ffa9379056a0371e8dd3e9ba3e",
+      "fingerprint": "ad6ff7f8cc5b11ef2454d16b0f60fe723c2d266e57e38efab6c140d5d9a4c252",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/svelte.md": "e4893cf1940b7d6a3d00b24b80e0f7a4ba2d9bba1cd45154a84e4b2a8f7f5927",
-        "packages/svelte/skills/svelte-reach/SKILL.md": "12d86e0038df42021e5120895e50c4a9739659c91ac27444a7410f261042cdfa",
+        "packages/svelte/skills/svelte-reach/SKILL.md": "bc55a759e222c57e58a5c398d632af4f36f58f5e6c226b8f255b8b122fe72f72",
         "packages/svelte/src/context/ReachProvider.svelte": "1592deef854c84d3c8db1c97a35366573ce106a63c613e6b215c71be1a0b914f",
         "packages/svelte/src/index.ts": "1ca465e4c27c295cc4d2b502960d4e9b6149fdf11d5df71ae0ff913e673efaf9",
         "packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts": "ae12fdc7a86ddbfad902bc7812982e3e628dc393e6bacc9830c282c31b74ef6c",
         "packages/svelte/src/utilities/useNetwork.ts": "e44b7dbeca6bfa309c4ec68981c6a43b088081ae29e40422d5cfa7cdf8e746c9"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/svelte/src/context/ReachProvider.svelte, packages/svelte/src/utilities/internal/useSelectedValue.svelte.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/tanstack-query/skills/tanstack-query-online/SKILL.md": {
-      "fingerprint": "b07e01a43ab0b186eaf1c9eacf706170fc306ca5e1939c90c5bccdde8aebf046",
+      "fingerprint": "b290f02bb2cd1a7ff6c8ba621078f6c61c3e140a5defa2a0151d11f512a315c5",
       "snapshot": {
         "docs/tanstack-query.md": "85282407c938bae8748dc74356ee7adea1fd7ccec4ba4743fde490c8bf5eb24b",
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
-        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "e942fb1a3dcbe6b85b93d856f126268b66ff97a7b10e0e46fd5bff3cb83fcd6b",
+        "packages/tanstack-query/skills/tanstack-query-online/SKILL.md": "16006d866a7f0e24a9943c645068eb73386d06abc251251672bb7eb2335f5a58",
         "packages/tanstack-query/src/toOnlineEventListener.ts": "ffec991285b7036bf0414a0b87f112993f54f1d6f04d8d017eb6ed0a213328c1",
         "packages/tanstack-query/src/types/OnlineEventListenerOptions.ts": "7ed95ff68650dc196c37fb3fcfd033ad741acbf443790df8f6f90735674ac9b5",
         "packages/tanstack-query/src/utils/readOnline.ts": "3d500ff3319d5228965d8fc1110046a31b659a396c39e308906313efd59dd86b"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/tanstack-query/src/toOnlineEventListener.ts, packages/tanstack-query/src/utils/readOnline.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "skill:packages/vue/skills/vue-reach/SKILL.md": {
-      "fingerprint": "36ac156488f4dc86fa3c83ef150102f855a6d0af8991bc75efc92edfb4b49f51",
+      "fingerprint": "166d9f5b67aa11618af73d68555390bda2056dc3c6000bc20e4b319d7a9b51df",
       "snapshot": {
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/vue.md": "4d4a6ee3d8bf98ec9f51eaed85b202d56798d6d1dac370422ab97e9dfb8ed6c3",
-        "packages/vue/skills/vue-reach/SKILL.md": "4c85c4a59ea2d34f6b644a69d7854a1116c0c3305ebc8caade66a098ebb08aa9",
+        "packages/vue/skills/vue-reach/SKILL.md": "f1e17fbf152cbf1c2c47781b30a7797ed9ea10ae7f09e11325e3d4270ec76bdf",
         "packages/vue/src/composables/internal/useSelectedValue.ts": "85d4bde132ba2930c7741ee3c5dbc95264f9e46bbdcae0fbf1a5340c033ebe9e",
         "packages/vue/src/composables/useNetwork.ts": "c1e305f5a67804f27515271b39b08f368a906b11f90b475af63a76dce31401a7",
         "packages/vue/src/composables/useReach.ts": "3ee7dedd19cdbedb1b58aa3a2ca864439d6a1333a23be5913f4bae003ea1be3e",
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "b094a43cf0d4e0a369a068e78efdd2786392fca8",
-      "outcome": "updated",
-      "reason": "The answer of a refresh that a newer report repeats, the trigger that waits for an abandoned check, and what the conformance suite now fails. The skills of the bindings name the same API, and their sentences about mounting and selecting hold",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
       "evidence": [
-        "Changed: packages/vue/src/composables/internal/useSelectedValue.ts at b094a43cf0d4e0a369a068e78efdd2786392fca8"
+        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
       ]
     },
     "planning:_artifacts": {
@@ -504,14 +504,16 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "1ed76184bcafb50f041ddb731344a60c93125e37d96d85bb4f4e7ac081cbc31f",
+      "fingerprint": "d71efa2108cf1a0fec269333c8cd6d9562782857fe69728c95e9ba343d62526b",
       "snapshot": {
-        "CHANGELOG.md": "9e568d4c8102d4f5a9479a468cb4dbb8c89e123af653e48387ee07006b686a52"
+        "CHANGELOG.md": "b8e9f021283e4b5866136a8b95b0b877d106f6e326bd44a5c8c7287c229ca6cc"
       },
-      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
-      "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser().",
-      "evidence": ["CHANGELOG.md"]
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "It says that JavaScript takes the bare text of 0.1 without an error, and that no automatic check runs then. The reference about activity says that such a source does not compile. That holds for TypeScript, which every skill is written in.",
+      "evidence": [
+        "Read the difference since the reviewed content, and packages/core/skills/reach-runtime/references/activity.md."
+      ]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "86d36b9bdbd229cbd01f4c649f8eec4d187a37ed2081a27c28630b3f3ebe8583",
@@ -584,15 +586,15 @@
       "evidence": ["README.md"]
     },
     "source:RELEASING.md": {
-      "fingerprint": "e7bdc683771c7a219f61d5ff074619766ef0c5494370cdbcbbcb58dd67a4f086",
+      "fingerprint": "dcf064b2b27d7ff68b959050e9180dcef045e64a923c362c31a46e10eed03d0c",
       "snapshot": {
-        "RELEASING.md": "9fa3e907c07869232576a155677228c22fccbd3352cfe5c1c15c53bf93b1e68d"
+        "RELEASING.md": "de2ea3175ffdc5513fba888f3af5b564b6346b114f13f589e92c5c3688d498d8"
       },
-      "head": "3db081b7b6abbfc031264176069fc60532aee64b",
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
       "outcome": "no-change",
-      "reason": "Development tools, workflows and where the example tour runs. The browser skill says nothing about either, and no API or behavior changed",
+      "reason": "The adapter for NetInfo ran on two phones, and before on an emulator and a simulator only. The skill of that adapter does not say where it ran.",
       "evidence": [
-        "Changed: RELEASING.md at 3db081b7b6abbfc031264176069fc60532aee64b"
+        "Read the difference since the reviewed content, and searched the skills for phones, emulators and simulators."
       ]
     },
     "source:docs/decisions.md": {
@@ -4010,14 +4012,14 @@
       "evidence": ["docs/examples.md"]
     },
     "source:docs/integrations.md": {
-      "fingerprint": "d48c42c828c79e8871f8d48821dc0a01df8659a51fcae5a67b8209e00aef6715",
+      "fingerprint": "6ce2e2e0145ef5ba85e946887484990798e9cede6bc15ff16b607a5c7d8b063c",
       "snapshot": {
-        "docs/integrations.md": "4d174e55a4e5c11f8a7b5e5d0254155f2db30767f38ffbca463e9950806a4e56"
+        "docs/integrations.md": "0018a491e7548e575a8332d183838781a2e42be59b66c30d70196c86d2d03b9a"
       },
-      "head": "2681748c3e1353f12943a1bbaf757fb4de01dbaa",
-      "outcome": "updated",
-      "reason": "activity takes the state of a Pulse. The skills that show an activity source are updated.",
-      "evidence": ["docs/integrations.md"]
+      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "outcome": "no-change",
+      "reason": "The same sentence as in the changelog, about the bare text of 0.1 in JavaScript.",
+      "evidence": ["Read the difference since the reviewed content."]
     },
     "source:examples/expo/README.md": {
       "fingerprint": "c99be513bd5371ba606c4566ae339148c96ec6fea00b8cf3e766c212f8020e85",
