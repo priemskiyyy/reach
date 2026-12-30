@@ -79,6 +79,9 @@ importers:
       expo-network:
         specifier: 58.0.1
         version: 58.0.1(expo@57.0.25)(react@19.3.0)
+      expo-network-57:
+        specifier: npm:expo-network@57.0.3
+        version: expo-network@57.0.3(expo@57.0.25)(react@19.3.0)
       jsdom:
         specifier: 27.4.0
         version: 27.4.0
@@ -274,7 +277,7 @@ importers:
   packages/adapters/expo-network:
     dependencies:
       expo-network:
-        specifier: '>=58.0.1'
+        specifier: '>=57.0.0'
         version: 58.0.1(expo@57.0.25)(react@19.3.0)
     devDependencies:
       '@priemskiyyy/reach':
@@ -3140,6 +3143,12 @@ packages:
     resolution: {integrity: sha512-ssnwz3ZuIgCbZj5A3J6NlhQrXZojg+BjkeWrOWqVJhyMHlV/A/cRT7s986chKku97BFt6ucmDu6/BCzrV45Wcw==}
     peerDependencies:
       react-native: '*'
+
+  expo-network@57.0.3:
+    resolution: {integrity: sha512-sxBTB5VS24GASXMFMpcgg4jZB4VVELl/b3TCR0joLfzp4g/PkFhQwvKnyAahuheykw605wZe6YGBDyR8Ixa7mA==}
+    peerDependencies:
+      expo: '*'
+      react: '*'
 
   expo-network@58.0.1:
     resolution: {integrity: sha512-y5ALvOzZo+9bIC8xlcNq3vkKFOEgVwJYfKa1sgKNMeZh3SXB34MF5AxQdtRJZrGfSSoAoKY/UhGHUVav06CNaw==}
@@ -8409,6 +8418,11 @@ snapshots:
   expo-modules-jsi@57.1.1(react-native@0.87.1(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0)):
     dependencies:
       react-native: 0.87.1(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0)
+
+  expo-network@57.0.3(expo@57.0.25)(react@19.3.0):
+    dependencies:
+      expo: 57.0.25(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@57.0.16)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.87.1(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+      react: 19.3.0
 
   expo-network@58.0.1(expo@57.0.25)(react@19.3.0):
     dependencies:

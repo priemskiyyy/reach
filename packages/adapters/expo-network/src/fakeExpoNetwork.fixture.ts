@@ -20,7 +20,8 @@ export const NO_PATH_STATE: ExpoNetworkStateLike = {
   isInternetReachable: false,
 };
 
-// Android's answer after an exception it swallows.
+// Android's answer after an exception it swallows. Before Android 10, a
+// read of the module of Expo SDK 57 answers the same without a network.
 export const FAILED_READ_STATE: ExpoNetworkStateLike = {
   type: "UNKNOWN",
   isConnected: false,

@@ -1,5 +1,6 @@
 // Typechecked, never run: Expo Network's real module and state satisfy the
 // structural types the adapter uses, so the adapter never imports it.
+// `tsconfig.expo-57.json` puts the module of Expo SDK 57 in its place.
 import type { NetworkState } from "expo-network";
 import * as Network from "expo-network";
 
