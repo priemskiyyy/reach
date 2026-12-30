@@ -3,9 +3,9 @@
   "baseline": "f8a4973d9dee91f1989b16bbe5d49b841dacd35a",
   "items": {
     "skill:packages/adapters/browser/skills/browser-adapter/SKILL.md": {
-      "fingerprint": "d96ff5f7fdeff61b50ddaf6340726df68b37135dddf36109802adbf67f573ca1",
+      "fingerprint": "3aecf20c6f9a739be040e2e68611901affde73cf245c5197793681699650e4c8",
       "snapshot": {
-        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
         "packages/adapters/browser/README.md": "b659b0f220208ea98c549314a598964eba4f21af5afa283ec700d9b5c31a0005",
         "packages/adapters/browser/skills/browser-adapter/SKILL.md": "747f50494a7293c9046126596c251d858b995ccb89802bc8c5c87be6e8ea8096",
         "packages/adapters/browser/src/browser.ts": "8fc90c3c182182848f05d9c7a44ea890830a992e0815a5ef94c2dd0e3d0b4a18",
@@ -13,27 +13,27 @@
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22"
       },
-      "head": "9ec08f17f355620833d689d6ec50ddda0ea1fe83",
-      "outcome": "updated",
-      "reason": "The version, the peer range or the changelog of the release. Nothing else changes.",
-      "evidence": ["packages/adapters/browser/skills/browser-adapter/SKILL.md"]
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "Read again. It names no Expo SDK, and nothing it says about the adapters changed.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "bc99f16278657842163b04a324a6ac74ba951865624022809c92e6db80119c0b",
+      "fingerprint": "b9ce762c7c678c756937a647e10a3961a40b2d42da8bd354a4c0c0a02a1edc78",
       "snapshot": {
-        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
-        "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "eb5e193d0360ba987a22d830f8bf7bb01ce6f56d1aefaedaeaf5545baf2eac1c",
+        "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
+        "docs/react-native.md": "4412df3600ced92f147ea13013a882beba5f3d27c42ce929e460d53921763b84",
+        "packages/adapters/expo-network/README.md": "12e2f2233456ebcae5c518001f540de7499798c886bd7fa0f694926303990735",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "34398008c6510b7caade245881f5593051d82656920c653101db471e6f1dfc76",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
       "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser().",
+      "reason": "It says Expo SDK 57 and later, what a read answers on Android before 10, and where the adapter ran.",
       "evidence": [
         "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
       ]
@@ -56,10 +56,10 @@
       ]
     },
     "skill:packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": {
-      "fingerprint": "6cd0123382ceeebee4fac07d4c225bf83c00af1e5d27e215413932a2b8ba1dc6",
+      "fingerprint": "37c70fa187b888eedc590a70d4327a1a674fd619a2cefa061c526c5e2ff15475",
       "snapshot": {
-        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
-        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
+        "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
+        "docs/react-native.md": "4412df3600ced92f147ea13013a882beba5f3d27c42ce929e460d53921763b84",
         "packages/adapters/netinfo/README.md": "c7907e2b235b080e40d33ee835080d964f57b33dc5c90646128e73b39d8ac369",
         "packages/adapters/netinfo/skills/netinfo-adapter/SKILL.md": "4819eaa5bf05dfd08e53600e8445dbcc388faf8e77e087a1a0c8f2abb645d87b",
         "packages/adapters/netinfo/src/netInfo.ts": "aeef0f610630d911c19343ba4c6999cd3322061e818aa72fc86632368d2f5654",
@@ -68,10 +68,10 @@
         "packages/adapters/netinfo/src/utils/readNetInfoMetered.ts": "a57ed522b1e2c325b6dea50836909e324d4cffff4cb646cb2d78815b25d276c2",
         "packages/adapters/netinfo/src/utils/readNetInfoStatus.ts": "b705595e2c072626783b6aa62186de380237ff54d2d2032f32d07191563b64ec"
       },
-      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
       "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
-      "evidence": ["packages/adapters/netinfo/README.md"]
+      "reason": "Read again. It names no Expo SDK, and nothing it says about the adapters changed.",
+      "evidence": ["docs/adapters.md", "docs/react-native.md"]
     },
     "skill:packages/core/skills/endpoint-checks/SKILL.md": {
       "fingerprint": "a8f9b877219f7c7606cd2f3ea26b74137762f8a690cc514fd2d81f3561f3e34a",
@@ -92,9 +92,9 @@
       "evidence": ["packages/core/skills/endpoint-checks/SKILL.md"]
     },
     "skill:packages/core/skills/network-conditions/SKILL.md": {
-      "fingerprint": "a35604e5b70d1ab54521498d6af9e8eb442112ca1828e1930b8764371f3a9bfc",
+      "fingerprint": "d115e17c70b7e67b9a2bce521615154ac18f327aa96fa95e25ec5af302adc77d",
       "snapshot": {
-        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
         "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
         "docs/unknown.md": "811a8f8028f8a65726e25f7a23260c8b644cd2db70fd9d22d8f8af6ec28dc3ad",
         "packages/core/skills/network-conditions/SKILL.md": "c49c76c3ce403b6960d9e9cef21ec821dbdbe576da6b797810b7ac3b7ef6b340",
@@ -105,21 +105,19 @@
         "packages/core/src/utils/createCondition.ts": "69d9bc496b0c4c28861fa318fb8b28df5a24fa74a02ac77a63ff1aabc092c73e",
         "packages/core/src/utils/not.ts": "b1b1e4a1094fea7cc0fe358e20b07cdce922f1ea6d7c942eaaff2f4b53dcdd9d"
       },
-      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
       "outcome": "no-change",
-      "reason": "Only `library_version` changed, from 0.1.0 to 0.2.0, the version of its package. The text is the reviewed one.",
-      "evidence": [
-        "Compared with the last commit of main whose SKILL.md has the reviewed hash."
-      ]
+      "reason": "Read again. It names no Expo SDK, and nothing it says about the adapters changed.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/core/skills/reach-runtime/SKILL.md": {
-      "fingerprint": "e86348b6c644b9057ced6c0167e22b9b82b01a14cd682c57ab47ed09066bb28d",
+      "fingerprint": "b618d8585677e63c2bba4ccaf399026817d019414432355b43da3894f0c3d67b",
       "snapshot": {
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/lifecycle.md": "47de82f6e885061c5e7af2d27f18f939518ae7e71e072ff837aedaa856407fb8",
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
-        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
+        "docs/react-native.md": "4412df3600ced92f147ea13013a882beba5f3d27c42ce929e460d53921763b84",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "packages/core/skills/reach-runtime/SKILL.md": "f6134d2eca909876d00a9e7c5d9e0aaa8a8d2df68e294226a7ec6febd4156e55",
         "packages/core/skills/reach-runtime/references/activity.md": "ab7dbde60d832bb112cfcf883cf9941a923c7a0bc0d8b0814f4175d564d2fd70",
@@ -133,10 +131,10 @@
         "packages/core/src/types/RuntimeStatus.ts": "490af1536dd47367058369e36a7196b51bed6b5678905e189008681e0fe22d30",
         "packages/core/src/utils/Reach.ts": "ccacb906478f11c901e18134ef5cbdf5d837d88478d8eff824e636acfac7b590"
       },
-      "head": "f0d36123b9e81fdc297cfc3eb2a4e10be3e19f7b",
-      "outcome": "updated",
-      "reason": "Says that the Pulse of a web build needs browser().",
-      "evidence": ["packages/core/skills/reach-runtime/references/activity.md"]
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "Read again. It names no Expo SDK, and nothing it says about the adapters changed.",
+      "evidence": ["docs/react-native.md"]
     },
     "skill:packages/core/skills/test-network/SKILL.md": {
       "fingerprint": "bf9c2ebebb1fe8eac964cf38523b936ad6c8967e54716e2dde17cbed230606a6",
@@ -273,12 +271,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "1c5ce34e0ebbc77f1874e5e0b7bae9dac9a64189a0bc5cb06d5bb81c83e2c77a",
+      "fingerprint": "62582c03cd716d93f288e10a160e63d66877c8e43d58e02ba7a534416a116d2d",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "9e5a39038966e01e0f1480fd267cb68cde641974b5744caf0e10748f9ee96a94",
-        "_artifacts/skill_spec.md": "f3f224b1b05ef8061a30b3a195c1880f26ce02863ac8b789ba54178bc9d4a00c",
-        "_artifacts/skill_tree.yaml": "f9077349a3a541b233666ea38f7389c357ec9f745b4218f33e501f8ef02e5c85",
-        "docs/adapters.md": "41402971183691a88a89cf33c26ff509d2de3481469d024342810f25f19f6668",
+        "_artifacts/domain_map.yaml": "3cc257263079aa5c2efd25ef853c159486afc011cdfffdb30a7eb33b970418f9",
+        "_artifacts/skill_spec.md": "3583e3b5b0af0a7aad46218beb2b07bd601a90ba9d09b9ec36207e8afe2cefad",
+        "_artifacts/skill_tree.yaml": "f3c4ee2f0317e4a23144ffb062f66de8876d302f0230bb0e810df4e22845d7a0",
+        "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
         "docs/conditions.md": "6abd883c985084e7bcb7d256eff932cd7c3051056146792859e58e5fe520d13b",
         "docs/diagnostics.md": "d9a2e1329ea48cbe11bf4bdf366fe0a9a91c2506fab6e24020b41313c03d2945",
         "docs/endpoints.md": "06bda2ae861539ef78a600f49c7efa389382c441f18ca5ee230ff08ccf56e956",
@@ -287,7 +285,7 @@
         "docs/mental-model.md": "906782ea3cb11b210c6d454dab1507998ef50508fcfa2b6bf944de6020fca79c",
         "docs/monitoring.md": "3712e879ef12972e18150b107c3d53cef35454cec5c30c7853eb458101bb4982",
         "docs/native-access.md": "6550b249f101ceb7be085b657b444400c8ccd818edbf49ea93592370714eab5f",
-        "docs/react-native.md": "6182f2874902bc292e6aa6d3a9df2fdd8437895ff73cd000e8e1f0e7fe5f61f6",
+        "docs/react-native.md": "4412df3600ced92f147ea13013a882beba5f3d27c42ce929e460d53921763b84",
         "docs/react.md": "c3a77ed4a01263cf87d7830a85cedeeb53acc234a59fcaeb5f614c8043712089",
         "docs/server-rendering.md": "b68383d2c84b3c28d322cd4570e3cec545e3576da4ef931d436169660c675a71",
         "docs/solid.md": "52a485310ed72677713b11309117282eb0ebc2d9106aac03e66cc63b99de329f",
@@ -304,8 +302,8 @@
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
-        "packages/adapters/expo-network/README.md": "94bff197b4c0c871f7cf707d6421abaafb7a44f6257a4e8749a5e3547ff70f0b",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "eb5e193d0360ba987a22d830f8bf7bb01ce6f56d1aefaedaeaf5545baf2eac1c",
+        "packages/adapters/expo-network/README.md": "12e2f2233456ebcae5c518001f540de7499798c886bd7fa0f694926303990735",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "34398008c6510b7caade245881f5593051d82656920c653101db471e6f1dfc76",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
@@ -392,10 +390,15 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
-      "outcome": "no-change",
-      "reason": "It says nothing about what changed in these files.",
-      "evidence": ["packages/adapters/netinfo/README.md"]
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "updated",
+      "reason": "It says Expo SDK 57 and later, what a read answers on Android before 10, and where the adapter ran.",
+      "evidence": [
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "_artifacts/skill_tree.yaml",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
+      ]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "62f35d508e0484a233b9673bbd5e779057e0d359718219554e76bf60b5abb76c",
@@ -504,16 +507,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d71efa2108cf1a0fec269333c8cd6d9562782857fe69728c95e9ba343d62526b",
+      "fingerprint": "385bc9ca9f9c454d5ff4778f9886ac647871283e6659977fc76701d57d1a79e2",
       "snapshot": {
-        "CHANGELOG.md": "b8e9f021283e4b5866136a8b95b0b877d106f6e326bd44a5c8c7287c229ca6cc"
+        "CHANGELOG.md": "d9c460e1839da9716fbbf6ff8b44f24e160ea8ce53457f3581aea368b1f56132"
       },
-      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
       "outcome": "no-change",
-      "reason": "It says that JavaScript takes the bare text of 0.1 without an error, and that no automatic check runs then. The reference about activity says that such a source does not compile. That holds for TypeScript, which every skill is written in.",
-      "evidence": [
-        "Read the difference since the reviewed content, and packages/core/skills/reach-runtime/references/activity.md."
-      ]
+      "reason": "The skill of the adapter says what a user needs of it.",
+      "evidence": ["CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "86d36b9bdbd229cbd01f4c649f8eec4d187a37ed2081a27c28630b3f3ebe8583",
@@ -586,25 +587,23 @@
       "evidence": ["README.md"]
     },
     "source:RELEASING.md": {
-      "fingerprint": "dcf064b2b27d7ff68b959050e9180dcef045e64a923c362c31a46e10eed03d0c",
+      "fingerprint": "d469e1846f4200968cb40c2e2fdfddcb4e174a5ca6bce366a0b804e8ea7a4ae1",
       "snapshot": {
-        "RELEASING.md": "de2ea3175ffdc5513fba888f3af5b564b6346b114f13f589e92c5c3688d498d8"
+        "RELEASING.md": "a36fc772f9539d587a61a372faa4c65567f5e2d942cbde6a31665292049aaa31"
       },
-      "head": "5077dc9cabec8b561a06e9ed8bafb19c7844253b",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
       "outcome": "no-change",
-      "reason": "The adapter for NetInfo ran on two phones, and before on an emulator and a simulator only. The skill of that adapter does not say where it ran.",
-      "evidence": [
-        "Read the difference since the reviewed content, and searched the skills for phones, emulators and simulators."
-      ]
+      "reason": "The skill of the adapter says what a user needs of it.",
+      "evidence": ["RELEASING.md"]
     },
     "source:docs/decisions.md": {
-      "fingerprint": "e1ca5d848a17c1be833eb28e95ae4775dbcf7716c5befb4c0407426d8d009018",
+      "fingerprint": "4f2dbbcf9bd05aa9b2e7fd50fefb8d61b1771f050702b5d96b014464ce1e0b5a",
       "snapshot": {
-        "docs/decisions.md": "52ec82b2413eb344835da8bbf759717f7b48533ff9a7ccb7d3a1488118eff88e"
+        "docs/decisions.md": "f1e718861dedf4e92359ee9d17d74416bce5675a56601058c3e808f85e82719d"
       },
-      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
-      "outcome": "updated",
-      "reason": "It says what two phones showed. Nothing changes for a user.",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "The skill of the adapter says what a user needs of it.",
       "evidence": ["docs/decisions.md"]
     },
     "source:docs/tsconfig.json": {
@@ -620,13 +619,13 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "53634acd372a5140521ba994ef2f2adb1ebca2c9da3ac20d553ae2a276025d7b",
+      "fingerprint": "532b09f9513bfae64cc777b77e7b6bf6bab5a728195185c8c37f030e9733bb4f",
       "snapshot": {
-        "docs/verification.md": "a60e785a80d3e4ee9b4b5d8ec30deb31a4a2c04290863bd447de61d9b948be32"
+        "docs/verification.md": "b4cfc11638197f3048d0bade2c4f1a0109e4830905d11a3d633b88837017aecc"
       },
-      "head": "ef2712ef6354b0f3c6b89778fd3785c4d3245995",
-      "outcome": "updated",
-      "reason": "It says what two phones showed. Nothing changes for a user.",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "The skill of the adapter says what a user needs of it.",
       "evidence": ["docs/verification.md"]
     },
     "source:eslint.config.js": {
@@ -2190,15 +2189,15 @@
       ]
     },
     "source:packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts": {
-      "fingerprint": "814aa095cc0f5da9a02b07919f6b7ee6087b7207f0a6349a0048ad663663f937",
+      "fingerprint": "49d45847c1210ad69175b9304fbf9cc9bf801f7b2f8fa861e32b5b744d89faa8",
       "snapshot": {
-        "packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts": "fee7e37de66cebcb191f3281a2f113355cc92fe05e135619331a377b6b651ec5"
+        "packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts": "69eb59660be1f14ea7e8a5086315af9e0f84e4344d08f52b67b8480ebfcb0058"
       },
-      "head": "3424582eaba6789b6317b314345ea5054b2b6c76",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
       "outcome": "no-change",
-      "reason": "Only the order of imports, array notation and the linter changed. Each skill names the same API",
+      "reason": "The skill of the adapter says what a user needs of it.",
       "evidence": [
-        "Changed: packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts at 3424582eaba6789b6317b314345ea5054b2b6c76"
+        "packages/adapters/expo-network/src/fakeExpoNetwork.fixture.ts"
       ]
     },
     "source:packages/adapters/expo-network/src/index.test.ts": {
@@ -4022,13 +4021,13 @@
       "evidence": ["Read the difference since the reviewed content."]
     },
     "source:examples/expo/README.md": {
-      "fingerprint": "c99be513bd5371ba606c4566ae339148c96ec6fea00b8cf3e766c212f8020e85",
+      "fingerprint": "297d3137e1ae3d0340ed57f0e22da6dddc53e453ef5c28df5ffa4b28603e4dee",
       "snapshot": {
-        "examples/expo/README.md": "7f07620a397b0838fa9c16c6a73fac2b9ee994ed046b2362e70f8e34285c6442"
+        "examples/expo/README.md": "3b71cb9a22db3d0ea7a049c66fd8524e3045c64cc39bfba2082e6be25b4a2c55"
       },
-      "head": "c73826cd7e54656c55b8b57ca3448f68a4e4ef60",
-      "outcome": "updated",
-      "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "The skill of the adapter says what a user needs of it.",
       "evidence": ["examples/expo/README.md"]
     },
     "source:examples/expo/src/network/pulse.ts": {
@@ -4140,6 +4139,38 @@
       "outcome": "updated",
       "reason": "Says what the Expo example did on two phones on 29 December 2026, with a Pulse.",
       "evidence": ["examples/README.md"]
+    },
+    "source:docs/installation.md": {
+      "fingerprint": "462cd7cc91059292e9ac3033f64d2eac7064e9b57d7375c657525a08a12d4e58",
+      "snapshot": {
+        "docs/installation.md": "b316d3f7dc6f64842306e909f781493ea958c547a056955bb2f5cae7aa8ea73b"
+      },
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "The skill of the adapter says what a user needs of it.",
+      "evidence": ["docs/installation.md"]
+    },
+    "source:packages/adapters/expo-network/src/expoNetwork.contracts.ts": {
+      "fingerprint": "e39e51920553b71c39de8e5007e3306b0c49c1c1276832558631b23ae9a05bb8",
+      "snapshot": {
+        "packages/adapters/expo-network/src/expoNetwork.contracts.ts": "3a2d1c74a6b2db8acee2ab563fa62923ab96efd25b9f27531ba99417602e20a4"
+      },
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "The skill of the adapter says what a user needs of it.",
+      "evidence": [
+        "packages/adapters/expo-network/src/expoNetwork.contracts.ts"
+      ]
+    },
+    "source:packages/adapters/expo-network/tsconfig.expo-57.json": {
+      "fingerprint": "9f0f490e2d4ae93a70c1719d64a3edfa7a419ed23d5592d0e7ed06ea24ca50bd",
+      "snapshot": {
+        "packages/adapters/expo-network/tsconfig.expo-57.json": "9292e68fbf610852a05757f7005b65b039f8b57d3a35538f188b465989675337"
+      },
+      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "outcome": "no-change",
+      "reason": "The skill of the adapter says what a user needs of it.",
+      "evidence": ["packages/adapters/expo-network/tsconfig.expo-57.json"]
     }
   }
 }
