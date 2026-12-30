@@ -4,7 +4,7 @@ description: "Reach in React Native and Expo: NetInfo or Expo Network as the sou
 
 # React Native and Expo
 
-A React Native application reads the network through NetInfo, or through Expo Network on Expo SDK 58 and later. Both adapters take the module your application already has, and `Platform.OS`.
+A React Native application reads the network through NetInfo, or through Expo Network on Expo SDK 57 and later. Both adapters take the module your application already has, and `Platform.OS`.
 
 ## NetInfo
 
@@ -38,7 +38,7 @@ export const network = new Reach({
 network.start();
 ```
 
-The mapping was read from `expo-network` 58. It reports no cost, expense or data preference, so a metering condition stays `unknown`; use NetInfo on Android if a feature needs metering.
+The mapping was read from `expo-network` 57 and 58. It reports no cost, expense or data preference, so a metering condition stays `unknown`; use NetInfo on Android if a feature needs metering.
 
 ## Pulse as the activity source
 

@@ -37,9 +37,9 @@ network.start();
 | `isInternetReachable: false` on Android  | internet `unknown`, `source-ambiguous`                           |
 | `isInternetReachable` on iOS             | nothing: iOS copies the path status into it                      |
 
-Why the iOS read is not trusted: `expo-network` 58 reads the path with a temporary monitor that gives up after five seconds, and answers a timeout with the same `NONE` tuple as no path. Its live events come from a real path, so a live `NONE` is.
+Why the iOS read is not trusted: `expo-network` reads the path with a temporary monitor that gives up after five seconds, and answers a timeout with the same `NONE` tuple as no path. Its live events come from a real path, so a live `NONE` is.
 
-Why Android's `UNKNOWN` is not trusted: Android answers `UNKNOWN` with every flag false after an exception it swallows, which says nothing about the network.
+Why Android's `UNKNOWN` is not trusted: Android answers `UNKNOWN` with every flag false after an exception it swallows, which says nothing about the network. On Expo SDK 57, a read on Android before 10 gives the same answer when there is no network. So an app that starts offline there stays `unknown` until an event says more. A network that goes away while the app runs is still `disconnected`.
 
 Android's reachability is a validated network: internet capability, validation and a usable connection. A false one cannot tell which of those failed, so it is never offline.
 
@@ -63,7 +63,11 @@ No cost, expense or data preference is reported, and no transport set. A conditi
 
 ## Tests
 
-The mapping was read from the iOS and Android sources of `expo-network` 58.0.1. The tests run against an in-process fake modeled on them, through the shared adapter conformance suite on both platforms, and a type contract proves the real module and state fit. This adapter has not been run on any device, emulator or simulator. The Expo example that ran on an Android emulator and an iOS simulator on 2026-10-02 is on Expo SDK 57 and uses the NetInfo adapter, and this adapter's peer is `expo-network` 58.0.1 or later; on 2026-10-02 npm's `latest` for `expo-network` was 57.0.2, and 58.x was on the `next` tag only. On iOS, the module cancels its one path monitor when the last listener goes, and starts the same one for a later listener. An Apple engineer says [in the developer forums](https://developer.apple.com/forums/thread/124486) that a cancelled monitor cannot be started again, so a later session may hear no change. Nobody has run this. Hold one lease for as long as the application lives.
+The mapping was read from the iOS and Android sources of `expo-network` 58.0.1, and compared with those of 57.0.3 and 58.0.6. The tests run against an in-process fake modeled on them, through the shared adapter conformance suite on both platforms, and a type contract proves that the real modules and states of Expo SDK 57 and 58 fit.
+
+On 2026-12-30 the adapter ran on Expo SDK 57, [on an iOS simulator and an Android emulator](https://github.com/priemskiyyy/reach/blob/main/docs/verification.md#expo-network-on-a-simulator-and-an-emulator). It has not been run on a phone, and not on Expo SDK 58.
+
+On iOS, before 57.0.3 and 58.0.4, the module hears no change any more once its last listener has gone, so a second session of Reach stays with what it read. Update `expo-network`, or hold one lease for as long as the application lives.
 
 ## License
 

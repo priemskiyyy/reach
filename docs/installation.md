@@ -17,7 +17,7 @@ Then add one adapter for your platform, and the optional packages you need. The 
 | [`@priemskiyyy/reach`](https://github.com/priemskiyyy/reach/tree/main/packages/core)                               | always                                        | nothing                                   |
 | [`@priemskiyyy/reach-browser`](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/browser)           | on the web                                    | a browser at run time                     |
 | [`@priemskiyyy/reach-netinfo`](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/netinfo)           | in React Native, including Expo               | `@react-native-community/netinfo` 12.0.1+ |
-| [`@priemskiyyy/reach-expo-network`](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/expo-network) | in Expo SDK 58 and later                      | `expo-network` 58.0.1+                    |
+| [`@priemskiyyy/reach-expo-network`](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/expo-network) | in Expo SDK 57 and later                      | `expo-network` 57.0.0+                    |
 | [`@priemskiyyy/reach-http`](https://github.com/priemskiyyy/reach/tree/main/packages/adapters/http)                 | to check your own API through your own client | nothing                                   |
 | [`@priemskiyyy/reach-react`](https://github.com/priemskiyyy/reach/tree/main/packages/react)                        | for React hooks and a provider                | React 19.2+                               |
 | [`@priemskiyyy/reach-solid`](https://github.com/priemskiyyy/reach/tree/main/packages/solid)                        | for Solid primitives and a provider           | Solid 1.9.15+                             |

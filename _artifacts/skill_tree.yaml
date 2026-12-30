@@ -261,7 +261,7 @@ skills:
       Teach the per-platform Expo Network mapping, so Expo code stops treating
       its false answers as offline, stops requiring cost facts it never reports,
       and picks NetInfo where a feature needs metering or the SDK is older than
-      58.
+      57.
   - name: react-reach
     slug: react-reach
     domain: framework-bindings
