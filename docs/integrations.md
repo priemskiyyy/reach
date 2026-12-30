@@ -27,7 +27,7 @@ network.start();
 
 Reach reads only the `phase`: `foreground`, `background` or `unknown`. Whether the user is interacting says nothing about the network, so a change of the `interaction` alone does nothing. In React Native, give Pulse [its React Native adapter](react-native.md#pulse-as-the-activity-source) and nothing else changes.
 
-Reach does not depend on Pulse. `activity` is typed by its shape, and any observable whose value has such a `phase` fits.
+Reach does not depend on Pulse. `activity` is typed by its shape, and any observable whose value has such a `phase` fits. Without TypeScript, the bare text of 0.1 is taken without an error, and no automatic check runs then.
 
 ## Silo: a preference is policy
 
