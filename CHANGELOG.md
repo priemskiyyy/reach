@@ -4,7 +4,7 @@
 
 - **Breaking:** `activity` takes the state of a Pulse as it is, `activity: pulse.state`. The type `Activity` is now an object, `{ phase: "foreground" | "background" | "unknown" }`, and no longer the bare text.
 
-  To change over, delete your mapping of `AppState` or of the page's visibility, install `@priemskiyyy/pulse`, and start a Pulse before the Reach. The docs show it [for React Native](docs/react-native.md#pulse-as-the-activity-source) and [for the web](docs/integrations.md#pulse-the-activity-source). To keep a source of your own, let its `get` answer `{ phase }`.
+  To change over, delete your mapping of `AppState` or of the page's visibility, install `@priemskiyyy/pulse`, and start a Pulse before the Reach. The docs show it [for React Native](docs/react-native.md#pulse-as-the-activity-source) and [for the web](docs/integrations.md#pulse-the-activity-source). To keep a source of your own, let its `get` answer `{ phase }`. Without TypeScript, the bare text is taken without an error, and no automatic check runs then.
 
   In the web build of a React Native app, give the Pulse `browser()` from `@priemskiyyy/pulse/browser`: `reactNative()` stays `unknown` there without an error, and no automatic check runs.
 
