@@ -40,7 +40,7 @@ Paste this into the GitHub release notes. [The verification matrix](docs/verific
 Against the rule above, as of 2026-10-02:
 
 - `@priemskiyyy/reach-netinfo` meets it. Since 2026-12-28 it has also run on [an iPhone and an Android phone](docs/verification.md#run-on-two-phones), without mobile data.
-- `@priemskiyyy/reach-expo-network` did not meet it, because it was not run on any platform. Since 2026-12-30 it has run on [an iOS simulator and an Android emulator](docs/verification.md#expo-network-on-a-simulator-and-an-emulator), with Expo SDK 57 and on no phone.
+- `@priemskiyyy/reach-expo-network` did not meet it, because it was not run on any platform. Since 2026-12-30 it has run on [an iOS simulator, an Android emulator and two phones](docs/verification.md#expo-network-on-a-simulator-an-emulator-and-two-phones), with Expo SDK 57.
 
 ## npm trusted publishers
 

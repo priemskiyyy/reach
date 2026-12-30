@@ -29,7 +29,7 @@ The [run on an emulator and a simulator](#run-on-an-android-emulator-and-an-ios-
 
 - Real cellular, a real captive portal, a VPN and OEM battery managers.
 - Network transitions on iOS, Low Data Mode, and whether events still arrive after a restart on iOS.
-- `@priemskiyyy/reach-expo-network` on a phone, and with Expo SDK 58.
+- `@priemskiyyy/reach-expo-network` with Expo SDK 58, and on an iPhone while its network changes.
 - Real browser `pagehide`, `freeze` and Network Information events, and the browser adapter on a device.
 - React Native HTTP clients other than `fetch` honoring abort. `fetch` aborted a request at the deadline in the run.
 - The Solid, Vue and Svelte bindings on a device.
@@ -110,18 +110,19 @@ No network change was made, because a simulator shares the Mac's network.
 
 Physical devices, real cellular, captive portals, VPN, OEM battery managers, network transitions on iOS, Low Data Mode, the browser adapter on a device, and the Solid, Vue and Svelte bindings on a device. Whether events still arrive after a restart on iOS was not checked.
 
-`@priemskiyyy/reach-expo-network` was not run that day. It ran [later](#expo-network-on-a-simulator-and-an-emulator).
+`@priemskiyyy/reach-expo-network` was not run that day. It ran [later](#expo-network-on-a-simulator-an-emulator-and-two-phones).
 
 One emulator, one simulator and one build do not make a timing guarantee. A time in the tables is what one run showed.
 
-## Expo Network on a simulator and an emulator
+## Expo Network on a simulator, an emulator and two phones
 
 On 2026-12-30 another app, with many libraries of this family in it, ran as a Release build on Expo SDK 57.0.23 with `expo-network` 57.0.3, on an iPhone 17 Pro simulator (iOS 26.5) and a Pixel_10 emulator (API 36, arm64). It had a Reach over Expo Network, and it asked NetInfo as well.
 
 - **Both.** Two sessions, one after the other: each was `connected` with the type `wifi`, and NetInfo said the same.
 - **iOS.** Each session heard an event of its own, so the module's monitor does start again. A listener that comes while another one is there hears no event at first, only changes.
 - **Android.** Airplane mode read as `disconnected`, with the internet `offline`. After it the connection was `connected` again, first over mobile data and then over Wi-Fi, with the internet `online`.
-- **Not seen.** A network that changes on iOS, a phone, and Expo SDK 58.
+- **Two phones.** The same app ran on an iPhone 12 Pro (iOS 18.3) and a Galaxy A14 (Android 15) that day. Both sessions were `connected` with the type `wifi`, as NetInfo said. The internet was `unknown` on the iPhone and `online` on the Galaxy. Without Wi-Fi the Galaxy was `disconnected` with the internet `offline`, and with Wi-Fi `connected` again.
+- **Not seen.** A network that changes on iOS, and Expo SDK 58.
 
 ## Run on two phones
 

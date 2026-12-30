@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach the per-platform Expo Network mapping, so Expo code stops treating its false answers as offline, stops requiring cost facts it never reports, and picks NetInfo where a feature needs metering or the SDK is older than 57."
   type: core
   library: "@priemskiyyy/reach-expo-network"
-  library_version: "0.2.0"
+  library_version: "0.2.1"
 sources:
   - src/expoNetwork.ts
   - src/utils/readExpoInternet.ts
@@ -84,7 +84,7 @@ network.start();
 - `sdk` is the module namespace, and `platform` is `Platform.OS`. The Pulse, from the package `@priemskiyyy/pulse`, reads React Native's `AppState`; see reach-runtime's activity reference.
 - Only `ios` and `android` are mapped. Anywhere else, the web included, the adapter is unavailable and the runtime runs with every fact `unsupported` for the reason `source-unavailable`. Use `browser()` from `@priemskiyyy/reach-browser` for a web build. The Pulse has a `browser()` of its own, as above: `reactNative()` alone stays `unknown` on the web without an error, and no automatic check runs.
 - The adapter never calls the IP address or airplane mode helpers.
-- The mapping was read from the sources of `expo-network` 57 and 58 and is tested against a fake modeled on them. The adapter has run on a simulator and an emulator with Expo SDK 57, and on no phone, so check the behavior your feature depends on, on your own devices, before relying on it.
+- The mapping was read from the sources of `expo-network` 57 and 58 and is tested against a fake modeled on them. The adapter has run on one iPhone and one Galaxy with Expo SDK 57, and not on 58, so check the behavior your feature depends on, on your own devices, before relying on it.
 - On iOS, `expo-network` before 57.0.3 and 58.0.4 hears no change once its last listener has gone. Use a later one, or hold one lease for as long as the app lives.
 
 ## What each platform reports
