@@ -65,7 +65,7 @@ No cost, expense or data preference is reported, and no transport set. A conditi
 
 The mapping was read from the iOS and Android sources of `expo-network` 58.0.1, and compared with those of 57.0.3 and 58.0.6. The tests run against an in-process fake modeled on them, through the shared adapter conformance suite on both platforms, and a type contract proves that the real modules and states of Expo SDK 57 and 58 fit.
 
-On 2026-12-30 the adapter ran on Expo SDK 57, [on an iOS simulator and an Android emulator](https://github.com/priemskiyyy/reach/blob/main/docs/verification.md#expo-network-on-a-simulator-and-an-emulator). It has not been run on a phone, and not on Expo SDK 58.
+On 2026-12-30 the adapter ran on Expo SDK 57, [on an iOS simulator, an Android emulator, an iPhone and a Galaxy](https://github.com/priemskiyyy/reach/blob/main/docs/verification.md#expo-network-on-a-simulator-an-emulator-and-two-phones). It has not been run on Expo SDK 58, and nobody has seen it notice a network that changes on an iPhone.
 
 On iOS, before 57.0.3 and 58.0.4, the module hears no change any more once its last listener has gone, so a second session of Reach stays with what it read. Update `expo-network`, or hold one lease for as long as the application lives.
 

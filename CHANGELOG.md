@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/reach-expo-network - Unreleased
+## @priemskiyyy/reach-expo-network 0.2.1 - 2026-12-30
 
 - It takes the `expo-network` of Expo SDK 57 too. The mapping is the same. On that SDK, a read on Android before 10 answers in the same way without a network as after a failure, so an app that starts offline there stays `unknown` until an event says more.
 

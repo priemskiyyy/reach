@@ -719,8 +719,8 @@ gaps:
     context: The adapter ran by hand on an Android emulator and an iOS simulator only; no physical device has been used.
     status: open
   - skill: expo-network-adapter
-    question: Run the Expo Network adapter on a phone, and with Expo SDK 58.
-    context: The adapter ran on an iOS simulator and an Android emulator with Expo SDK 57 only; no phone has been used.
+    question: Run the Expo Network adapter with Expo SDK 58.
+    context: The adapter ran on a simulator, an emulator, an iPhone and a Galaxy with Expo SDK 57 only.
     status: open
   - skill: vue-reach
     question: Check Vue and Svelte single-file component fences in CI.

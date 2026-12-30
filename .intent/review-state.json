@@ -19,23 +19,23 @@
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": {
-      "fingerprint": "b9ce762c7c678c756937a647e10a3961a40b2d42da8bd354a4c0c0a02a1edc78",
+      "fingerprint": "a2fdab5f6cc665e5b7f3c819b144367f44f96937cc3fcfcd3618daf32316e06a",
       "snapshot": {
         "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
         "docs/react-native.md": "4412df3600ced92f147ea13013a882beba5f3d27c42ce929e460d53921763b84",
-        "packages/adapters/expo-network/README.md": "12e2f2233456ebcae5c518001f540de7499798c886bd7fa0f694926303990735",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "34398008c6510b7caade245881f5593051d82656920c653101db471e6f1dfc76",
+        "packages/adapters/expo-network/README.md": "507c201cf55515f8cc7422e71e230ed860178a298e12e7e7a3e6f86d40aa4407",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "f93d0b6775f8e7bd5010803497c6991e529a97024ddb1a1518a3e120943d1d9f",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
         "packages/adapters/expo-network/src/utils/readExpoStatus.ts": "5a91b9d650c8590878618f53346b6f4ac02d8273d0eb6a7fe9b853fcb51834f7",
         "packages/adapters/expo-network/src/utils/trustsNoPath.ts": "88b874e182d472f65521c762e06846692dd0a8495e9cb5bf7695b47b5ad0af3f"
       },
-      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "head": "be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d",
       "outcome": "updated",
-      "reason": "It says Expo SDK 57 and later, what a read answers on Android before 10, and where the adapter ran.",
+      "reason": "The skill, the README and the records say that expo-network ran on two phones, and the version is 0.2.1",
       "evidence": [
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
+        "Changed: packages/adapters/expo-network/README.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md at be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d"
       ]
     },
     "skill:packages/adapters/http/skills/http-endpoint/SKILL.md": {
@@ -271,9 +271,9 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "62582c03cd716d93f288e10a160e63d66877c8e43d58e02ba7a534416a116d2d",
+      "fingerprint": "25beff666fde39cfc41503e6486651fa38f9b2e8beb0d5e18876149c4ecbdf1d",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "3cc257263079aa5c2efd25ef853c159486afc011cdfffdb30a7eb33b970418f9",
+        "_artifacts/domain_map.yaml": "4e4788d4dc451a35586767c54812e04bfc7cc967d8322e32a99a103f09b14368",
         "_artifacts/skill_spec.md": "3583e3b5b0af0a7aad46218beb2b07bd601a90ba9d09b9ec36207e8afe2cefad",
         "_artifacts/skill_tree.yaml": "f3c4ee2f0317e4a23144ffb062f66de8876d302f0230bb0e810df4e22845d7a0",
         "docs/adapters.md": "e3863bc66a298dc479c3a0a388e7feff85b1891fd7b935ab96fb680dfa2eec79",
@@ -302,8 +302,8 @@
         "packages/adapters/browser/src/utils/getBrowserCapabilities.ts": "29d4c37c5809eace5885fa1a2ba9c31c5f28e91e36d3d1e0a0252c9b3744b60d",
         "packages/adapters/browser/src/utils/readBrowserObservation.ts": "714268f203b510738a88aa4792e87fb062541d8df6d47c5a3f3c06810b47b271",
         "packages/adapters/browser/src/utils/readConnectionType.ts": "e3d67141da237f5679c68a70417d5261c8d319492c21328cc6b31201f8feea22",
-        "packages/adapters/expo-network/README.md": "12e2f2233456ebcae5c518001f540de7499798c886bd7fa0f694926303990735",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "34398008c6510b7caade245881f5593051d82656920c653101db471e6f1dfc76",
+        "packages/adapters/expo-network/README.md": "507c201cf55515f8cc7422e71e230ed860178a298e12e7e7a3e6f86d40aa4407",
+        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md": "f93d0b6775f8e7bd5010803497c6991e529a97024ddb1a1518a3e120943d1d9f",
         "packages/adapters/expo-network/src/expoNetwork.ts": "84204df0d9a3be51d56f1e9a30060c92fd34103d4686ddf1a9d016c909f341a6",
         "packages/adapters/expo-network/src/utils/getExpoCapabilities.ts": "f67a30e8076c3ed1db56cea9da320be8e4d025156faaded7234075df88b00dce",
         "packages/adapters/expo-network/src/utils/readExpoInternet.ts": "fe83327b0d34bc955128746b96f0fb452426d74182ecc7b72d5d6f542854f357",
@@ -390,14 +390,11 @@
         "packages/vue/src/context/ReachProvider.ts": "d4e11a80bf71d9707ddeb969ff65f0b7d87a90cecb468b66ba08c5dcd7005454",
         "packages/vue/src/index.ts": "fe3806b9d89eb016e1f8a15454480dcbf15d25f993b82c43ba1a6bddeea6e59f"
       },
-      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
+      "head": "be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d",
       "outcome": "updated",
-      "reason": "It says Expo SDK 57 and later, what a read answers on Android before 10, and where the adapter ran.",
+      "reason": "The skill, the README and the records say that expo-network ran on two phones, and the version is 0.2.1",
       "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml",
-        "packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md"
+        "Changed: _artifacts/domain_map.yaml, packages/adapters/expo-network/README.md, packages/adapters/expo-network/skills/expo-network-adapter/SKILL.md at be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -507,14 +504,16 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "385bc9ca9f9c454d5ff4778f9886ac647871283e6659977fc76701d57d1a79e2",
+      "fingerprint": "ce2cee3f80a6009d8c2182775dc2b5f4eb9b702b09aa6e66a4dca00691d9f571",
       "snapshot": {
-        "CHANGELOG.md": "d9c460e1839da9716fbbf6ff8b44f24e160ea8ce53457f3581aea368b1f56132"
+        "CHANGELOG.md": "2e74204ba8452b3b6c47d0a3af950615ca93c955fcbb0181118c374d3cb55779"
       },
-      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
-      "outcome": "no-change",
-      "reason": "The skill of the adapter says what a user needs of it.",
-      "evidence": ["CHANGELOG.md"]
+      "head": "be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d",
+      "outcome": "updated",
+      "reason": "The skill, the README and the records say that expo-network ran on two phones, and the version is 0.2.1",
+      "evidence": [
+        "Changed: CHANGELOG.md at be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d"
+      ]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "86d36b9bdbd229cbd01f4c649f8eec4d187a37ed2081a27c28630b3f3ebe8583",
@@ -587,14 +586,16 @@
       "evidence": ["README.md"]
     },
     "source:RELEASING.md": {
-      "fingerprint": "d469e1846f4200968cb40c2e2fdfddcb4e174a5ca6bce366a0b804e8ea7a4ae1",
+      "fingerprint": "5eec166dcfbd91ead4d914c05cad7918b06e03186af9b15786949bf9d4536565",
       "snapshot": {
-        "RELEASING.md": "a36fc772f9539d587a61a372faa4c65567f5e2d942cbde6a31665292049aaa31"
+        "RELEASING.md": "305ff24541dafedda9a982260281834ef26b312cdd16c58b842f4939aa1fe7e1"
       },
-      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
-      "outcome": "no-change",
-      "reason": "The skill of the adapter says what a user needs of it.",
-      "evidence": ["RELEASING.md"]
+      "head": "be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d",
+      "outcome": "updated",
+      "reason": "The skill, the README and the records say that expo-network ran on two phones, and the version is 0.2.1",
+      "evidence": [
+        "Changed: RELEASING.md at be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d"
+      ]
     },
     "source:docs/decisions.md": {
       "fingerprint": "4f2dbbcf9bd05aa9b2e7fd50fefb8d61b1771f050702b5d96b014464ce1e0b5a",
@@ -619,14 +620,16 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "532b09f9513bfae64cc777b77e7b6bf6bab5a728195185c8c37f030e9733bb4f",
+      "fingerprint": "0b79a0ccadf1a6e368e96992669844d0bd8ea25808df50db9537446f71570e4a",
       "snapshot": {
-        "docs/verification.md": "b4cfc11638197f3048d0bade2c4f1a0109e4830905d11a3d633b88837017aecc"
+        "docs/verification.md": "ded1732ebc297975f83b7d738de20a7e7af4bbbdf6bdd647cbc9e72e7e2ec8e1"
       },
-      "head": "d857fa874ae51b88d75ca105ed120f3b274fdbc8",
-      "outcome": "no-change",
-      "reason": "The skill of the adapter says what a user needs of it.",
-      "evidence": ["docs/verification.md"]
+      "head": "be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d",
+      "outcome": "updated",
+      "reason": "The skill, the README and the records say that expo-network ran on two phones, and the version is 0.2.1",
+      "evidence": [
+        "Changed: docs/verification.md at be2255f6eb4f3f23ab67eee85a693ec33dbcfe1d"
+      ]
     },
     "source:eslint.config.js": {
       "fingerprint": "1e5c9cf7e7cd01d4bcfb966202bc20ac9c629a0b988f2c25214a9a8ee4f80da4",
