@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/reach-expo-network - Unreleased
+
+- It takes the `expo-network` of Expo SDK 57 too. The mapping is the same. On that SDK, a read on Android before 10 answers in the same way without a network as after a failure, so an app that starts offline there stays `unknown` until an event says more.
+
 ## @priemskiyyy/reach 0.2.0 - 2026-12-30
 
 - **Breaking:** `activity` takes the state of a Pulse as it is, `activity: pulse.state`. The type `Activity` is now an object, `{ phase: "foreground" | "background" | "unknown" }`, and no longer the bare text.

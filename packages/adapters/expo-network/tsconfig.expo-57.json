@@ -1,0 +1,10 @@
+// The same contracts, over the module of Expo SDK 57.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "src/*": ["./src/*"],
+      "expo-network": ["../../../node_modules/expo-network-57"]
+    }
+  }
+}
